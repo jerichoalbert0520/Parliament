@@ -125,21 +125,14 @@ function generateQrSvg(text) {
 }
 
 async function init() {
-  const stored = loadStoredUser();
-  if (!stored) {
-    window.location.href = '/login?next=/user';
-    return;
-  }
-  const res = await fetch('/api/users');
-  const users = await res.json();
-  const fresh = users.find((u) => u.id === stored.id);
-  if (!fresh) {
+  const verified = typeof verifyActiveSession === 'function' ? await verifyActiveSession() : loadStoredUser();
+  if (!verified || !verified.id) {
     saveStoredUser(null);
-    window.location.href = '/login?next=/user';
+    window.location.replace('/login');
     return;
   }
-  currentUser = fresh;
-  saveStoredUser(fresh);
+  currentUser = verified;
+  saveStoredUser(verified);
   enterUserPortal();
 }
 
@@ -196,8 +189,12 @@ document.addEventListener('keydown', (e) => {
 
 function logout() {
   currentUser = null;
-  saveStoredUser(null);
-  window.location.href = '/login?next=/user';
+  if (typeof secureLogout === 'function') {
+    secureLogout(socket);
+  } else {
+    saveStoredUser(null);
+    window.location.replace('/login');
+  }
 }
 
 async function fetchProfile() {

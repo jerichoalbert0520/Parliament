@@ -10,13 +10,19 @@ function escapeHtml(str) {
 }
 
 function getNextUrl(user) {
+  const isAdmin = user && ADMIN_ROLES.includes(user.role);
   const params = new URLSearchParams(window.location.search);
   const next = params.get('next');
   if (next && next.startsWith('/') && !next.startsWith('//')) {
+    if (next.startsWith('/admin') && !isAdmin) {
+      return '/user';
+    }
+    if (next.startsWith('/user') && isAdmin) {
+      return '/admin';
+    }
     return next;
   }
-  if (user && user.role === 'admin') return '/admin';
-  return '/';
+  return isAdmin ? '/admin' : '/user';
 }
 
 function showError(msg) {
@@ -91,22 +97,70 @@ function signOutCurrent() {
   if (loginLink) loginLink.href = `/login?next=${encodeURIComponent(next)}`;
 })();
 
+// Verify real server session: if signed in, redirect to dashboard; if logged out, clear stale localStorage
+async function redirectIfSignedIn() {
+  const stored = loadStoredUser();
+  try {
+    const res = await fetch(`/api/me?_t=${Date.now()}`, {
+      cache: 'no-store',
+      credentials: 'same-origin'
+    });
+    if (res.status === 401) {
+      saveStoredUser(null);
+      return false;
+    }
+    if (res.status === 404) {
+      // Fallback if server was not restarted yet
+      if (stored && stored.id) {
+        window.location.replace(getNextUrl(stored));
+        return true;
+      }
+      return false;
+    }
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.authenticated && data.user) {
+        saveStoredUser(data.user);
+        window.location.replace(getNextUrl(data.user));
+        return true;
+      }
+    }
+    saveStoredUser(null);
+  } catch {
+    if (stored && stored.id) {
+      window.location.replace(getNextUrl(stored));
+      return true;
+    }
+  }
+  return false;
+}
+
+// Show clean confirmation after secure logout and lock back history on /login
+(function handlePostLogoutState() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('loggedOut') === '1') {
+    saveStoredUser(null);
+    showSuccess('You have been securely logged out.');
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '/login');
+      window.history.pushState(null, '', '/login');
+      window.addEventListener('popstate', () => {
+        window.history.pushState(null, '', '/login');
+      });
+    }
+  }
+})();
+
+redirectIfSignedIn();
+window.addEventListener('pageshow', () => {
+  redirectIfSignedIn();
+});
+
 // --------------------
 // Login Page Logic
 // --------------------
 const loginForm = document.getElementById('login-form');
 if (loginForm) {
-  const stored = loadStoredUser();
-  if (stored) {
-    const banner = document.getElementById('already-signed-in');
-    banner.classList.remove('hidden');
-    document.getElementById('signed-in-name').textContent = stored.name;
-    const roleEl = document.getElementById('signed-in-role');
-    roleEl.textContent = stored.role;
-    roleEl.className = `role-tag role-${stored.role}`;
-    document.getElementById('signed-in-admin-btn').classList.toggle('hidden', !ADMIN_ROLES.includes(stored.role));
-  }
-
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     showError('');
@@ -123,6 +177,7 @@ if (loginForm) {
     try {
       const res = await fetch('/api/login', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier, password })
       });
@@ -134,7 +189,7 @@ if (loginForm) {
         return;
       }
       saveStoredUser(data);
-      window.location.href = getNextUrl(data);
+      window.location.replace(getNextUrl(data));
     } catch {
       showError('Unable to reach server. Please try again.');
       submitBtn.disabled = false;
@@ -182,6 +237,7 @@ if (registerForm) {
     try {
       const res = await fetch('/api/register', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           username,
@@ -208,7 +264,7 @@ if (registerForm) {
       const next = params.get('next');
       const target = next && next.startsWith('/') && !next.startsWith('//') ? next : '/user';
       setTimeout(() => {
-        window.location.href = target;
+        window.location.replace(target);
       }, 600);
     } catch {
       showError('Unable to reach server. Please try again.');

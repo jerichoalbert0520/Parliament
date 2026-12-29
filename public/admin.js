@@ -126,30 +126,20 @@ function generateQrSvg(text) {
 }
 
 async function init() {
-  const stored = loadStoredUser();
-  if (!stored) {
-    window.location.href = '/login?next=/admin';
-    return;
-  }
-  const res = await fetch('/api/users');
-  const users = await res.json();
-  const fresh = users.find((u) => u.id === stored.id);
-  if (!fresh) {
+  const verified = typeof verifyActiveSession === 'function' ? await verifyActiveSession() : loadStoredUser();
+  if (!verified || !verified.id) {
     saveStoredUser(null);
-    window.location.href = '/login?next=/admin';
+    window.location.replace('/login');
     return;
   }
-  currentUser = fresh;
-  saveStoredUser(fresh);
+  currentUser = verified;
+  saveStoredUser(verified);
   enterBasedOnRole();
 }
 
 function enterBasedOnRole() {
   if (!ADMIN_ROLES.includes(currentUser.role)) {
-    document.getElementById('admin-app').classList.add('hidden');
-    document.getElementById('restricted-screen').classList.remove('hidden');
-    document.getElementById('restricted-user-name').textContent = currentUser.name;
-    document.getElementById('restricted-user-role').textContent = currentUser.role.toUpperCase();
+    window.location.replace('/user');
     return;
   }
 
@@ -200,8 +190,12 @@ document.addEventListener('keydown', (e) => {
 
 function logout() {
   currentUser = null;
-  saveStoredUser(null);
-  window.location.href = '/login?next=/admin';
+  if (typeof secureLogout === 'function') {
+    secureLogout(socket);
+  } else {
+    saveStoredUser(null);
+    window.location.replace('/login');
+  }
 }
 
 async function fetchOverview() {

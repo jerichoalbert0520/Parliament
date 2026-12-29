@@ -1,6 +1,7 @@
 const express = require('express');
 const http = require('http');
 const fs = require('fs');
+const crypto = require('crypto');
 const { Server } = require('socket.io');
 const path = require('path');
 const { readJSON, writeJSON, seedData, generateId } = require('./services/storage');
@@ -19,27 +20,114 @@ const io = new Server(server);
 const PORT = process.env.PORT || 3000;
 const VALID_ROLES = ['admin', 'speaker', 'clerk', 'member', 'observer'];
 const ADMIN_ROLES = ['admin', 'speaker', 'clerk'];
+const SESSION_COOKIE = 'parliament_sid';
+const activeSessions = new Map();
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  const out = {};
+  for (const part of header.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) out[key] = decodeURIComponent(val);
+  }
+  return out;
+}
+
+function createServerSession(res, user) {
+  const token = crypto.randomBytes(32).toString('hex');
+  activeSessions.set(token, {
+    userId: user.id,
+    createdAt: Date.now()
+  });
+  res.setHeader(
+    'Set-Cookie',
+    `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/`
+  );
+  return token;
+}
+
+function destroyServerSession(req, res) {
+  const cookies = parseCookies(req);
+  const token = cookies[SESSION_COOKIE];
+  if (token) activeSessions.delete(token);
+  res.setHeader(
+    'Set-Cookie',
+    `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT`
+  );
+}
+
+function getSessionUser(req) {
+  const cookies = parseCookies(req);
+  const token = cookies[SESSION_COOKIE];
+  if (!token || !activeSessions.has(token)) return null;
+  const sess = activeSessions.get(token);
+  const users = readJSON('users');
+  const user = users.find((u) => u.id === sess.userId) || null;
+  if (!user) {
+    activeSessions.delete(token);
+    return null;
+  }
+  return user;
+}
+
+function setNoCache(res) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private, max-age=0');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+}
 
 app.use(express.json({ limit: '25mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(UPLOADS_DIR));
+app.use('/api', (req, res, next) => {
+  setNoCache(res);
+  next();
+});
 
-// Page routes
+// Protected & Auth Page Routes (declared BEFORE express.static so index.html is guarded)
 app.get('/login', (req, res) => {
+  setNoCache(res);
+  const user = getSessionUser(req);
+  if (user) {
+    return res.redirect(ADMIN_ROLES.includes(user.role) ? '/admin' : '/user');
+  }
   res.sendFile(path.join(__dirname, 'public', 'login.html'));
 });
 
 app.get('/register', (req, res) => {
+  setNoCache(res);
+  const user = getSessionUser(req);
+  if (user) {
+    return res.redirect(ADMIN_ROLES.includes(user.role) ? '/admin' : '/user');
+  }
   res.sendFile(path.join(__dirname, 'public', 'register.html'));
 });
 
-app.get('/admin', (req, res) => {
+app.get(['/', '/index.html', '/chamber'], (req, res) => {
+  setNoCache(res);
+  const user = getSessionUser(req);
+  if (!user) return res.redirect('/login');
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.get(['/admin', '/admin.html'], (req, res) => {
+  setNoCache(res);
+  const user = getSessionUser(req);
+  if (!user) return res.redirect('/login');
+  if (!ADMIN_ROLES.includes(user.role)) return res.redirect('/user');
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
-app.get('/user', (req, res) => {
+app.get(['/user', '/user.html'], (req, res) => {
+  setNoCache(res);
+  const user = getSessionUser(req);
+  if (!user) return res.redirect('/login');
   res.sendFile(path.join(__dirname, 'public', 'user.html'));
 });
+
+app.use(express.static(path.join(__dirname, 'public'), { etag: false, maxAge: 0, index: false }));
+app.use('/uploads', express.static(UPLOADS_DIR));
 
 // In-memory live floor state (synced across clients)
 const liveFloor = {
@@ -64,6 +152,8 @@ function sanitizeUser(u) {
 }
 
 function getRequestUser(req) {
+  const sessionUser = getSessionUser(req);
+  if (sessionUser) return sessionUser;
   const userId = req.headers['x-user-id'];
   if (!userId) return null;
   const users = readJSON('users');
@@ -301,7 +391,26 @@ app.post('/api/login', (req, res) => {
   if (!user || !password || user.password !== String(password)) {
     return res.status(401).json({ error: 'Invalid username/email or password' });
   }
+  createServerSession(res, user);
+  const activeSession = getActiveSession();
+  logAudit(activeSession.id, user, 'USER_LOGIN', `${user.name} signed in.`);
   res.json(sanitizeUser(user));
+});
+
+app.post('/api/logout', (req, res) => {
+  const user = getSessionUser(req) || getRequestUser(req);
+  destroyServerSession(req, res);
+  if (user) {
+    const activeSession = getActiveSession();
+    logAudit(activeSession.id, user, 'USER_LOGOUT', `${user.name} logged out securely.`);
+  }
+  res.json({ ok: true });
+});
+
+app.get('/api/me', (req, res) => {
+  const user = getSessionUser(req);
+  if (!user) return res.status(401).json({ authenticated: false });
+  res.json({ authenticated: true, user: sanitizeUser(user) });
 });
 
 app.post('/api/register', (req, res) => {
@@ -398,6 +507,7 @@ app.post('/api/register', (req, res) => {
   );
   addSystemMessage(activeSession.id, `${newUser.name} (${newUser.position}) registered and joined the parliament portal.`);
   broadcastState();
+  createServerSession(res, newUser);
   res.status(201).json(sanitizeUser(newUser));
 });
 

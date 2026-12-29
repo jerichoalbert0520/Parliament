@@ -159,30 +159,23 @@ function goToPortalTab(tab) {
 }
 
 (async function initChamberAuth() {
-  const stored = loadStoredUser();
-  if (!stored) {
-    window.location.href = '/login';
+  const verified = typeof verifyActiveSession === 'function' ? await verifyActiveSession() : loadStoredUser();
+  if (!verified || !verified.id) {
+    saveStoredUser(null);
+    window.location.replace('/login');
     return;
   }
-  try {
-    const res = await fetch('/api/users');
-    const users = await res.json();
-    const fresh = users.find((u) => u.id === stored.id);
-    if (!fresh) {
-      saveStoredUser(null);
-      window.location.href = '/login';
-      return;
-    }
-    enterChamber(fresh);
-  } catch {
-    enterChamber(stored);
-  }
+  enterChamber(verified);
 })();
 
 function logout() {
   currentUser = null;
-  saveStoredUser(null);
-  window.location.href = '/login';
+  if (typeof secureLogout === 'function') {
+    secureLogout(socket);
+  } else {
+    saveStoredUser(null);
+    window.location.replace('/login');
+  }
 }
 
 socket.on('state:sync', (state) => {
@@ -213,7 +206,9 @@ function render() {
     currentUser = freshMe;
     saveStoredUser(freshMe);
     document.getElementById('current-user-name').textContent = currentUser.name;
-    document.getElementById('current-user-avatar').textContent = currentUser.avatar || 'US';
+    const avEl = document.getElementById('current-user-avatar');
+    if (currentUser.photoUrl) avEl.innerHTML = `<img src="${escapeHtml(currentUser.photoUrl)}" alt="${escapeHtml(currentUser.name)}" />`;
+    else avEl.textContent = currentUser.avatar || 'US';
     document.getElementById('nav-admin-link').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
     document.getElementById('chamber-nav-users').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
   }

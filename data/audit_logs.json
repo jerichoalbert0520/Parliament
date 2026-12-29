@@ -1,5 +1,113 @@
 [
   {
+    "id": "log_1798518262279_4vw2w",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2026-12-29T04:24:22.279Z"
+  },
+  {
+    "id": "log_1798518113390_06ozz",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JERICHO ALBERT G. LEGASPINO logged out securely.",
+    "timestamp": "2026-12-29T04:21:53.390Z"
+  },
+  {
+    "id": "log_1798518081280_u55d2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"YEAR END PARTY\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-29T04:21:21.280Z"
+  },
+  {
+    "id": "log_1798518067478_x4vof",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2026-12-29T04:21:07.478Z"
+  },
+  {
+    "id": "log_1798518046469_g43ys",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGOUT",
+    "details": "System Administrator logged out securely.",
+    "timestamp": "2026-12-29T04:20:46.469Z"
+  },
+  {
+    "id": "log_1798518031982_uzlau",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-29T04:20:31.982Z"
+  },
+  {
+    "id": "log_1798516378092_hgiua",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "QR_CHECKIN",
+    "details": "JERICHO ALBERT G. LEGASPINO checked in via QR code (PARL-SESS_1798508079164_34RXU).",
+    "timestamp": "2026-12-29T03:52:58.092Z"
+  },
+  {
+    "id": "log_1798516364470_o1jxu",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T03:52:44.470Z"
+  },
+  {
+    "id": "log_1798516363174_ci1mm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-29T03:52:43.174Z"
+  },
+  {
+    "id": "log_1798516362639_nj3ci",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T03:52:42.639Z"
+  },
+  {
+    "id": "log_1798516360670_yav7n",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T03:52:40.670Z"
+  },
+  {
+    "id": "log_1798516360038_bbifw",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T03:52:40.038Z"
+  },
+  {
     "id": "log_1798513393557_cu2n2",
     "sessionId": "sess_1798508079164_34rxu",
     "actor": "JERICHO ALBERT G. LEGASPINO",

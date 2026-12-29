@@ -53,14 +53,15 @@
     "id": "sess_1798508079164_34rxu",
     "title": "YEAR END PARTY",
     "date": "2026-12-31",
-    "status": "paused",
+    "status": "live",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
     "activeMotionId": "mot_1798508228732_nhit8",
     "attendance": {
       "u_1798505224283_s01e5": {
         "status": "present",
-        "checkInTime": "2026-12-29T01:56:48.103Z"
+        "checkInTime": "2026-12-29T03:52:58.088Z",
+        "method": "qr"
       },
       "u_1798510814929_zy9lt": {
         "status": "present",

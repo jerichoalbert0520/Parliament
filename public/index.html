@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Online Office Parliament</title>
+  <link rel="icon" type="image/png" href="/images/psc-favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/images/psc-favicon.png?v=2" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,7 +15,7 @@
         <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <span class="logo">⚖️</span>
+        <img src="/images/psc-logo.png" alt="PSC Logo" class="brand-logo" />
         <div>
           <h2 id="session-title">Loading Session...</h2>
           <div class="meta">
@@ -305,7 +307,8 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="account-modals.js"></script>
-  <script src="app.js"></script>
+  <script src="session-guard.js"></script>
+  <script src="account-modals.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

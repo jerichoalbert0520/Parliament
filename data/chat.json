@@ -1312,5 +1312,77 @@
     "role": "system",
     "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
     "timestamp": "2026-12-29T02:58:32.054Z"
+  },
+  {
+    "id": "msg_1798516360042_4l2vt",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-29T03:52:40.042Z"
+  },
+  {
+    "id": "msg_1798516360674_3rxd5",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-29T03:52:40.674Z"
+  },
+  {
+    "id": "msg_1798516362642_wa9qx",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-29T03:52:42.642Z"
+  },
+  {
+    "id": "msg_1798516363178_qgwor",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2026-12-29T03:52:43.178Z"
+  },
+  {
+    "id": "msg_1798516364475_wjaii",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-29T03:52:44.475Z"
+  },
+  {
+    "id": "msg_1798516378096_3pmbm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO checked in via QR code (PARL-SESS_1798508079164_34RXU).",
+    "timestamp": "2026-12-29T03:52:58.096Z"
+  },
+  {
+    "id": "msg_1798518081284_sgh2v",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-29T04:21:21.284Z"
+  },
+  {
+    "id": "msg_1798518085955_u9pxn",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "debate",
+    "sender": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "text": "yes",
+    "timestamp": "2026-12-29T04:21:25.955Z"
   }
 ]
