@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Online Office Parliament</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Restricted Access Notice (for Member / Observer) -->
+  <div id="restricted-screen" class="login-overlay hidden">
+    <div class="login-card" style="max-width: 500px;">
+      <div class="crest">🔒</div>
+      <h1>Admin Access Required</h1>
+      <p class="subtitle">
+        You are signed in as <strong id="restricted-user-name"></strong> (<span id="restricted-user-role"></span>).
+        The Admin Dashboard is restricted to <strong>Admin</strong>, <strong>Speaker</strong>, and <strong>Clerk</strong> roles.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="/" class="btn btn-primary">Go to Live Chamber</a>
+        <a href="/user" class="btn btn-outline">Go to My Profile</a>
+        <button class="btn btn-warning" onclick="logout()">Switch Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Application -->
+  <div id="admin-app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="logo">🛡️</span>
+        <div>
+          <h2>Parliament Admin Dashboard</h2>
+          <div class="meta">
+            <span id="admin-session-name" style="font-size: 12px; color: #cbd5e1;">Loading session...</span>
+            <span id="admin-session-badge" class="badge">SCHEDULED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div id="user-menu" class="user-menu">
+          <button type="button" class="user-menu-trigger" onclick="toggleUserMenu(event)" aria-haspopup="true" aria-expanded="false">
+            <span id="current-user-avatar" class="user-menu-avatar">SA</span>
+            <span id="current-user-name" class="user-menu-name">Admin</span>
+            <span class="user-menu-caret">▾</span>
+          </button>
+          <div id="user-menu-dropdown" class="user-menu-dropdown hidden" role="menu">
+            <button type="button" class="user-menu-item" onclick="openAccountAction('profile')">Edit Profile</button>
+            <button type="button" class="user-menu-item" onclick="openAccountAction('password')">Change Password</button>
+            <hr class="user-menu-divider" />
+            <button type="button" class="user-menu-item danger" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="admin-page-shell" class="page-shell">
+      <aside class="sidebar-nav" aria-label="Admin Navigation">
+        <button class="nav-item active" data-tab="dashboard" title="Dashboard" onclick="switchTab('dashboard')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-tab="resolutions" title="Resolutions Passed" onclick="switchTab('resolutions')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          <span>Resolutions Passed</span>
+        </button>
+
+        <div class="nav-group" id="group-psc">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('group-psc')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>PSC Members Office</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <button class="nav-item nav-subitem" data-tab="representatives" title="Representatives" onclick="switchTab('representatives')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/><path d="M6 16a3 3 0 0 1 6 0"/></svg>
+              <span>Representatives</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="contacts" title="Contact Details" onclick="switchTab('contacts')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+              <span>Contact Details</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" data-tab="attendance" title="Attendance Tracker" onclick="switchTab('attendance')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Attendance Tracker</span>
+        </button>
+
+        <div class="nav-group" id="group-parliament">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('group-parliament')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+            <span>Parliamentary System</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <a class="nav-item nav-subitem" href="/" title="Chamber">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Chamber</span>
+            </a>
+            <button class="nav-item nav-subitem" data-tab="sessions" title="Sessions" onclick="switchTab('sessions')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Sessions</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="scan-qr" title="Scan QR" onclick="switchTab('scan-qr')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4"/></svg>
+              <span>Scan QR</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="voting-results" title="Voting Results" onclick="switchTab('voting-results')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg>
+              <span>Voting Results</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="second-motion" title="Second the Motion" onclick="switchTab('second-motion')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><line x1="3" y1="6" x2="21" y2="6"/><polyline points="7 22 3 18 7 14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+              <span>Second the Motion</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" data-tab="evaluation" title="Meeting Evaluation" onclick="switchTab('evaluation')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/></svg>
+          <span>Meeting Evaluation</span>
+        </button>
+
+        <button class="nav-item" data-tab="users" title="Users" onclick="switchTab('users')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Users</span>
+        </button>
+      </aside>
+
+      <main class="page-content">
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="tab-section">
+          <div class="section-head">
+            <div>
+              <h1>Dashboard</h1>
+              <p class="muted">Real-time operational metrics and quick administrative controls.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-success" onclick="quickSessionStatus('live')">Start Session</button>
+              <button class="btn btn-sm btn-warning" onclick="quickSessionStatus('paused')">Pause</button>
+              <button class="btn btn-sm btn-danger" onclick="quickSessionStatus('ended')">End</button>
+              <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=txt" target="_blank">Export TXT</a>
+              <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=csv" target="_blank">Export CSV</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Registered Accounts</span>
+              <strong class="kpi-value" id="kpi-users">0</strong>
+              <small id="kpi-users-sub" class="muted">-</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quorum & Attendance</span>
+              <strong class="kpi-value" id="kpi-quorum">0 / 0</strong>
+              <small id="kpi-quorum-sub" class="muted">-</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Session Motions</span>
+              <strong class="kpi-value" id="kpi-motions">0</strong>
+              <small id="kpi-motions-sub" class="muted">-</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Votes & Audit Events</span>
+              <strong class="kpi-value" id="kpi-votes">0</strong>
+              <small id="kpi-audit-sub" class="muted">-</small>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Quick Chamber Operations</h3>
+              </div>
+              <div class="quick-actions-grid">
+                <button class="btn btn-outline" onclick="bulkAttendance('mark_all_present')">✔ Mark All Present</button>
+                <button class="btn btn-outline" onclick="bulkAttendance('reset_all')">↺ Reset Attendance</button>
+                <button class="btn btn-outline" onclick="clearFloor()">🎙️ Clear Speaker Queue</button>
+                <button class="btn btn-outline" onclick="clearChat()">🧹 Clear Chat Feed</button>
+                <button class="btn btn-primary" onclick="openUserModal()">+ Add New User</button>
+                <button class="btn btn-primary" onclick="openSessionModal()">+ New Session</button>
+              </div>
+              <hr />
+              <div class="panel-header">
+                <h3>Live Floor Snapshot</h3>
+              </div>
+              <div id="overview-floor-info" class="info-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Audit Activity</h3>
+                <a class="btn btn-xs btn-outline" href="/api/export/minutes?format=json" target="_blank">Export JSON</a>
+              </div>
+              <div id="overview-audit-list" class="audit-list" style="max-height: 300px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. RESOLUTIONS PASSED -->
+        <section id="tab-resolutions" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Resolutions Passed</h1>
+              <p class="muted">Official archive of approved motions and resolutions.</p>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=csv" target="_blank">Export CSV</a>
+              <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=txt" target="_blank">Export TXT</a>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="res-search" placeholder="Search passed resolutions by code, title, or author..." oninput="renderResolutions()" />
+            </div>
+            <div id="admin-resolutions-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- 3A. REPRESENTATIVES -->
+        <section id="tab-representatives" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>PSC Representatives</h1>
+              <p class="muted">Directory of parliamentary representatives, officers, and legislative activity.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openUserModal()">+ Add Representative</button>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="rep-search" placeholder="Search representatives by name, position, office, or committee..." oninput="arepPage=1; renderRepresentatives()" />
+            </div>
+            <div id="admin-reps-grid" class="rep-cards-grid"></div>
+            <div id="admin-reps-pagination" class="rep-pagination"></div>
+          </div>
+        </section>
+
+        <!-- 3B. CONTACT DETAILS -->
+        <section id="tab-contacts" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>PSC Members Contact Details</h1>
+              <p class="muted">Official email addresses, phone numbers, and wing office assignments.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openUserModal()">+ Add Member</button>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="contact-search" placeholder="Search by name, email, phone, or office..." oninput="renderContacts()" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Office / Room</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-contacts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ATTENDANCE TRACKER -->
+        <section id="tab-attendance" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Attendance Tracker</h1>
+              <p class="muted">Monitor real-time quorum and manage member check-ins for the active session.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-success" onclick="bulkAttendance('mark_all_present')">✔ Mark All Present</button>
+              <button class="btn btn-sm btn-outline" onclick="bulkAttendance('reset_all')">↺ Reset Attendance</button>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Present</span>
+              <strong class="kpi-value" id="att-kpi-present">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Absent</span>
+              <strong class="kpi-value" id="att-kpi-absent">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quorum Needed</span>
+              <strong class="kpi-value" id="att-kpi-needed">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quorum Status</span>
+              <strong class="kpi-value" id="att-kpi-status">-</strong>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Check-In Time</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-attendance-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5A. SESSIONS -->
+        <section id="tab-sessions" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Sessions & Agenda</h1>
+              <p class="muted">Configure active plenary rules, switch sessions, and manage motions.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-outline" onclick="openMotionModal()">+ Add Motion</button>
+              <button class="btn btn-primary" onclick="openSessionModal()">+ Create Session</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Active Session Configuration</h3>
+              </div>
+              <form id="session-settings-form" class="form-stack">
+                <label>
+                  <span>Session Title</span>
+                  <input type="text" id="set-title" required />
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Session Date</span>
+                    <input type="date" id="set-date" required />
+                  </label>
+                  <label>
+                    <span>Status</span>
+                    <select id="set-status">
+                      <option value="scheduled">Scheduled</option>
+                      <option value="live">Live</option>
+                      <option value="paused">Paused</option>
+                      <option value="ended">Ended</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    <span>Quorum Threshold (%)</span>
+                    <input type="number" id="set-quorum" min="10" max="100" step="5" required />
+                  </label>
+                  <label>
+                    <span>Default Speaking Timer (sec)</span>
+                    <input type="number" id="set-timer" min="15" max="3600" step="15" required />
+                  </label>
+                </div>
+                <label>
+                  <span>Official Session Minutes</span>
+                  <textarea id="set-minutes" rows="3"></textarea>
+                </label>
+                <div class="modal-actions">
+                  <button type="submit" class="btn btn-primary">Save Session Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>All Plenary Sessions</h3>
+              </div>
+              <div id="admin-sessions-list" class="stack-list"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 16px;">
+            <div class="panel-header">
+              <h3>Session Motions & Agenda</h3>
+              <button class="btn btn-xs btn-primary" onclick="openMotionModal()">+ Add Motion</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Title & Author</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Tally</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-motions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5B. SCAN QR -->
+        <section id="tab-scan-qr" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Scan QR — Attendance Check-In</h1>
+              <p class="muted">Share the active session QR code with members or check in a member by code.</p>
+            </div>
+          </div>
+          <div class="qr-layout">
+            <div class="qr-card-visual">
+              <h3 style="margin: 0;">Active Session QR Pass</h3>
+              <div id="admin-qr-svg" class="qr-svg-box"></div>
+              <div id="admin-qr-code-text" class="qr-code-badge">PARL-SESS_101</div>
+              <button class="btn btn-sm btn-outline" onclick="copyQrCode()">📋 Copy Check-In Code</button>
+              <small class="muted">Members can enter or scan this code in their Scan QR tab to check in.</small>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Check In Member via QR Code</h3>
+              </div>
+              <form id="admin-qr-form" class="form-stack">
+                <label>
+                  <span>Select Member</span>
+                  <select id="qr-member-select"></select>
+                </label>
+                <label>
+                  <span>Scanned / Entered QR Code</span>
+                  <input type="text" id="admin-qr-input" placeholder="e.g. PARL-SESS_101" required />
+                </label>
+                <div class="modal-actions">
+                  <button type="submit" class="btn btn-success">✔ Verify & Check In</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5C. VOTING RESULTS -->
+        <section id="tab-voting-results" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Voting Results</h1>
+              <p class="muted">Live and finalized vote tallies across all session motions.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=csv" target="_blank">Export Results CSV</a>
+          </div>
+          <div id="admin-voting-results-list" class="stack-list"></div>
+        </section>
+
+        <!-- 5D. SECOND THE MOTION -->
+        <section id="tab-second-motion" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Second the Motion</h1>
+              <p class="muted">Track endorsements and second pending motions on the agenda.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openMotionModal()">+ Submit Motion</button>
+          </div>
+          <div id="admin-second-list" class="stack-list"></div>
+        </section>
+
+        <!-- 6. MEETING EVALUATION -->
+        <section id="tab-evaluation" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Meeting Evaluation</h1>
+              <p class="muted">Session feedback ratings and passed resolution evaluations.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Responses</span>
+              <strong class="kpi-value" id="eval-count">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Overall Quality</span>
+              <strong class="kpi-value" id="eval-overall">0.0</strong>
+              <small class="muted">out of 5.0</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Floor Fairness</span>
+              <strong class="kpi-value" id="eval-fairness">0.0</strong>
+              <small class="muted">out of 5.0</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Portal Experience</span>
+              <strong class="kpi-value" id="eval-tech">0.0</strong>
+              <small class="muted">out of 5.0</small>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>Passed Resolutions for Evaluation</h3>
+              <span id="admin-eval-res-count" class="badge passed">0 Passed</span>
+            </div>
+            <div id="admin-eval-resolutions-list" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Submitted Evaluations</h3>
+              <select id="admin-eval-filter" style="padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px;" onchange="renderEvaluationsListOnly()">
+                <option value="all">All Evaluations</option>
+              </select>
+            </div>
+            <div id="admin-eval-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. USERS & AUDIT LOGS -->
+        <section id="tab-users" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Users & Role Management</h1>
+              <p class="muted">Add, edit, remove accounts and inspect system audit logs.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openUserModal()">+ Add User</button>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="user-search" placeholder="Search by name, email, or title..." oninput="renderUsersTable()" />
+              <select id="user-role-filter" onchange="renderUsersTable()">
+                <option value="all">All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="speaker">Speaker</option>
+                <option value="clerk">Clerk</option>
+                <option value="member">Member</option>
+                <option value="observer">Observer</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Title</th>
+                    <th>Role</th>
+                    <th>Attendance</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 16px;">
+            <div class="panel-header">
+              <h3>System Audit Logs</h3>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="audit-search" placeholder="Filter by actor, action, or details..." oninput="renderAuditTable()" />
+              <select id="audit-action-filter" onchange="renderAuditTable()">
+                <option value="all">All Actions</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Actor</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div id="user-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="user-modal-title">Add New User</h3>
+      <input type="hidden" id="um-id" />
+      <label class="field-label">Full Name
+        <input type="text" id="um-name" placeholder="e.g. Rep. Marco Silva" />
+      </label>
+      <label class="field-label">Official Title
+        <input type="text" id="um-title" placeholder="e.g. District 6 Representative" />
+      </label>
+      <div class="form-row">
+        <label class="field-label">Email
+          <input type="email" id="um-email" placeholder="marco@parliament.local" />
+        </label>
+        <label class="field-label">Phone
+          <input type="text" id="um-phone" placeholder="+63 917 555 0100" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field-label">Office / Room
+          <input type="text" id="um-office" placeholder="PSC Wing, Room 208" />
+        </label>
+        <label class="field-label">Avatar Initials
+          <input type="text" id="um-avatar" maxlength="3" placeholder="MS" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field-label">Role
+          <select id="um-role">
+            <option value="member">Member</option>
+            <option value="speaker">Speaker</option>
+            <option value="clerk">Clerk</option>
+            <option value="admin">Admin</option>
+            <option value="observer">Observer</option>
+          </select>
+        </label>
+        <label class="field-label">Password <small id="um-pass-hint" class="muted">(default: demo)</small>
+          <input type="password" id="um-password" placeholder="Enter password" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('user-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Session Modal -->
+  <div id="session-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Create New Plenary Session</h3>
+      <label class="field-label">Session Title
+        <input type="text" id="sm-title" placeholder="e.g. 13th Special Plenary Session" />
+      </label>
+      <label class="field-label">Date
+        <input type="date" id="sm-date" />
+      </label>
+      <div class="form-row">
+        <label class="field-label">Quorum (%)
+          <input type="number" id="sm-quorum" value="50" min="10" max="100" />
+        </label>
+        <label class="field-label">Timer (sec)
+          <input type="number" id="sm-timer" value="120" min="15" max="3600" />
+        </label>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="sm-active" checked />
+        <span>Set as active session immediately</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('session-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="createSession()">Create Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Motion Modal -->
+  <div id="admin-motion-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="motion-modal-title">Add New Motion</h3>
+      <input type="hidden" id="mm-id" />
+      <label class="field-label">Code
+        <input type="text" id="mm-code" placeholder="e.g. RES-2026-005" />
+      </label>
+      <label class="field-label">Title
+        <input type="text" id="mm-title" placeholder="Motion title" />
+      </label>
+      <label class="field-label">Description
+        <textarea id="mm-desc" rows="3" placeholder="Full motion text or summary"></textarea>
+      </label>
+      <div class="form-row">
+        <label class="field-label">Voting Mode
+          <select id="mm-mode">
+            <option value="open">Open / Roll-Call</option>
+            <option value="secret">Secret Ballot</option>
+          </select>
+        </label>
+        <label class="field-label" id="mm-status-wrap">Status
+          <select id="mm-status">
+            <option value="scheduled">Scheduled</option>
+            <option value="on_floor">On Floor</option>
+            <option value="under_debate">Under Debate</option>
+            <option value="voting_open">Voting Open</option>
+            <option value="passed">Passed</option>
+            <option value="rejected">Rejected</option>
+            <option value="tabled">Tabled</option>
+          </select>
+        </label>
+      </div>
+      <div class="attach-section">
+        <input type="file" id="mm-files-input" class="hidden" multiple onchange="handleAdminFileSelect(event)" />
+        <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('mm-files-input').click()">📎 Attach File</button>
+        <small class="muted">Up to 10 MB per file</small>
+        <div id="mm-files-preview" class="attach-preview-list"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeAdminMotionModal()">Cancel</button>
+        <button id="mm-submit-btn" class="btn btn-primary" onclick="saveMotion()">Save Motion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evaluation Modal -->
+  <div id="admin-eval-modal" class="modal hidden">
+    <div class="modal-card modal-md">
+      <div class="panel-header">
+        <h3 style="margin:0;">Submit Session & Resolution Feedback</h3>
+        <button type="button" class="btn-icon-remove" style="color:#64748b;" onclick="closeModal('admin-eval-modal')" aria-label="Close">✕</button>
+      </div>
+      <form id="admin-eval-form" class="form-stack">
+        <label>
+          <span>Resolution Passed / Scope</span>
+          <select id="ae-resolution">
+            <option value="">General Session Evaluation</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Overall Quality (1-5)</span>
+            <select id="ae-overall"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+          </label>
+          <label>
+            <span>Floor Fairness (1-5)</span>
+            <select id="ae-fairness"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+          </label>
+        </div>
+        <label>
+          <span>Portal & Technical Experience (1-5)</span>
+          <select id="ae-tech"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+        </label>
+        <label>
+          <span>Comments & Recommendations</span>
+          <textarea id="ae-comments" rows="3" placeholder="Share observations or suggestions on this resolution..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('admin-eval-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Evaluation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="account-modals.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

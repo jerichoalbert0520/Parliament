@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Portal — Online Office Parliament</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="user-app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="logo">⚖️</span>
+        <div>
+          <h2>Parliament User Portal</h2>
+          <div class="meta">
+            <span id="user-session-name" style="font-size: 12px; color: #cbd5e1;">Loading session...</span>
+            <span id="user-session-badge" class="badge">SCHEDULED</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="nav-admin-link" class="main-nav hidden">
+        <a href="/admin" class="nav-link">🛡️ Admin</a>
+      </nav>
+
+      <div class="top-controls">
+        <div id="user-menu" class="user-menu">
+          <button type="button" class="user-menu-trigger" onclick="toggleUserMenu(event)" aria-haspopup="true" aria-expanded="false">
+            <span id="current-user-avatar" class="user-menu-avatar">US</span>
+            <span id="current-user-name" class="user-menu-name">User</span>
+            <span class="user-menu-caret">▾</span>
+          </button>
+          <div id="user-menu-dropdown" class="user-menu-dropdown hidden" role="menu">
+            <button type="button" class="user-menu-item" onclick="openAccountAction('profile')">Edit Profile</button>
+            <button type="button" class="user-menu-item" onclick="openAccountAction('password')">Change Password</button>
+            <hr class="user-menu-divider" />
+            <button type="button" class="user-menu-item danger" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="user-page-shell" class="page-shell">
+      <aside class="sidebar-nav" aria-label="User Navigation">
+        <button class="nav-item active" data-tab="dashboard" title="Dashboard" onclick="switchUserTab('dashboard')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-tab="resolutions" title="Resolutions Passed" onclick="switchUserTab('resolutions')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          <span>Resolutions Passed</span>
+        </button>
+
+        <div class="nav-group" id="ugroup-psc">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('ugroup-psc')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>PSC Members Office</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <button class="nav-item nav-subitem" data-tab="representatives" title="Representatives" onclick="switchUserTab('representatives')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/><path d="M6 16a3 3 0 0 1 6 0"/></svg>
+              <span>Representatives</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="contacts" title="Contact Details" onclick="switchUserTab('contacts')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+              <span>Contact Details</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" data-tab="attendance" title="Attendance Tracker" onclick="switchUserTab('attendance')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Attendance Tracker</span>
+        </button>
+
+        <div class="nav-group" id="ugroup-parliament">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('ugroup-parliament')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+            <span>Parliamentary System</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <a class="nav-item nav-subitem" href="/" title="Chamber">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Chamber</span>
+            </a>
+            <button class="nav-item nav-subitem" data-tab="sessions" title="Sessions" onclick="switchUserTab('sessions')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Sessions</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="scan-qr" title="Scan QR" onclick="switchUserTab('scan-qr')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4"/></svg>
+              <span>Scan QR</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="voting-results" title="Voting Results" onclick="switchUserTab('voting-results')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg>
+              <span>Voting Results</span>
+            </button>
+            <button class="nav-item nav-subitem" data-tab="second-motion" title="Second the Motion" onclick="switchUserTab('second-motion')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><line x1="3" y1="6" x2="21" y2="6"/><polyline points="7 22 3 18 7 14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+              <span>Second the Motion</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" data-tab="evaluation" title="Meeting Evaluation" onclick="switchUserTab('evaluation')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/></svg>
+          <span>Meeting Evaluation</span>
+        </button>
+      </aside>
+
+      <main class="page-content">
+        <!-- 1. DASHBOARD -->
+        <section id="utab-dashboard" class="utab-section">
+          <div class="profile-hero" style="margin-bottom: 16px;">
+            <div class="profile-identity">
+              <div id="profile-avatar" class="avatar-lg">US</div>
+              <div>
+                <div class="profile-name-row">
+                  <h1 id="profile-name">User Name</h1>
+                  <span id="profile-role" class="role-tag">member</span>
+                  <span id="profile-attendance-badge" class="badge">ABSENT</span>
+                </div>
+                <p id="profile-title" class="muted" style="margin: 4px 0 0;">Official Title</p>
+                <small id="profile-checkin-time" class="muted"></small>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button id="checkin-toggle-btn" class="btn btn-success" onclick="toggleSelfAttendance()">✔ Check In</button>
+              <button id="submit-motion-btn" class="btn btn-outline" onclick="openModal('user-motion-modal')">+ Submit Motion</button>
+              <a href="/" class="btn btn-primary">Enter Live Chamber →</a>
+            </div>
+          </div>
+
+          <div id="open-votes-banner" class="panel open-vote-panel hidden" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>🗳️ Active Voting Open Now</h3>
+              <span class="badge voting_open">ACTION NEEDED</span>
+            </div>
+            <div id="open-votes-list" class="stack-list"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Votes Cast</span>
+              <strong class="kpi-value" id="stat-votes">0</strong>
+              <small id="stat-votes-sub" class="muted">Yes 0 · No 0 · Abstain 0</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Motions Authored</span>
+              <strong class="kpi-value" id="stat-authored">0</strong>
+              <small class="muted">Submitted to agenda</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Motions Seconded</span>
+              <strong class="kpi-value" id="stat-seconded">0</strong>
+              <small class="muted">Supported on the floor</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Amendments Proposed</span>
+              <strong class="kpi-value" id="stat-amendments">0</strong>
+              <small class="muted">Legislative revisions</small>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>My Voting History</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Motion</th>
+                      <th>My Vote</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-votes-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>My Recent Activity Log</h3>
+              </div>
+              <div id="user-logs-list" class="audit-list" style="max-height: 320px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. RESOLUTIONS PASSED -->
+        <section id="utab-resolutions" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Resolutions Passed</h1>
+              <p class="muted">Approved motions and legislative resolutions from plenary sessions.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=txt" target="_blank">Download Minutes</a>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="ures-search" placeholder="Search passed resolutions..." oninput="renderUserResolutions()" />
+            </div>
+            <div id="user-resolutions-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- 3A. REPRESENTATIVES -->
+        <section id="utab-representatives" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>PSC Representatives</h1>
+              <p class="muted">Official roster of parliamentary representatives and officers.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="urep-search" placeholder="Search representatives by name, position, office, or committee..." oninput="urepPage=1; renderUserReps()" />
+            </div>
+            <div id="user-reps-grid" class="rep-cards-grid"></div>
+            <div id="user-reps-pagination" class="rep-pagination"></div>
+          </div>
+        </section>
+
+        <!-- 3B. CONTACT DETAILS -->
+        <section id="utab-contacts" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>PSC Members Contact Details</h1>
+              <p class="muted">Official contact directory of parliament members and offices.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="openAccountAction('profile')">Edit My Contact Info</button>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input type="text" id="ucontact-search" placeholder="Search by name, email, phone, or office..." oninput="renderUserContacts()" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Office / Room</th>
+                  </tr>
+                </thead>
+                <tbody id="user-contacts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ATTENDANCE TRACKER -->
+        <section id="utab-attendance" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Attendance Tracker</h1>
+              <p class="muted">Check in for the current session and view live chamber quorum.</p>
+            </div>
+            <button id="att-self-btn" class="btn btn-success" onclick="toggleSelfAttendance()">✔ Check In</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Present</span>
+              <strong class="kpi-value" id="uatt-present">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Absent</span>
+              <strong class="kpi-value" id="uatt-absent">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quorum Needed</span>
+              <strong class="kpi-value" id="uatt-needed">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Quorum Status</span>
+              <strong class="kpi-value" id="uatt-status">-</strong>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Check-In Time</th>
+                  </tr>
+                </thead>
+                <tbody id="user-attendance-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5A. SESSIONS -->
+        <section id="utab-sessions" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Sessions & My Motions</h1>
+              <p class="muted">Active plenary session details, agenda items, and your legislative contributions.</p>
+            </div>
+            <div class="btn-group">
+              <button id="tab-new-motion-btn" class="btn btn-outline" onclick="openModal('user-motion-modal')">+ Submit Motion</button>
+              <a href="/" class="btn btn-primary">Enter Live Chamber →</a>
+            </div>
+          </div>
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Active Session Details</h3>
+              </div>
+              <div id="user-session-details" class="info-list"></div>
+              <hr />
+              <h4 class="sub-heading">Motions I Authored</h4>
+              <div id="user-authored-list" class="stack-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Session Agenda</h3>
+              </div>
+              <div id="user-agenda-list" class="stack-list"></div>
+              <hr />
+              <h4 class="sub-heading">My Proposed Amendments</h4>
+              <div id="user-amendments-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5B. SCAN QR -->
+        <section id="utab-scan-qr" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Scan QR — Quick Check-In</h1>
+              <p class="muted">Use your member pass or enter the active session QR code to mark yourself present.</p>
+            </div>
+          </div>
+          <div class="qr-layout">
+            <div class="qr-card-visual">
+              <h3 style="margin: 0;">My Member QR Pass</h3>
+              <div id="user-qr-svg" class="qr-svg-box"></div>
+              <div id="user-qr-id" class="qr-code-badge">MEMBER</div>
+              <small id="user-qr-hint" class="muted">Active session code shown by secretariat</small>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Check In with Session QR Code</h3>
+              </div>
+              <p class="muted" style="font-size: 13px; margin: 0;">
+                Enter the session QR code displayed on the chamber screen (active code: <strong id="user-expected-qr"></strong>) to check in immediately.
+              </p>
+              <form id="user-qr-form" class="form-stack">
+                <label>
+                  <span>Session Check-In Code</span>
+                  <input type="text" id="user-qr-input" placeholder="e.g. PARL-SESS_101" required />
+                </label>
+                <div class="modal-actions">
+                  <button type="button" class="btn btn-outline" onclick="fillSessionQr()">Auto-Fill Active Code</button>
+                  <button type="submit" id="user-qr-submit" class="btn btn-success">✔ Verify & Check In</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5C. VOTING RESULTS -->
+        <section id="utab-voting-results" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Voting Results</h1>
+              <p class="muted">Live tallies and outcomes for all motions in the current session.</p>
+            </div>
+          </div>
+          <div id="user-voting-results-list" class="stack-list"></div>
+        </section>
+
+        <!-- 5D. SECOND THE MOTION -->
+        <section id="utab-second-motion" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Second the Motion</h1>
+              <p class="muted">Endorse pending motions to help advance them to floor debate and voting.</p>
+            </div>
+          </div>
+          <div id="user-second-list" class="stack-list"></div>
+        </section>
+
+        <!-- 6. MEETING EVALUATION -->
+        <section id="utab-evaluation" class="utab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Meeting Evaluation</h1>
+              <p class="muted">Rate passed resolutions and today's parliamentary session.</p>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>Passed Resolutions for Evaluation</h3>
+              <span id="user-eval-res-count" class="badge passed">0 Passed</span>
+            </div>
+            <div id="user-eval-resolutions-list" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Session Feedback Feed</h3>
+            </div>
+            <div id="user-eval-list" class="stack-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Submit Motion Modal -->
+  <div id="user-motion-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Submit New Motion / Resolution</h3>
+      <label class="field-label">Code (optional)
+        <input type="text" id="um-code" placeholder="e.g. RES-2026-008" />
+      </label>
+      <label class="field-label">Title
+        <input type="text" id="um-title" placeholder="Motion title" />
+      </label>
+      <label class="field-label">Description
+        <textarea id="um-desc" rows="4" placeholder="Full text or summary..."></textarea>
+      </label>
+      <label class="field-label">Voting Mode
+        <select id="um-mode">
+          <option value="open">Open / Roll-Call Vote</option>
+          <option value="secret">Secret Ballot</option>
+        </select>
+      </label>
+      <div class="attach-section">
+        <input type="file" id="um-files-input" class="hidden" multiple onchange="handleUserFileSelect(event)" />
+        <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('um-files-input').click()">📎 Attach File</button>
+        <small class="muted">Up to 10 MB per file</small>
+        <div id="um-files-preview" class="attach-preview-list"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeUserMotionModal()">Cancel</button>
+        <button id="um-submit-btn" class="btn btn-primary" onclick="submitUserMotion()">Submit Motion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evaluation Modal -->
+  <div id="user-eval-modal" class="modal hidden">
+    <div class="modal-card modal-md">
+      <div class="panel-header">
+        <h3 style="margin:0;">Submit Session & Resolution Feedback</h3>
+        <button type="button" class="btn-icon-remove" style="color:#64748b;" onclick="closeModal('user-eval-modal')" aria-label="Close">✕</button>
+      </div>
+      <form id="user-eval-form" class="form-stack">
+        <label>
+          <span>Resolution Passed / Scope</span>
+          <select id="ue-resolution">
+            <option value="">General Session Evaluation</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Overall Quality (1-5)</span>
+            <select id="ue-overall"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+          </label>
+          <label>
+            <span>Floor Fairness (1-5)</span>
+            <select id="ue-fairness"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+          </label>
+        </div>
+        <label>
+          <span>Portal & Technical Experience (1-5)</span>
+          <select id="ue-tech"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select>
+        </label>
+        <label>
+          <span>Comments & Suggestions</span>
+          <textarea id="ue-comments" rows="3" placeholder="Share feedback on this passed resolution or session..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('user-eval-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Evaluation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="account-modals.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "mot_1",
+    "sessionId": "sess_101",
+    "code": "RES-2026-001",
+    "title": "Resolution on Paperless Office & E-Parliament Adoption",
+    "description": "Mandates that all committee reports, resolutions, and memoranda be submitted digitally through the online parliament portal starting next quarter.",
+    "authorName": "Rep. Clara Cruz",
+    "status": "rejected",
+    "secondedBy": [
+      "Rep. David Lim",
+      "Rep. Hanna Tan"
+    ],
+    "amendments": [
+      {
+        "id": "amd_1",
+        "authorName": "Rep. David Lim",
+        "text": "Provide a 60-day transition window for archived physical records.",
+        "createdAt": "2026-12-27T07:34:34.018Z"
+      }
+    ],
+    "votingMode": "open",
+    "result": {
+      "aye": 0,
+      "nay": 0,
+      "abstain": 0,
+      "outcome": "REJECTED",
+      "closedAt": "2026-12-27T07:35:08.738Z"
+    },
+    "createdAt": "2026-12-27T07:34:34.018Z"
+  },
+  {
+    "id": "mot_2",
+    "sessionId": "sess_101",
+    "code": "BILL-2026-014",
+    "title": "Updated Hybrid Work & Flexible Hours Framework",
+    "description": "Establishes a standardized 3-day onsite and 2-day remote schedule for eligible administrative staff, subject to quarterly productivity reviews.",
+    "authorName": "Rep. Sofia Mendoza",
+    "status": "under_debate",
+    "secondedBy": [
+      "Marcus Reyes",
+      "Hon. Elena Santos"
+    ],
+    "amendments": [
+      {
+        "id": "amd_1798503508841_w202z",
+        "authorName": "Hon. Elena Santos",
+        "text": "asdasdasd",
+        "createdAt": "2026-12-29T00:18:28.841Z"
+      }
+    ],
+    "votingMode": "open",
+    "result": null,
+    "createdAt": "2026-12-27T07:34:34.018Z"
+  },
+  {
+    "id": "mot_3",
+    "sessionId": "sess_101",
+    "code": "RES-2026-002",
+    "title": "Annual Employee Wellness & Mental Health Grant",
+    "description": "Allocates an annual stipend per employee for ergonomic equipment, counseling, or preventive health checkups.",
+    "authorName": "Rep. Rafael Garcia",
+    "status": "scheduled",
+    "secondedBy": [],
+    "amendments": [],
+    "votingMode": "secret",
+    "result": null,
+    "createdAt": "2026-12-27T07:34:34.018Z"
+  },
+  {
+    "id": "mot_1798505289709_mnbjc",
+    "sessionId": "sess_1798504506166_if8af",
+    "code": "789",
+    "title": "SAMPLE",
+    "description": "SAMPLE TEXT",
+    "authorId": "u_1798505224283_s01e5",
+    "authorName": "JERICHO ALBERT G. LEGASPINO",
+    "status": "passed",
+    "secondedBy": [
+      "JERICHO ALBERT G. LEGASPINO",
+      "Marcus Reyes",
+      "System Administrator"
+    ],
+    "amendments": [
+      {
+        "id": "amd_1798506311962_vqn9z",
+        "authorId": "u_1798505224283_s01e5",
+        "authorName": "JERICHO ALBERT G. LEGASPINO",
+        "text": "HOTDOG",
+        "createdAt": "2026-12-29T01:05:11.962Z"
+      }
+    ],
+    "votingMode": "secret",
+    "result": {
+      "aye": 1,
+      "nay": 0,
+      "abstain": 0,
+      "outcome": "PASSED",
+      "closedAt": "2026-12-29T01:32:25.670Z"
+    },
+    "createdAt": "2026-12-29T00:48:09.709Z"
+  },
+  {
+    "id": "mot_1798508228732_nhit8",
+    "sessionId": "sess_1798508079164_34rxu",
+    "code": "123",
+    "title": "YEAR END PARTY",
+    "description": "BOTOHAN AHA TA MAG YEAR END PARTY",
+    "authorId": "u_1798505224283_s01e5",
+    "authorName": "JERICHO ALBERT G. LEGASPINO",
+    "status": "on_floor",
+    "secondedBy": [],
+    "amendments": [],
+    "votingMode": "open",
+    "result": null,
+    "createdAt": "2026-12-29T01:37:08.732Z"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "u_admin",
+    "name": "System Administrator",
+    "title": "Parliament Systems Admin",
+    "role": "admin",
+    "password": "12345678",
+    "avatar": "SA",
+    "username": "admin",
+    "email": "admin@parliament.local",
+    "phone": "+63 917 555 0110",
+    "office": "Provincial Statistical Office (PSO)"
+  },
+  {
+    "id": "u_1798505224283_s01e5",
+    "username": "jericho",
+    "email": "jericho@sample.com",
+    "name": "JERICHO ALBERT G. LEGASPINO",
+    "title": "Information Services",
+    "role": "member",
+    "password": "12345",
+    "avatar": "JA",
+    "createdAt": "2026-12-29T00:47:04.283Z",
+    "phone": "+63 917 555 0119",
+    "office": "Provincial Statistical Office (PSO)",
+    "committee": "",
+    "photoUrl": "/uploads/file_1798513392823_vpzc2_2x2_pic_optimized_250.png"
+  },
+  {
+    "id": "u_1798510814929_zy9lt",
+    "username": "john",
+    "email": "john@sample.com",
+    "name": "JOHN LOUIE D. PASOS",
+    "title": "Parliament Member",
+    "role": "member",
+    "password": "12345678",
+    "avatar": "JL",
+    "createdAt": "2026-12-29T02:20:14.929Z",
+    "phone": "0998673621",
+    "office": "Provincial Statistical Office (PSO)"
+  }
+]

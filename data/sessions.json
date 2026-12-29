@@ -1,0 +1,73 @@
+[
+  {
+    "id": "sess_101",
+    "title": "12th Regular Plenary Session",
+    "date": "2026-12-27",
+    "status": "live",
+    "quorumThreshold": 0.5,
+    "defaultSpeakingSeconds": 120,
+    "activeMotionId": "mot_1",
+    "attendance": {
+      "u_admin": {
+        "status": "absent",
+        "checkInTime": null
+      }
+    },
+    "minutes": "Session convened for regular legislative business. Agenda items include Office Digitalization, Hybrid Work Policy, and Annual Wellness Grant.",
+    "isActive": false
+  },
+  {
+    "id": "sess_1798504245743_blh9i",
+    "title": "BALIK TRABAHO",
+    "date": "2026-12-29",
+    "status": "scheduled",
+    "quorumThreshold": 0.1,
+    "defaultSpeakingSeconds": 120,
+    "activeMotionId": null,
+    "attendance": {},
+    "minutes": "MEETING TA NINYO PARA PETSA BALIK TRABAHO",
+    "isActive": false
+  },
+  {
+    "id": "sess_1798504506166_if8af",
+    "title": "BALIK TRABAHO(2)",
+    "date": "2026-12-29",
+    "status": "scheduled",
+    "quorumThreshold": 0.5,
+    "defaultSpeakingSeconds": 120,
+    "activeMotionId": "mot_1798505289709_mnbjc",
+    "attendance": {
+      "u_1798505224283_s01e5": {
+        "status": "present",
+        "checkInTime": "2026-12-29T01:32:03.075Z"
+      },
+      "u_admin": {
+        "status": "absent",
+        "checkInTime": null
+      }
+    },
+    "minutes": "",
+    "isActive": false
+  },
+  {
+    "id": "sess_1798508079164_34rxu",
+    "title": "YEAR END PARTY",
+    "date": "2026-12-31",
+    "status": "paused",
+    "quorumThreshold": 0.5,
+    "defaultSpeakingSeconds": 120,
+    "activeMotionId": "mot_1798508228732_nhit8",
+    "attendance": {
+      "u_1798505224283_s01e5": {
+        "status": "present",
+        "checkInTime": "2026-12-29T01:56:48.103Z"
+      },
+      "u_1798510814929_zy9lt": {
+        "status": "present",
+        "checkInTime": "2026-12-29T02:37:22.046Z"
+      }
+    },
+    "minutes": "",
+    "isActive": true
+  }
+]

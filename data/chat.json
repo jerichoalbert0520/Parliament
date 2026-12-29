@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "msg_1798504198949_2e56j",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Chamber chat feed was cleared by System Administrator.",
+    "timestamp": "2026-12-29T00:29:58.949Z"
+  },
+  {
+    "id": "msg_1798504289485_jqw6w",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-29T00:31:29.485Z"
+  },
+  {
+    "id": "msg_1798504347186_qniu0",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-29T00:32:27.186Z"
+  },
+  {
+    "id": "msg_1798504447583_5izcm",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-29T00:34:07.583Z"
+  },
+  {
+    "id": "msg_1798504464444_ituxf",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:34:24.444Z"
+  },
+  {
+    "id": "msg_1798504513462_dawos",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-29T00:35:13.462Z"
+  },
+  {
+    "id": "msg_1798504541077_6szo9",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by Hon. Elena Santos: [123] BALIK TRABAHO",
+    "timestamp": "2026-12-29T00:35:41.077Z"
+  },
+  {
+    "id": "msg_1798504572145_ttwd2",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by Hon. Elena Santos: [456] NICE ONE",
+    "timestamp": "2026-12-29T00:36:12.145Z"
+  },
+  {
+    "id": "msg_1798504573872_wbqau",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:36:13.872Z"
+  },
+  {
+    "id": "msg_1798504574489_pm079",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T00:36:14.489Z"
+  },
+  {
+    "id": "msg_1798504574936_7cq6f",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:36:14.936Z"
+  },
+  {
+    "id": "msg_1798505224292_qspgk",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO (member) registered and joined the parliament portal.",
+    "timestamp": "2026-12-29T00:47:04.292Z"
+  },
+  {
+    "id": "msg_1798505256282_jt1v8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:47:36.282Z"
+  },
+  {
+    "id": "msg_1798505289716_asrqq",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by JERICHO ALBERT G. LEGASPINO: [789] SAMPLE",
+    "timestamp": "2026-12-29T00:48:09.716Z"
+  },
+  {
+    "id": "msg_1798505329377_wx2qd",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:49.377Z"
+  },
+  {
+    "id": "msg_1798505330137_jhrpc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:50.137Z"
+  },
+  {
+    "id": "msg_1798505330825_ucguc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:50.825Z"
+  },
+  {
+    "id": "msg_1798505331442_45c0i",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:51.442Z"
+  },
+  {
+    "id": "msg_1798505331777_mydbp",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:51.777Z"
+  },
+  {
+    "id": "msg_1798505332265_9dg5x",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:48:52.265Z"
+  },
+  {
+    "id": "msg_1798505356408_p0cl6",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:49:16.408Z"
+  },
+  {
+    "id": "msg_1798505356702_pub4w",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T00:49:16.702Z"
+  },
+  {
+    "id": "msg_1798505389291_7k1dy",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:49:49.291Z"
+  },
+  {
+    "id": "msg_1798505401059_yavd9",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:50:01.059Z"
+  },
+  {
+    "id": "msg_1798505406867_5zjc8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] status changed to TABLED.",
+    "timestamp": "2026-12-29T00:50:06.867Z"
+  },
+  {
+    "id": "msg_1798505408979_gv5eg",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] status changed to TABLED.",
+    "timestamp": "2026-12-29T00:50:08.979Z"
+  },
+  {
+    "id": "msg_1798505418212_mt28s",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:18.212Z"
+  },
+  {
+    "id": "msg_1798505419252_0z7zp",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:19.252Z"
+  },
+  {
+    "id": "msg_1798505420019_cey4l",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:20.019Z"
+  },
+  {
+    "id": "msg_1798505480210_t0wx7",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO requested the floor to speak.",
+    "timestamp": "2026-12-29T00:51:20.210Z"
+  },
+  {
+    "id": "msg_1798505495956_dzcv4",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [789].",
+    "timestamp": "2026-12-29T00:51:35.956Z"
+  },
+  {
+    "id": "msg_1798505647083_ajvoj",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Marcus Reyes SECONDED motion [789].",
+    "timestamp": "2026-12-29T00:54:07.083Z"
+  },
+  {
+    "id": "msg_1798505718311_ngi4h",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-29T00:55:18.311Z"
+  },
+  {
+    "id": "msg_1798505722291_fjvpe",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-29T00:55:22.291Z"
+  },
+  {
+    "id": "msg_1798505726231_facyo",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T00:55:26.231Z"
+  },
+  {
+    "id": "msg_1798505745327_ae07l",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:55:45.328Z"
+  },
+  {
+    "id": "msg_1798505745696_by6kh",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T00:55:45.696Z"
+  },
+  {
+    "id": "msg_1798505746192_kawam",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T00:55:46.192Z"
+  },
+  {
+    "id": "msg_1798506206822_5kqxd",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [123].",
+    "timestamp": "2026-12-29T01:03:26.822Z"
+  },
+  {
+    "id": "msg_1798506217422_0ti33",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [456].",
+    "timestamp": "2026-12-29T01:03:37.422Z"
+  },
+  {
+    "id": "msg_1798506222535_7mz2s",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:42.535Z"
+  },
+  {
+    "id": "msg_1798506224663_7nbok",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:44.663Z"
+  },
+  {
+    "id": "msg_1798506226511_lcla2",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:46.511Z"
+  },
+  {
+    "id": "msg_1798506293472_05mfw",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:04:53.472Z"
+  },
+  {
+    "id": "msg_1798506301261_jdfmc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:05:01.261Z"
+  },
+  {
+    "id": "msg_1798506311971_id0gq",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Amendment proposed by JERICHO ALBERT G. LEGASPINO on [789]: \"HOTDOG\"",
+    "timestamp": "2026-12-29T01:05:11.971Z"
+  },
+  {
+    "id": "msg_1798506481849_8bzom",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:08:01.849Z"
+  },
+  {
+    "id": "msg_1798506482729_q45xj",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:08:02.729Z"
+  },
+  {
+    "id": "msg_1798506629013_ux2ym",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:10:29.013Z"
+  },
+  {
+    "id": "msg_1798506642641_5q6b5",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:10:42.641Z"
+  },
+  {
+    "id": "msg_1798506645129_zjxxt",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:10:45.129Z"
+  },
+  {
+    "id": "msg_1798506645889_40tgc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:10:45.889Z"
+  },
+  {
+    "id": "msg_1798506652824_gge8y",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:10:52.824Z"
+  },
+  {
+    "id": "msg_1798506908524_npn5o",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:08.524Z"
+  },
+  {
+    "id": "msg_1798506934443_a3rll",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:34.443Z"
+  },
+  {
+    "id": "msg_1798506935525_d0dw8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:35.525Z"
+  },
+  {
+    "id": "msg_1798506936164_wj6b0",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:36.164Z"
+  },
+  {
+    "id": "msg_1798506937005_mj5h1",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:37.005Z"
+  },
+  {
+    "id": "msg_1798506941693_aqrla",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:15:41.693Z"
+  },
+  {
+    "id": "msg_1798506943252_pnzed",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:43.252Z"
+  },
+  {
+    "id": "msg_1798506943917_ge64m",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:43.917Z"
+  },
+  {
+    "id": "msg_1798506944428_5l7xp",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:44.428Z"
+  },
+  {
+    "id": "msg_1798506945052_gl7ec",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.052Z"
+  },
+  {
+    "id": "msg_1798506945252_2plru",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.252Z"
+  },
+  {
+    "id": "msg_1798506945444_x2laf",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.444Z"
+  },
+  {
+    "id": "msg_1798506945612_i89gz",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.612Z"
+  },
+  {
+    "id": "msg_1798506945788_w5iod",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.788Z"
+  },
+  {
+    "id": "msg_1798506945972_1xarb",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:45.972Z"
+  },
+  {
+    "id": "msg_1798506946153_mo5my",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.153Z"
+  },
+  {
+    "id": "msg_1798506946317_0swau",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.317Z"
+  },
+  {
+    "id": "msg_1798506946484_46ak8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.484Z"
+  },
+  {
+    "id": "msg_1798506946660_ribmk",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.660Z"
+  },
+  {
+    "id": "msg_1798506946836_ixja3",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.836Z"
+  },
+  {
+    "id": "msg_1798506946989_m9wcf",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:46.989Z"
+  },
+  {
+    "id": "msg_1798506947175_u21or",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:47.175Z"
+  },
+  {
+    "id": "msg_1798506947335_uz417",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:47.335Z"
+  },
+  {
+    "id": "msg_1798506947973_v4jgu",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:47.973Z"
+  },
+  {
+    "id": "msg_1798506948153_kwhno",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:48.153Z"
+  },
+  {
+    "id": "msg_1798506948325_jop5o",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:48.325Z"
+  },
+  {
+    "id": "msg_1798506948500_r6jxo",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:48.500Z"
+  },
+  {
+    "id": "msg_1798506948669_j7a9d",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:48.669Z"
+  },
+  {
+    "id": "msg_1798506948975_w7oqd",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:15:48.975Z"
+  },
+  {
+    "id": "msg_1798506951780_v1h8x",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (SECRET) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:15:51.780Z"
+  },
+  {
+    "id": "msg_1798506976451_c5fy2",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (SECRET) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:16:16.451Z"
+  },
+  {
+    "id": "msg_1798506985200_obrd8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [789].",
+    "timestamp": "2026-12-29T01:16:25.200Z"
+  },
+  {
+    "id": "msg_1798507056049_6qrov",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:17:36.049Z"
+  },
+  {
+    "id": "msg_1798507089539_npuxk",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:18:09.539Z"
+  },
+  {
+    "id": "msg_1798507188512_rtock",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:48.512Z"
+  },
+  {
+    "id": "msg_1798507188878_qqfou",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:48.878Z"
+  },
+  {
+    "id": "msg_1798507189215_wqcru",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:49.215Z"
+  },
+  {
+    "id": "msg_1798507189784_ygm7y",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:49.784Z"
+  },
+  {
+    "id": "msg_1798507190146_9qrid",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:50.146Z"
+  },
+  {
+    "id": "msg_1798507190822_hg3nw",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:19:50.822Z"
+  },
+  {
+    "id": "msg_1798507362648_ih0fu",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO requested the floor to speak.",
+    "timestamp": "2026-12-29T01:22:42.648Z"
+  },
+  {
+    "id": "msg_1798507371402_g49ed",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Speaker recognizes JERICHO ALBERT G. LEGASPINO (Floor).",
+    "timestamp": "2026-12-29T01:22:51.402Z"
+  },
+  {
+    "id": "msg_1798507425434_08bng",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:23:45.434Z"
+  },
+  {
+    "id": "msg_1798507438296_ttmnh",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:23:58.296Z"
+  },
+  {
+    "id": "msg_1798507595940_g3ikn",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:26:35.940Z"
+  },
+  {
+    "id": "msg_1798507742826_tnajt",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:29:02.826Z"
+  },
+  {
+    "id": "msg_1798507746529_793ph",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] is now UNDER DEBATE.",
+    "timestamp": "2026-12-29T01:29:06.529Z"
+  },
+  {
+    "id": "msg_1798507750197_661gw",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [456] by System Administrator.",
+    "timestamp": "2026-12-29T01:29:10.197Z"
+  },
+  {
+    "id": "msg_1798507756842_psmv3",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [456].",
+    "timestamp": "2026-12-29T01:29:16.842Z"
+  },
+  {
+    "id": "msg_1798507794137_e1to8",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:29:54.137Z"
+  },
+  {
+    "id": "msg_1798507802080_7im1j",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "⚠️ POINT OF ORDER raised by System Administrator",
+    "timestamp": "2026-12-29T01:30:02.080Z"
+  },
+  {
+    "id": "msg_1798507821233_9ffga",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "⚠️ POINT OF ORDER raised by JERICHO ALBERT G. LEGASPINO: \"pa notice\"",
+    "timestamp": "2026-12-29T01:30:21.233Z"
+  },
+  {
+    "id": "msg_1798507826117_78uoh",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Speaker recognizes JERICHO ALBERT G. LEGASPINO (Point of Order).",
+    "timestamp": "2026-12-29T01:30:26.117Z"
+  },
+  {
+    "id": "msg_1798507838132_iwrfk",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:38.132Z"
+  },
+  {
+    "id": "msg_1798507840525_0ta56",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:40.525Z"
+  },
+  {
+    "id": "msg_1798507841076_dzqxw",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:41.076Z"
+  },
+  {
+    "id": "msg_1798507858688_tl2jr",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:58.688Z"
+  },
+  {
+    "id": "msg_1798507859207_awxpf",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:59.207Z"
+  },
+  {
+    "id": "msg_1798507859589_x3sc4",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:30:59.589Z"
+  },
+  {
+    "id": "msg_1798507860566_1lgka",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:00.566Z"
+  },
+  {
+    "id": "msg_1798507874015_lfl2v",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:14.015Z"
+  },
+  {
+    "id": "msg_1798507874602_pe10p",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:14.602Z"
+  },
+  {
+    "id": "msg_1798507877608_5v4g6",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:17.608Z"
+  },
+  {
+    "id": "msg_1798507877929_m9wg5",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:17.929Z"
+  },
+  {
+    "id": "msg_1798507878256_whpoc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"BALIK TRABAHO\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:18.256Z"
+  },
+  {
+    "id": "msg_1798507878657_dcuw5",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"NICE ONE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:18.657Z"
+  },
+  {
+    "id": "msg_1798507878911_yrurn",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[789] \"SAMPLE\" is now on the floor.",
+    "timestamp": "2026-12-29T01:31:18.911Z"
+  },
+  {
+    "id": "msg_1798507893816_hnxkb",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:33.816Z"
+  },
+  {
+    "id": "msg_1798507894736_7vk13",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Hon. Elena Santos marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:34.736Z"
+  },
+  {
+    "id": "msg_1798507907689_4n1ls",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:47.689Z"
+  },
+  {
+    "id": "msg_1798507923082_676la",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:32:03.082Z"
+  },
+  {
+    "id": "msg_1798507938232_b1010",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (SECRET) on [789] by System Administrator.",
+    "timestamp": "2026-12-29T01:32:18.232Z"
+  },
+  {
+    "id": "msg_1798507945679_y826a",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [789]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:32:25.679Z"
+  },
+  {
+    "id": "msg_1798507945692_1as1b",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📜 Official summary for [789] \"SAMPLE\" has been posted to the Resolutions Passed page.",
+    "timestamp": "2026-12-29T01:32:25.692Z"
+  },
+  {
+    "id": "msg_1798508141544_4sfy4",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-29T01:35:41.544Z"
+  },
+  {
+    "id": "msg_1798508228745_29382",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by JERICHO ALBERT G. LEGASPINO: [123] YEAR END PARTY",
+    "timestamp": "2026-12-29T01:37:08.745Z"
+  },
+  {
+    "id": "msg_1798508248513_6wuxl",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"YEAR END PARTY\" is now on the floor.",
+    "timestamp": "2026-12-29T01:37:28.513Z"
+  },
+  {
+    "id": "msg_1798508263553_bparj",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-29T01:37:43.553Z"
+  },
+  {
+    "id": "msg_1798508270728_c0p3b",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-29T01:37:50.728Z"
+  },
+  {
+    "id": "msg_1798508272561_h6way",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2026-12-29T01:37:52.561Z"
+  },
+  {
+    "id": "msg_1798508282754_fi7t8",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [123].",
+    "timestamp": "2026-12-29T01:38:02.754Z"
+  },
+  {
+    "id": "msg_1798508425456_aza8a",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [123] by System Administrator.",
+    "timestamp": "2026-12-29T01:40:25.456Z"
+  },
+  {
+    "id": "msg_1798508486698_8lke7",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"YEAR END PARTY\" is now on the floor.",
+    "timestamp": "2026-12-29T01:41:26.698Z"
+  },
+  {
+    "id": "msg_1798508555455_ehq1j",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-29T01:42:35.455Z"
+  },
+  {
+    "id": "msg_1798509252591_fmjam",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-29T01:54:12.591Z"
+  },
+  {
+    "id": "msg_1798509408111_8x68j",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:56:48.111Z"
+  },
+  {
+    "id": "msg_1798510814939_jbai3",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS (member) registered and joined the parliament portal.",
+    "timestamp": "2026-12-29T02:20:14.939Z"
+  },
+  {
+    "id": "msg_1798511718083_rj9ng",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-29T02:35:18.083Z"
+  },
+  {
+    "id": "msg_1798511719107_fbabn",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-29T02:35:19.107Z"
+  },
+  {
+    "id": "msg_1798511842054_gomhw",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T02:37:22.054Z"
+  },
+  {
+    "id": "msg_1798511991815_rgjg2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-29T02:39:51.815Z"
+  },
+  {
+    "id": "msg_1798513109533_phmpi",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [123].",
+    "timestamp": "2026-12-29T02:58:29.533Z"
+  },
+  {
+    "id": "msg_1798513112054_h7jgj",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-29T02:58:32.054Z"
+  }
+]

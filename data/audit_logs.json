@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "log_1798513393557_cu2n2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2026-12-29T03:03:13.557Z"
+  },
+  {
+    "id": "log_1798513317202_ola5n",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2026-12-29T03:01:57.202Z"
+  },
+  {
+    "id": "log_1798513282121_96tdx",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2026-12-29T03:01:22.121Z"
+  },
+  {
+    "id": "log_1798513112049_e0opi",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"YEAR END PARTY\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-29T02:58:32.049Z"
+  },
+  {
+    "id": "log_1798513109529_ai9p8",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-29T02:58:29.529Z"
+  },
+  {
+    "id": "log_1798513046760_lp18z",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (System Administrator -> System Administrator, Parliament Systems Admin).",
+    "timestamp": "2026-12-29T02:57:26.760Z"
+  },
+  {
+    "id": "log_1798512449601_zvfjo",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JOHN LOUIE D. PASOS -> JOHN LOUIE D. PASOS, Parliament Member).",
+    "timestamp": "2026-12-29T02:47:29.601Z"
+  },
+  {
+    "id": "log_1798511991811_jbon6",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T02:39:51.811Z"
+  },
+  {
+    "id": "log_1798511849170_8oln8",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Rep. Clara Cruz (member).",
+    "timestamp": "2026-12-29T02:37:29.170Z"
+  },
+  {
+    "id": "log_1798511848727_85l6z",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Rep. David Lim (member).",
+    "timestamp": "2026-12-29T02:37:28.727Z"
+  },
+  {
+    "id": "log_1798511848260_j7p6j",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Rep. Sofia Mendoza (member).",
+    "timestamp": "2026-12-29T02:37:28.260Z"
+  },
+  {
+    "id": "log_1798511847423_28ng9",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Rep. Rafael Garcia (member).",
+    "timestamp": "2026-12-29T02:37:27.423Z"
+  },
+  {
+    "id": "log_1798511846920_ut0uf",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Rep. Hanna Tan (member).",
+    "timestamp": "2026-12-29T02:37:26.920Z"
+  },
+  {
+    "id": "log_1798511846345_pqqbm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Public Gallery (observer).",
+    "timestamp": "2026-12-29T02:37:26.345Z"
+  },
+  {
+    "id": "log_1798511842050_ndxys",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T02:37:22.050Z"
+  },
+  {
+    "id": "log_1798511840701_40zu1",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Marcus Reyes (clerk).",
+    "timestamp": "2026-12-29T02:37:20.701Z"
+  },
+  {
+    "id": "log_1798511833900_z2k4m",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_DELETED",
+    "details": "Deleted user Hon. Elena Santos (speaker).",
+    "timestamp": "2026-12-29T02:37:13.900Z"
+  },
+  {
+    "id": "log_1798511719102_3djl3",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T02:35:19.102Z"
+  },
+  {
+    "id": "log_1798511718078_tk5cq",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T02:35:18.078Z"
+  },
+  {
+    "id": "log_1798510814935_fa75a",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "USER_REGISTERED",
+    "details": "Registered new member account (john@sample.com).",
+    "timestamp": "2026-12-29T02:20:14.935Z"
+  },
+  {
+    "id": "log_1798509408107_zllqs",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:56:48.107Z"
+  },
+  {
+    "id": "log_1798509252587_kzx9a",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"YEAR END PARTY\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-29T01:54:12.587Z"
+  },
+  {
+    "id": "log_1798508555451_40670",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"YEAR END PARTY\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-29T01:42:35.451Z"
+  },
+  {
+    "id": "log_1798508486694_31pml",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:41:26.694Z"
+  },
+  {
+    "id": "log_1798508428561_exsny",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted YES on [123].",
+    "timestamp": "2026-12-29T01:40:28.561Z"
+  },
+  {
+    "id": "log_1798508425463_7oce6",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:40:25.463Z"
+  },
+  {
+    "id": "log_1798508282750_3ihgo",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-29T01:38:02.750Z"
+  },
+  {
+    "id": "log_1798508272553_9naoq",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-29T01:37:52.553Z"
+  },
+  {
+    "id": "log_1798508270723_z3lah",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T01:37:50.723Z"
+  },
+  {
+    "id": "log_1798508263548_nsomm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T01:37:43.548Z"
+  },
+  {
+    "id": "log_1798508248509_it01m",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:37:28.509Z"
+  },
+  {
+    "id": "log_1798508228740_azwi8",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [123] YEAR END PARTY",
+    "timestamp": "2026-12-29T01:37:08.740Z"
+  },
+  {
+    "id": "log_1798508141539_5p7dc",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"YEAR END PARTY\".",
+    "timestamp": "2026-12-29T01:35:41.539Z"
+  },
+  {
+    "id": "log_1798508079168_a4d2f",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_CREATED",
+    "details": "Created new session \"YEAR END PARTY\".",
+    "timestamp": "2026-12-29T01:34:39.168Z"
+  },
+  {
+    "id": "log_1798508005245_fqhqm",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [123] BALIK TRABAHO",
+    "timestamp": "2026-12-29T01:33:25.245Z"
+  },
+  {
+    "id": "log_1798508003247_8t64i",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [456] NICE ONE",
+    "timestamp": "2026-12-29T01:33:23.247Z"
+  },
+  {
+    "id": "log_1798507945688_84v1b",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "RESOLUTION_POSTED",
+    "details": "Posted official summary for [789] \"SAMPLE\" to Resolutions Passed.",
+    "timestamp": "2026-12-29T01:32:25.688Z"
+  },
+  {
+    "id": "log_1798507945674_m5o4s",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:32:25.674Z"
+  },
+  {
+    "id": "log_1798507942889_u1t4c",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Cast secret ballot on [789].",
+    "timestamp": "2026-12-29T01:32:22.889Z"
+  },
+  {
+    "id": "log_1798507938238_qtgqz",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:32:18.238Z"
+  },
+  {
+    "id": "log_1798507923079_7j41m",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:32:03.079Z"
+  },
+  {
+    "id": "log_1798507907685_gqrsw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:47.685Z"
+  },
+  {
+    "id": "log_1798507894732_lo6o9",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:34.732Z"
+  },
+  {
+    "id": "log_1798507893812_obop1",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:31:33.812Z"
+  },
+  {
+    "id": "log_1798507878907_6kx5f",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:31:18.907Z"
+  },
+  {
+    "id": "log_1798507878653_tmu54",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:31:18.653Z"
+  },
+  {
+    "id": "log_1798507878252_re2ad",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:31:18.252Z"
+  },
+  {
+    "id": "log_1798507877924_s6gk3",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:31:17.924Z"
+  },
+  {
+    "id": "log_1798507877604_rulsc",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:31:17.604Z"
+  },
+  {
+    "id": "log_1798507874598_gfjsm",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:31:14.598Z"
+  },
+  {
+    "id": "log_1798507874011_yni7t",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:31:14.011Z"
+  },
+  {
+    "id": "log_1798507860562_izvkn",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:31:00.562Z"
+  },
+  {
+    "id": "log_1798507859585_g2zxo",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:30:59.585Z"
+  },
+  {
+    "id": "log_1798507859203_ii8p5",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:30:59.203Z"
+  },
+  {
+    "id": "log_1798507858683_uawyu",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:30:58.683Z"
+  },
+  {
+    "id": "log_1798507841072_nu1rr",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:30:41.072Z"
+  },
+  {
+    "id": "log_1798507840521_grdkp",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:30:40.521Z"
+  },
+  {
+    "id": "log_1798507838128_9t12w",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:30:38.128Z"
+  },
+  {
+    "id": "log_1798507821239_j9vw2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "POINT_OF_ORDER",
+    "details": "pa notice",
+    "timestamp": "2026-12-29T01:30:21.239Z"
+  },
+  {
+    "id": "log_1798507802087_6xb3r",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "POINT_OF_ORDER",
+    "details": "Queued",
+    "timestamp": "2026-12-29T01:30:02.087Z"
+  },
+  {
+    "id": "log_1798507794132_h95bf",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:29:54.132Z"
+  },
+  {
+    "id": "log_1798507756838_uyx67",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [456].",
+    "timestamp": "2026-12-29T01:29:16.838Z"
+  },
+  {
+    "id": "log_1798507750204_hdmuw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:29:10.204Z"
+  },
+  {
+    "id": "log_1798507746536_ojg2m",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:29:06.536Z"
+  },
+  {
+    "id": "log_1798507742821_p4gv2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:29:02.822Z"
+  },
+  {
+    "id": "log_1798507595934_p5qvr",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-29T01:26:35.934Z"
+  },
+  {
+    "id": "log_1798507438292_r9ql6",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:23:58.292Z"
+  },
+  {
+    "id": "log_1798507435019_tfh7o",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:23:55.019Z"
+  },
+  {
+    "id": "log_1798507425440_1ljtu",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:23:45.440Z"
+  },
+  {
+    "id": "log_1798507362653_4pvmz",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "REQUEST_FLOOR",
+    "details": "Queued",
+    "timestamp": "2026-12-29T01:22:42.653Z"
+  },
+  {
+    "id": "log_1798507190818_xoqei",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:19:50.818Z"
+  },
+  {
+    "id": "log_1798507190139_xkfy8",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:19:50.139Z"
+  },
+  {
+    "id": "log_1798507189779_6jo26",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:19:49.779Z"
+  },
+  {
+    "id": "log_1798507189211_bpg6c",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:19:49.211Z"
+  },
+  {
+    "id": "log_1798507188874_dqt20",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T01:19:48.874Z"
+  },
+  {
+    "id": "log_1798507188508_71hn4",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:19:48.508Z"
+  },
+  {
+    "id": "log_1798507089535_ckyai",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:18:09.535Z"
+  },
+  {
+    "id": "log_1798507084870_86jlt",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Cast secret ballot on [789].",
+    "timestamp": "2026-12-29T01:18:04.871Z"
+  },
+  {
+    "id": "log_1798507056045_sjt07",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:17:36.045Z"
+  },
+  {
+    "id": "log_1798506985196_lbdfg",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [789].",
+    "timestamp": "2026-12-29T01:16:25.196Z"
+  },
+  {
+    "id": "log_1798506976457_jztn4",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:16:16.457Z"
+  },
+  {
+    "id": "log_1798506951786_g5xga",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:15:51.786Z"
+  },
+  {
+    "id": "log_1798506948981_atcxp",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:48.981Z"
+  },
+  {
+    "id": "log_1798506948675_izlsw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:48.675Z"
+  },
+  {
+    "id": "log_1798506948506_u1b9b",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:48.506Z"
+  },
+  {
+    "id": "log_1798506948331_tloux",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:48.331Z"
+  },
+  {
+    "id": "log_1798506948158_ucqd2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:48.158Z"
+  },
+  {
+    "id": "log_1798506947978_odnef",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:47.979Z"
+  },
+  {
+    "id": "log_1798506947343_vhlfx",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:47.343Z"
+  },
+  {
+    "id": "log_1798506947181_omzpa",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:47.181Z"
+  },
+  {
+    "id": "log_1798506946994_0184r",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.994Z"
+  },
+  {
+    "id": "log_1798506946842_ps252",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.842Z"
+  },
+  {
+    "id": "log_1798506946668_eg0hy",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.668Z"
+  },
+  {
+    "id": "log_1798506946490_67rsh",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.490Z"
+  },
+  {
+    "id": "log_1798506946324_x2x12",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.324Z"
+  },
+  {
+    "id": "log_1798506946159_qn9bp",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:46.159Z"
+  },
+  {
+    "id": "log_1798506945978_imsyf",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.978Z"
+  },
+  {
+    "id": "log_1798506945794_z8m1n",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.794Z"
+  },
+  {
+    "id": "log_1798506945618_pfe6f",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.618Z"
+  },
+  {
+    "id": "log_1798506945450_x76i3",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.450Z"
+  },
+  {
+    "id": "log_1798506945258_h3b4l",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.258Z"
+  },
+  {
+    "id": "log_1798506945058_t6xs0",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:45.058Z"
+  },
+  {
+    "id": "log_1798506944435_q18ob",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:44.435Z"
+  },
+  {
+    "id": "log_1798506943923_m9h41",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:43.923Z"
+  },
+  {
+    "id": "log_1798506943259_dkrz6",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:43.259Z"
+  },
+  {
+    "id": "log_1798506941689_lp1u3",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T01:15:41.689Z"
+  },
+  {
+    "id": "log_1798506937011_7or58",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:37.011Z"
+  },
+  {
+    "id": "log_1798506936170_pufps",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:36.170Z"
+  },
+  {
+    "id": "log_1798506935531_ye1f2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:35.531Z"
+  },
+  {
+    "id": "log_1798506934450_lzjlp",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:34.450Z"
+  },
+  {
+    "id": "log_1798506928287_4qewx",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:15:28.287Z"
+  },
+  {
+    "id": "log_1798506926687_8oi6k",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:15:26.687Z"
+  },
+  {
+    "id": "log_1798506908531_vssaw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[456] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T01:15:08.531Z"
+  },
+  {
+    "id": "log_1798506652819_6q8s6",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T01:10:52.819Z"
+  },
+  {
+    "id": "log_1798506645896_wziqn",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:10:45.896Z"
+  },
+  {
+    "id": "log_1798506645136_c6zu4",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:10:45.136Z"
+  },
+  {
+    "id": "log_1798506642649_h1cft",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:10:42.649Z"
+  },
+  {
+    "id": "log_1798506629009_lfeww",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:10:29.009Z"
+  },
+  {
+    "id": "log_1798506482726_gxe5j",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:08:02.726Z"
+  },
+  {
+    "id": "log_1798506481845_utkmu",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:08:01.845Z"
+  },
+  {
+    "id": "log_1798506474661_bhzdu",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:54.661Z"
+  },
+  {
+    "id": "log_1798506474428_jhysw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:54.428Z"
+  },
+  {
+    "id": "log_1798506474213_nzi6k",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:54.213Z"
+  },
+  {
+    "id": "log_1798506473940_t4m1x",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:53.940Z"
+  },
+  {
+    "id": "log_1798506473701_wgkzn",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:53.701Z"
+  },
+  {
+    "id": "log_1798506473446_ddhet",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:53.446Z"
+  },
+  {
+    "id": "log_1798506469349_nyjvq",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:49.349Z"
+  },
+  {
+    "id": "log_1798506468788_hfuq2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:48.788Z"
+  },
+  {
+    "id": "log_1798506468556_vtqaf",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:48.556Z"
+  },
+  {
+    "id": "log_1798506468238_m7xfm",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:48.238Z"
+  },
+  {
+    "id": "log_1798506467672_9577c",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:47.672Z"
+  },
+  {
+    "id": "log_1798506466678_axmck",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T01:07:46.678Z"
+  },
+  {
+    "id": "log_1798506311966_0jqcj",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "AMENDMENT_PROPOSED",
+    "details": "On [789]: HOTDOG",
+    "timestamp": "2026-12-29T01:05:11.966Z"
+  },
+  {
+    "id": "log_1798506301268_ovcuo",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T01:05:01.268Z"
+  },
+  {
+    "id": "log_1798506293468_1c0lb",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 1, Nay: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-29T01:04:53.468Z"
+  },
+  {
+    "id": "log_1798506226507_qth0o",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:46.507Z"
+  },
+  {
+    "id": "log_1798506224660_u93nk",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:44.660Z"
+  },
+  {
+    "id": "log_1798506222532_chbx4",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T01:03:42.532Z"
+  },
+  {
+    "id": "log_1798506217419_0enk0",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [456].",
+    "timestamp": "2026-12-29T01:03:37.419Z"
+  },
+  {
+    "id": "log_1798506206818_3thkb",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-29T01:03:26.818Z"
+  },
+  {
+    "id": "log_1798505746188_rit59",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T00:55:46.188Z"
+  },
+  {
+    "id": "log_1798505745692_wrrs0",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T00:55:45.692Z"
+  },
+  {
+    "id": "log_1798505745324_tshdb",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T00:55:45.324Z"
+  },
+  {
+    "id": "log_1798505739849_5451u",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T00:55:39.849Z"
+  },
+  {
+    "id": "log_1798505739082_26sb8",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted ABSTAIN on [789].",
+    "timestamp": "2026-12-29T00:55:39.082Z"
+  },
+  {
+    "id": "log_1798505738424_bjg1g",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted NAY on [789].",
+    "timestamp": "2026-12-29T00:55:38.424Z"
+  },
+  {
+    "id": "log_1798505737609_1nopz",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T00:55:37.609Z"
+  },
+  {
+    "id": "log_1798505736897_k0p51",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted NAY on [789].",
+    "timestamp": "2026-12-29T00:55:36.897Z"
+  },
+  {
+    "id": "log_1798505736097_7kl43",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T00:55:36.097Z"
+  },
+  {
+    "id": "log_1798505734329_7lz9g",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [789].",
+    "timestamp": "2026-12-29T00:55:34.329Z"
+  },
+  {
+    "id": "log_1798505726238_quopa",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T00:55:26.238Z"
+  },
+  {
+    "id": "log_1798505722287_2aooy",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-29T00:55:22.287Z"
+  },
+  {
+    "id": "log_1798505718306_5w1bw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [789]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-29T00:55:18.306Z"
+  },
+  {
+    "id": "log_1798505647079_tdgvh",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Marcus Reyes",
+    "role": "clerk",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [789].",
+    "timestamp": "2026-12-29T00:54:07.079Z"
+  },
+  {
+    "id": "log_1798505495951_v0ljm",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [789].",
+    "timestamp": "2026-12-29T00:51:35.951Z"
+  },
+  {
+    "id": "log_1798505480215_10s3v",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "REQUEST_FLOOR",
+    "details": "Queued",
+    "timestamp": "2026-12-29T00:51:20.215Z"
+  },
+  {
+    "id": "log_1798505420015_x1vn2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:20.015Z"
+  },
+  {
+    "id": "log_1798505419248_9dvij",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:19.248Z"
+  },
+  {
+    "id": "log_1798505418208_s00sp",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:50:18.208Z"
+  },
+  {
+    "id": "log_1798505408986_hjire",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> TABLED",
+    "timestamp": "2026-12-29T00:50:08.986Z"
+  },
+  {
+    "id": "log_1798505406875_gwczl",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[789] -> TABLED",
+    "timestamp": "2026-12-29T00:50:06.875Z"
+  },
+  {
+    "id": "log_1798505401055_qouh3",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T00:50:01.055Z"
+  },
+  {
+    "id": "log_1798505389286_jogyk",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:49:49.286Z"
+  },
+  {
+    "id": "log_1798505356699_5hio2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T00:49:16.699Z"
+  },
+  {
+    "id": "log_1798505356405_b4zf2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T00:49:16.405Z"
+  },
+  {
+    "id": "log_1798505332261_pxhd8",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T00:48:52.261Z"
+  },
+  {
+    "id": "log_1798505331773_nfs1u",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T00:48:51.773Z"
+  },
+  {
+    "id": "log_1798505331437_qatws",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T00:48:51.437Z"
+  },
+  {
+    "id": "log_1798505330821_586ll",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T00:48:50.821Z"
+  },
+  {
+    "id": "log_1798505330133_rkcos",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T00:48:50.133Z"
+  },
+  {
+    "id": "log_1798505329373_3d8nz",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [789] to the floor.",
+    "timestamp": "2026-12-29T00:48:49.373Z"
+  },
+  {
+    "id": "log_1798505289712_8h2p2",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [789] SAMPLE",
+    "timestamp": "2026-12-29T00:48:09.712Z"
+  },
+  {
+    "id": "log_1798505256278_0xs6q",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-29T00:47:36.279Z"
+  },
+  {
+    "id": "log_1798505224288_ert1e",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_REGISTERED",
+    "details": "Registered new member account (jericho@sample.com).",
+    "timestamp": "2026-12-29T00:47:04.288Z"
+  },
+  {
+    "id": "log_1798504574932_d7eix",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T00:36:14.932Z"
+  },
+  {
+    "id": "log_1798504574482_gl1gv",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-29T00:36:14.482Z"
+  },
+  {
+    "id": "log_1798504573866_q1yp8",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-29T00:36:13.866Z"
+  },
+  {
+    "id": "log_1798504572139_3tay7",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [456] NICE ONE",
+    "timestamp": "2026-12-29T00:36:12.139Z"
+  },
+  {
+    "id": "log_1798504541071_tbude",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [123] BALIK TRABAHO",
+    "timestamp": "2026-12-29T00:35:41.071Z"
+  },
+  {
+    "id": "log_1798504513457_22ggg",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO(2)\".",
+    "timestamp": "2026-12-29T00:35:13.457Z"
+  },
+  {
+    "id": "log_1798504506172_qebd9",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_CREATED",
+    "details": "Created new session \"BALIK TRABAHO(2)\".",
+    "timestamp": "2026-12-29T00:35:06.172Z"
+  },
+  {
+    "id": "log_1798504464441_syxhl",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:34:24.441Z"
+  },
+  {
+    "id": "log_1798504447578_y4r83",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-29T00:34:07.578Z"
+  },
+  {
+    "id": "log_1798504347181_vnaj4",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-29T00:32:27.181Z"
+  },
+  {
+    "id": "log_1798504289481_m2jhf",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-29T00:31:29.481Z"
+  },
+  {
+    "id": "log_1798504245746_zj2h0",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_CREATED",
+    "details": "Created new session \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-29T00:30:45.746Z"
+  },
+  {
+    "id": "log_1798504198947_jkvgb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:58.947Z"
+  },
+  {
+    "id": "log_1798504198743_wav9i",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:58.743Z"
+  },
+  {
+    "id": "log_1798504198432_mm360",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:58.432Z"
+  },
+  {
+    "id": "log_1798504198277_1ponb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:58.277Z"
+  },
+  {
+    "id": "log_1798504198149_arwou",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:58.149Z"
+  },
+  {
+    "id": "log_1798504197871_qcskn",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:57.871Z"
+  },
+  {
+    "id": "log_1798504197732_hi4zw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:57.732Z"
+  },
+  {
+    "id": "log_1798504197428_cg1ij",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:57.428Z"
+  },
+  {
+    "id": "log_1798504197286_psq8m",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:57.286Z"
+  },
+  {
+    "id": "log_1798504197166_4j2ek",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:57.166Z"
+  },
+  {
+    "id": "log_1798504196874_a1w54",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.874Z"
+  },
+  {
+    "id": "log_1798504196748_5dywm",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.748Z"
+  },
+  {
+    "id": "log_1798504196464_6gsg4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.464Z"
+  },
+  {
+    "id": "log_1798504196318_at29v",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.318Z"
+  },
+  {
+    "id": "log_1798504196181_5acl1",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.181Z"
+  },
+  {
+    "id": "log_1798504196034_h9bfl",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:56.034Z"
+  },
+  {
+    "id": "log_1798504195905_h28ys",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.906Z"
+  },
+  {
+    "id": "log_1798504195656_px7ds",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.656Z"
+  },
+  {
+    "id": "log_1798504195499_wojfk",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.499Z"
+  },
+  {
+    "id": "log_1798504195372_e8lbj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.372Z"
+  },
+  {
+    "id": "log_1798504195248_3qbez",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.248Z"
+  },
+  {
+    "id": "log_1798504195015_csv4p",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:55.015Z"
+  },
+  {
+    "id": "log_1798504194861_3i1hf",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:54.861Z"
+  },
+  {
+    "id": "log_1798504194559_5pdf6",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:54.559Z"
+  },
+  {
+    "id": "log_1798504194120_l71s8",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:54.120Z"
+  },
+  {
+    "id": "log_1798504191142_xhmny",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:51.142Z"
+  },
+  {
+    "id": "log_1798504188831_70mz2",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-29T00:29:48.831Z"
+  },
+  {
+    "id": "log_1798504185591_22nmb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_BULK",
+    "details": "All attendance statuses reset to ABSENT.",
+    "timestamp": "2026-12-29T00:29:45.591Z"
+  },
+  {
+    "id": "log_1798504184874_mfhhx",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_BULK",
+    "details": "All attendance statuses reset to ABSENT.",
+    "timestamp": "2026-12-29T00:29:44.874Z"
+  },
+  {
+    "id": "log_1798504171702_ii0p4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T00:29:31.702Z"
+  },
+  {
+    "id": "log_1798504169669_3bo53",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T00:29:29.669Z"
+  },
+  {
+    "id": "log_1798504127576_zyf1q",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:28:47.576Z"
+  },
+  {
+    "id": "log_1798504124508_nhgqb",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as ABSENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:28:44.508Z"
+  },
+  {
+    "id": "log_1798503891233_3a7yn",
+    "sessionId": "sess_101",
+    "actor": "Rep. Hanna Tan",
+    "role": "member",
+    "action": "POINT_OF_ORDER",
+    "details": "KANUS A NI TAMAN",
+    "timestamp": "2026-12-29T00:24:51.233Z"
+  },
+  {
+    "id": "log_1798503833409_io1y6",
+    "sessionId": "sess_101",
+    "actor": "Rep. Hanna Tan",
+    "role": "member",
+    "action": "REQUEST_FLOOR",
+    "details": "Queued",
+    "timestamp": "2026-12-29T00:23:53.409Z"
+  },
+  {
+    "id": "log_1798503806355_9aa6x",
+    "sessionId": "sess_101",
+    "actor": "Rep. Hanna Tan",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [RES-2026-001].",
+    "timestamp": "2026-12-29T00:23:26.355Z"
+  },
+  {
+    "id": "log_1798503775591_wxr8c",
+    "sessionId": "sess_101",
+    "actor": "Rep. David Lim",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [RES-2026-001].",
+    "timestamp": "2026-12-29T00:22:55.591Z"
+  },
+  {
+    "id": "log_1798503620784_xsioj",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-29T00:20:20.784Z"
+  },
+  {
+    "id": "log_1798503600086_p1tez",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MINUTES_UPDATED",
+    "details": "Official session minutes were updated.",
+    "timestamp": "2026-12-29T00:20:00.086Z"
+  },
+  {
+    "id": "log_1798503508845_d4uwr",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "AMENDMENT_PROPOSED",
+    "details": "On [BILL-2026-014]: asdasdasd",
+    "timestamp": "2026-12-29T00:18:28.845Z"
+  },
+  {
+    "id": "log_1798503495061_o0rw5",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:15.061Z"
+  },
+  {
+    "id": "log_1798503493726_7vcqh",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:13.726Z"
+  },
+  {
+    "id": "log_1798503492043_et1dn",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:12.043Z"
+  },
+  {
+    "id": "log_1798503491550_v2ypi",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:11.550Z"
+  },
+  {
+    "id": "log_1798503490990_birsr",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:10.990Z"
+  },
+  {
+    "id": "log_1798503490326_d6v67",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:10.326Z"
+  },
+  {
+    "id": "log_1798503489131_6y4jl",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> UNDER_DEBATE",
+    "timestamp": "2026-12-29T00:18:09.131Z"
+  },
+  {
+    "id": "log_1798503460063_p0wt2",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "POINT_OF_ORDER",
+    "details": "Queued",
+    "timestamp": "2026-12-29T00:17:40.063Z"
+  },
+  {
+    "id": "log_1798503436909_y1ali",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [BILL-2026-014].",
+    "timestamp": "2026-12-29T00:17:16.909Z"
+  },
+  {
+    "id": "log_1798503436248_61dfy",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "VOTE_CAST",
+    "details": "Voted NAY on [BILL-2026-014].",
+    "timestamp": "2026-12-29T00:17:16.248Z"
+  },
+  {
+    "id": "log_1798503434899_16d0i",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "VOTE_CAST",
+    "details": "Voted AYE on [BILL-2026-014].",
+    "timestamp": "2026-12-29T00:17:14.899Z"
+  },
+  {
+    "id": "log_1798503428036_c9h1j",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[BILL-2026-014] -> VOTING_OPEN",
+    "timestamp": "2026-12-29T00:17:08.036Z"
+  },
+  {
+    "id": "log_1798503424552_tnteq",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-29T00:17:04.552Z"
+  },
+  {
+    "id": "log_1798503364969_0lva9",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-29T00:16:04.969Z"
+  },
+  {
+    "id": "log_1798503345736_rf9gv",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [BILL-2026-014].",
+    "timestamp": "2026-12-29T00:15:45.736Z"
+  },
+  {
+    "id": "log_1798503340313_ppo08",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Hon. Elena Santos marked as PRESENT (by Hon. Elena Santos).",
+    "timestamp": "2026-12-29T00:15:40.313Z"
+  },
+  {
+    "id": "log_1798503331054_243js",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "REQUEST_FLOOR",
+    "details": "Queued",
+    "timestamp": "2026-12-29T00:15:31.054Z"
+  },
+  {
+    "id": "log_1798356987061_nvsaz",
+    "sessionId": "sess_101",
+    "actor": "Marcus Reyes",
+    "role": "clerk",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [BILL-2026-014].",
+    "timestamp": "2026-12-27T07:36:27.061Z"
+  },
+  {
+    "id": "log_1798356968322_6qb7c",
+    "sessionId": "sess_101",
+    "actor": "Marcus Reyes",
+    "role": "clerk",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "Marcus Reyes marked as PRESENT (by Marcus Reyes).",
+    "timestamp": "2026-12-27T07:36:08.322Z"
+  },
+  {
+    "id": "log_1798356963811_ejrz2",
+    "sessionId": "sess_101",
+    "actor": "Marcus Reyes",
+    "role": "clerk",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-27T07:36:03.811Z"
+  },
+  {
+    "id": "log_1798356911860_8zuft",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-27T07:35:11.860Z"
+  },
+  {
+    "id": "log_1798356908741_pf5ev",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-001]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-27T07:35:08.741Z"
+  },
+  {
+    "id": "log_1798356907963_d4w3e",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-001]. Aye: 0, Nay: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-27T07:35:07.963Z"
+  },
+  {
+    "id": "log_1798356905922_u35rz",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:05.922Z"
+  },
+  {
+    "id": "log_1798356905759_2wmmd",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:05.759Z"
+  },
+  {
+    "id": "log_1798356905584_ll86m",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:05.584Z"
+  },
+  {
+    "id": "log_1798356905288_nziuf",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:05.288Z"
+  },
+  {
+    "id": "log_1798356904640_f2zkh",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:04.640Z"
+  },
+  {
+    "id": "log_1798356903499_v96op",
+    "sessionId": "sess_101",
+    "actor": "Hon. Elena Santos",
+    "role": "speaker",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> VOTING_OPEN",
+    "timestamp": "2026-12-27T07:35:03.499Z"
+  },
+  {
+    "id": "log_1798356874023_l6hyv",
+    "sessionId": "sess_101",
+    "actor": "System",
+    "role": "system",
+    "action": "SYSTEM_SEED",
+    "details": "Initialized 12th Regular Plenary Session with 3 motions and 8 user accounts.",
+    "timestamp": "2026-12-27T07:34:34.023Z"
+  }
+]

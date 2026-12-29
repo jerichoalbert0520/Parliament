@@ -1,0 +1,39 @@
+[
+  {
+    "id": "res_1798507364654_7vc6h",
+    "motionId": "mot_1798505289709_mnbjc",
+    "sessionId": "sess_1798504506166_if8af",
+    "sessionTitle": "BALIK TRABAHO(2)",
+    "sessionDate": "2026-12-29",
+    "code": "789",
+    "title": "SAMPLE",
+    "description": "SAMPLE TEXT",
+    "authorName": "JERICHO ALBERT G. LEGASPINO",
+    "secondedBy": [
+      "JERICHO ALBERT G. LEGASPINO",
+      "Marcus Reyes",
+      "System Administrator"
+    ],
+    "amendments": [
+      {
+        "id": "amd_1798506311962_vqn9z",
+        "authorId": "u_1798505224283_s01e5",
+        "authorName": "JERICHO ALBERT G. LEGASPINO",
+        "text": "HOTDOG",
+        "createdAt": "2026-12-29T01:05:11.962Z"
+      }
+    ],
+    "votingMode": "secret",
+    "votes": {
+      "yes": 1,
+      "no": 0,
+      "abstain": 0,
+      "total": 1,
+      "approvalRate": 100
+    },
+    "rollCall": [],
+    "presidingActor": "System Administrator",
+    "passedAt": "2026-12-29T01:32:25.670Z",
+    "summary": "During the BALIK TRABAHO(2) (2026-12-29), motion [789] \"SAMPLE\" authored by JERICHO ALBERT G. LEGASPINO was PASSED via Secret Ballot with 1 Yes, 0 No, and 0 Abstain (100% Yes out of 1 vote cast). Seconded by JERICHO ALBERT G. LEGASPINO, Marcus Reyes, System Administrator. 1 proposed amendment recorded on the floor. Summary of measure: SAMPLE TEXT"
+  }
+]

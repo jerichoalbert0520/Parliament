@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Online Office Parliament</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-card auth-card-register-clean">
+      <div class="auth-header" style="margin-bottom: 18px;">
+        <div class="crest">⚖️</div>
+        <h1>Online Office Parliament</h1>
+        <p class="subtitle">Sign in with your username or email to continue.</p>
+      </div>
+
+      <div id="already-signed-in" class="auth-session-banner hidden">
+        <div>
+          Signed in as <strong id="signed-in-name"></strong>
+          <span id="signed-in-role" class="role-tag"></span>
+        </div>
+        <div class="btn-group">
+          <a href="/" class="btn btn-xs btn-primary">Chamber</a>
+          <a href="/user" class="btn btn-xs btn-outline">Dashboard</a>
+          <a href="/admin" id="signed-in-admin-btn" class="btn btn-xs btn-outline hidden">Admin</a>
+          <button type="button" class="btn btn-xs btn-danger" onclick="signOutCurrent()">Logout</button>
+        </div>
+      </div>
+
+      <div id="auth-error" class="auth-alert hidden"></div>
+
+      <form id="login-form" class="reg-form-stack">
+        <label class="reg-field">
+          <span class="reg-label">USERNAME OR EMAIL <span class="req">*</span></span>
+          <input
+            type="text"
+            id="login-identifier"
+            autocomplete="username"
+            placeholder="Enter username or email"
+            required
+          />
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">PASSWORD <span class="req">*</span></span>
+          <div class="password-field">
+            <input
+              type="password"
+              id="login-password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+            <button type="button" class="pw-eye-btn" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-dark btn-block">Sign In</button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a id="to-register-link" class="auth-switch-dark" href="/register">Create an account</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

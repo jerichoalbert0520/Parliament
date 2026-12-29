@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Online Office Parliament</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <div class="auth-card auth-card-register-clean">
+      <div class="auth-header" style="margin-bottom: 18px;">
+        <div class="crest">⚖️</div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Online Office Parliament Registration</p>
+      </div>
+
+      <div id="auth-error" class="auth-alert hidden"></div>
+      <div id="auth-success" class="auth-alert auth-alert-success hidden"></div>
+
+      <form id="register-form" class="reg-form-stack">
+        <label class="reg-field">
+          <span class="reg-label">USERNAME <span class="req">*</span></span>
+          <input
+            type="text"
+            id="reg-username"
+            autocomplete="username"
+            placeholder="Choose a username"
+            required
+          />
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">PASSWORD <span class="req">*</span></span>
+          <div class="password-field">
+            <input
+              type="password"
+              id="reg-password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required
+            />
+            <button type="button" class="pw-eye-btn" onclick="togglePassword('reg-password', this)" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">CONFIRM PASSWORD <span class="req">*</span></span>
+          <div class="password-field">
+            <input
+              type="password"
+              id="reg-confirm"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="Re-enter password"
+              required
+            />
+            <button type="button" class="pw-eye-btn" onclick="togglePassword('reg-confirm', this)" aria-label="Toggle confirm password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">FULL NAME <span class="req">*</span></span>
+          <input
+            type="text"
+            id="reg-name"
+            autocomplete="name"
+            placeholder="e.g. Maria Santos"
+            required
+          />
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">POSITION / DESIGNATION <span class="req">*</span></span>
+          <select id="reg-position" required>
+            <option value="">Select Position / Designation</option>
+            <option value="Chief Statistical Specialist">Chief Statistical Specialist</option>
+            <option value="Supervising Statistical Specialist">Supervising Statistical Specialist</option>
+            <option value="Statistical Specialist II">Statistical Specialist II</option>
+            <option value="Statistical Specialist I">Statistical Specialist I</option>
+            <option value="Senior Statistical Analyst">Senior Statistical Analyst</option>
+            <option value="Statistical Analyst">Statistical Analyst</option>
+            <option value="Statistical Assistant">Statistical Assistant</option>
+            <option value="Information Officer I">Information Officer I</option>
+            <option value="Registration Officer IV">Registration Officer IV</option>
+            <option value="Registration Officer III">Registration Officer III</option>
+            <option value="Registration Officer II">Registration Officer II</option>
+            <option value="Registration Officer I">Registration Officer I</option>
+            <option value="Administrative Officer">Administrative Officer</option>
+            <option value="Accountant">Accountant</option>
+            <option value="Administrative Assistant">Administrative Assistant</option>
+            <option value="Clerk">Clerk</option>
+            <option value="Driver">Driver</option>
+            <option value="Utility">Utility</option>
+          </select>
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">OFFICE <span class="req">*</span></span>
+          <select id="reg-office" required>
+            <option value="">Select Office</option>
+            <option value="Provincial Statistical Office (PSO)">Provincial Statistical Office (PSO)</option>
+            <option value="Civil Registry System (CRS)">Civil Registry System (CRS)</option>
+            <option value="Philippine Identification System (PhilSys)">Philippine Identification System (PhilSys)</option>
+            <option value="Statistical Operations and Coordination">Statistical Operations and Coordination</option>
+            <option value="Statistical Information Services">Statistical Information Services</option>
+          </select>
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">COMMITTEE</span>
+          <select id="reg-committee">
+            <option value="">Select Committee</option>
+            <option value="Provincial Statistics Committee (PSC)">Provincial Statistics Committee (PSC)</option>
+            <option value="Regional Statistics Committee (RSC)">Regional Statistics Committee (RSC)</option>
+          </select>
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">CONTACT NUMBER <span class="req">*</span></span>
+          <input
+            type="tel"
+            id="reg-phone"
+            autocomplete="tel"
+            placeholder="e.g. 09171234567"
+            required
+          />
+        </label>
+
+        <label class="reg-field">
+          <span class="reg-label">EMAIL ADDRESS <span class="req">*</span></span>
+          <input
+            type="email"
+            id="reg-email"
+            autocomplete="email"
+            placeholder="e.g. name@example.com"
+            required
+          />
+        </label>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-dark btn-block">Create Account</button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a id="to-login-link" class="auth-switch-dark" href="/login">Log in here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

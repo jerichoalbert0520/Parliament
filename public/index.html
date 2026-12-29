@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Office Parliament</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="logo">⚖️</span>
+        <div>
+          <h2 id="session-title">Loading Session...</h2>
+          <div class="meta">
+            <span id="session-status-badge" class="badge">SCHEDULED</span>
+            <span id="quorum-badge" class="badge">Quorum: 0/0</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="nav-admin-link" class="main-nav hidden">
+        <a href="/admin" class="nav-link">🛡️ Admin</a>
+      </nav>
+
+      <div class="top-controls">
+        <div id="speaker-session-controls" class="btn-group hidden">
+          <button class="btn btn-sm btn-success" onclick="setSessionStatus('live')">Start</button>
+          <button class="btn btn-sm btn-warning" onclick="setSessionStatus('paused')">Pause</button>
+          <button class="btn btn-sm btn-danger" onclick="setSessionStatus('ended')">End</button>
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="openModal('minutes-modal')">Minutes & Export</button>
+        <div id="user-menu" class="user-menu">
+          <button type="button" class="user-menu-trigger" onclick="toggleUserMenu(event)" aria-haspopup="true" aria-expanded="false">
+            <span id="current-user-avatar" class="user-menu-avatar">US</span>
+            <span id="current-user-name" class="user-menu-name">User</span>
+            <span class="user-menu-caret">▾</span>
+          </button>
+          <div id="user-menu-dropdown" class="user-menu-dropdown hidden" role="menu">
+            <button type="button" class="user-menu-item" onclick="openAccountAction('profile')">Edit Profile</button>
+            <button type="button" class="user-menu-item" onclick="openAccountAction('password')">Change Password</button>
+            <hr class="user-menu-divider" />
+            <button type="button" class="user-menu-item danger" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="poo-banner" class="alert-banner hidden">
+      <span>⚠️ <strong>POINT OF ORDER:</strong> <span id="poo-text"></span></span>
+      <button id="poo-dismiss-btn" class="btn btn-sm btn-outline" onclick="approveCurrentPoo()">Recognize</button>
+    </div>
+
+    <div id="chamber-page-shell" class="page-shell">
+      <aside class="sidebar-nav" aria-label="Parliament Navigation">
+        <button class="nav-item" title="Dashboard" onclick="goToPortalTab('dashboard')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" title="Resolutions Passed" onclick="goToPortalTab('resolutions')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          <span>Resolutions Passed</span>
+        </button>
+
+        <div class="nav-group" id="cgroup-psc">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('cgroup-psc')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>PSC Members Office</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <button class="nav-item nav-subitem" title="Representatives" onclick="goToPortalTab('representatives')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/><path d="M6 16a3 3 0 0 1 6 0"/></svg>
+              <span>Representatives</span>
+            </button>
+            <button class="nav-item nav-subitem" title="Contact Details" onclick="goToPortalTab('contacts')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+              <span>Contact Details</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" title="Attendance Tracker" onclick="goToPortalTab('attendance')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Attendance Tracker</span>
+        </button>
+
+        <div class="nav-group" id="cgroup-parliament">
+          <button class="nav-group-toggle" type="button" onclick="toggleGroup('cgroup-parliament')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+            <span>Parliamentary System</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-submenu">
+            <a class="nav-item nav-subitem active" href="/" title="Chamber">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Chamber</span>
+            </a>
+            <button class="nav-item nav-subitem" title="Sessions" onclick="goToPortalTab('sessions')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Sessions</span>
+            </button>
+            <button class="nav-item nav-subitem" title="Scan QR" onclick="goToPortalTab('scan-qr')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4"/></svg>
+              <span>Scan QR</span>
+            </button>
+            <button class="nav-item nav-subitem" title="Voting Results" onclick="goToPortalTab('voting-results')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg>
+              <span>Voting Results</span>
+            </button>
+            <button class="nav-item nav-subitem" title="Second the Motion" onclick="goToPortalTab('second-motion')">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><line x1="3" y1="6" x2="21" y2="6"/><polyline points="7 22 3 18 7 14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+              <span>Second the Motion</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="nav-item" title="Meeting Evaluation" onclick="goToPortalTab('evaluation')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/></svg>
+          <span>Meeting Evaluation</span>
+        </button>
+
+        <button id="chamber-nav-users" class="nav-item hidden" title="Users" onclick="goToPortalTab('users')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Users</span>
+        </button>
+      </aside>
+
+      <main class="dashboard-grid">
+      <aside class="panel">
+        <div class="panel-header">
+          <h3>Attendance Tracker</h3>
+          <button id="self-checkin-btn" class="btn btn-sm btn-primary" onclick="markSelfPresent()">Check In</button>
+        </div>
+        <div class="quorum-summary">
+          <div><strong id="att-present">0</strong><small>Present</small></div>
+          <div><strong id="att-absent">0</strong><small>Absent</small></div>
+          <div><strong id="att-needed">0</strong><small>Quorum</small></div>
+        </div>
+        <div id="attendance-list" class="attendance-list"></div>
+
+        <hr />
+
+        <div class="panel-header">
+          <h3>Agenda & Motions</h3>
+          <button id="new-motion-btn" class="btn btn-sm btn-outline" onclick="openModal('motion-modal')">+ Motion</button>
+        </div>
+        <div id="motions-list" class="motions-list"></div>
+      </aside>
+
+      <section class="panel center-panel">
+        <div class="floor-box">
+          <div class="floor-info">
+            <span class="label">CURRENTLY SPEAKING</span>
+            <h3 id="current-speaker-name">Floor is Open</h3>
+          </div>
+          <div class="timer-box">
+            <div id="timer-display" class="timer-display">02:00</div>
+            <div id="speaker-timer-controls" class="btn-group hidden">
+              <button class="btn btn-xs btn-success" onclick="timerControl('start')">▶</button>
+              <button class="btn btn-xs btn-warning" onclick="timerControl('pause')">❚❚</button>
+              <button class="btn btn-xs btn-outline" onclick="timerControl('reset')">↻</button>
+            </div>
+            <button id="yield-btn" class="btn btn-xs btn-danger hidden" onclick="yieldFloor()">Yield Floor</button>
+          </div>
+        </div>
+
+        <div id="active-motion-card" class="motion-detail">
+          <div class="motion-head">
+            <span id="active-motion-code" class="code-tag">CODE</span>
+            <span id="active-motion-status" class="badge">STATUS</span>
+          </div>
+          <h2 id="active-motion-title">Select a motion from the agenda</h2>
+          <p id="active-motion-desc"></p>
+          <div class="motion-meta">
+            <span>Author: <strong id="active-motion-author">-</strong></span>
+            <span>Seconded by: <strong id="active-motion-seconded">None</strong></span>
+            <span>Mode: <strong id="active-motion-mode">Open</strong></span>
+          </div>
+
+          <div id="passed-summary-banner" class="passed-summary-banner hidden">
+            <div>
+              <strong>📜 Passed Resolution Summary Posted</strong>
+              <p id="passed-summary-text"></p>
+            </div>
+            <a id="passed-summary-link" class="btn btn-sm btn-success" href="/user?tab=resolutions">View Resolutions Passed →</a>
+          </div>
+
+          <div class="action-bar">
+            <button id="second-btn" class="btn btn-sm btn-outline" onclick="secondActiveMotion()">Second Motion</button>
+            <button id="amend-toggle-btn" class="btn btn-sm btn-outline" onclick="toggleAmendmentForm()">+ Propose Amendment</button>
+            <button id="restart-motion-btn" class="btn btn-sm btn-warning hidden" onclick="restartActiveMotion()">↻ Restart Motion</button>
+            <div id="speaker-motion-controls" class="btn-group hidden">
+              <button class="btn btn-sm btn-outline" onclick="setMotionStatus('under_debate')">Debate</button>
+              <button class="btn btn-sm btn-primary" onclick="setMotionStatus('voting_open', 'open')">Open Vote</button>
+              <button class="btn btn-sm btn-primary" onclick="setMotionStatus('voting_open', 'secret')">Secret Ballot</button>
+              <button class="btn btn-sm btn-danger" onclick="closeVoting()">Close Vote</button>
+              <button class="btn btn-sm btn-outline" onclick="setMotionStatus('tabled')">Table</button>
+            </div>
+          </div>
+
+          <div id="amendment-form" class="inline-form hidden">
+            <input type="text" id="amendment-input" placeholder="Enter proposed amendment text..." />
+            <button class="btn btn-sm btn-primary" onclick="submitAmendment()">Submit</button>
+          </div>
+
+          <div class="voting-box">
+            <div class="voting-header">
+              <h4>Live Vote Tally</h4>
+              <span id="vote-count-label">0 votes cast</span>
+            </div>
+            <div id="vote-buttons" class="vote-buttons hidden">
+              <button class="btn btn-vote aye" onclick="castVote('aye')">✔ YES</button>
+              <button class="btn btn-vote nay" onclick="castVote('nay')">✖ NO</button>
+              <button class="btn btn-vote abstain" onclick="castVote('abstain')">○ ABSTAIN</button>
+            </div>
+            <div class="tally-bars">
+              <div class="bar-row"><span>Yes</span><div class="bar"><div id="bar-aye" class="fill aye"></div></div><strong id="count-aye">0</strong></div>
+              <div class="bar-row"><span>No</span><div class="bar"><div id="bar-nay" class="fill nay"></div></div><strong id="count-nay">0</strong></div>
+              <div class="bar-row"><span>Abstain</span><div class="bar"><div id="bar-abstain" class="fill abstain"></div></div><strong id="count-abstain">0</strong></div>
+            </div>
+            <div id="roll-call-list" class="roll-call-list"></div>
+          </div>
+
+          <div id="active-motion-attachments" class="attachments-box hidden">
+            <h4>Attached Files</h4>
+            <div id="attachments-list" class="attachment-chips"></div>
+          </div>
+
+          <div class="amendments-box">
+            <h4>Proposed Amendments</h4>
+            <ul id="amendments-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-header">
+          <h3>Speaker Queue</h3>
+        </div>
+        <div id="member-floor-actions" class="btn-group full-width">
+          <button class="btn btn-sm btn-primary" onclick="requestFloor('speak')">✋ Request to Speak</button>
+          <button class="btn btn-sm btn-warning" onclick="requestFloor('point_of_order')">⚠️ Point of Order</button>
+        </div>
+        <div id="speaker-queue-list" class="queue-list"></div>
+
+        <hr />
+
+        <div class="panel-header">
+          <h3>Chamber Feed</h3>
+        </div>
+        <div id="chat-feed" class="chat-feed"></div>
+        <form id="chat-form" class="chat-form">
+          <input type="text" id="chat-input" placeholder="Send remark to chamber..." />
+          <button class="btn btn-sm btn-primary" type="submit">Send</button>
+        </form>
+      </aside>
+      </main>
+    </div>
+  </div>
+
+  <div id="motion-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Submit New Motion / Resolution</h3>
+      <input type="text" id="m-code" placeholder="Code (e.g. RES-2026-005)" />
+      <input type="text" id="m-title" placeholder="Motion Title" />
+      <textarea id="m-desc" rows="4" placeholder="Full text or summary..."></textarea>
+      <select id="m-mode">
+        <option value="open">Open / Roll-Call Vote</option>
+        <option value="secret">Secret Ballot</option>
+      </select>
+      <div class="attach-section">
+        <input type="file" id="m-files-input" class="hidden" multiple onchange="handleChamberFileSelect(event)" />
+        <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('m-files-input').click()">📎 Attach File</button>
+        <small class="muted">Up to 10 MB per file (PDF, DOC, images, etc.)</small>
+        <div id="m-files-preview" class="attach-preview-list"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeMotionModal()">Cancel</button>
+        <button id="m-submit-btn" class="btn btn-primary" onclick="createMotion()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="minutes-modal" class="modal hidden">
+    <div class="modal-card modal-lg">
+      <h3>Official Session Minutes & Audit Log</h3>
+      <textarea id="minutes-textarea" rows="5"></textarea>
+      <div class="modal-actions">
+        <button id="save-minutes-btn" class="btn btn-primary" onclick="saveMinutes()">Save Minutes</button>
+        <a class="btn btn-outline" href="/api/export/minutes?format=txt" target="_blank">Export TXT</a>
+        <a class="btn btn-outline" href="/api/export/minutes?format=csv" target="_blank">Export CSV</a>
+        <a class="btn btn-outline" href="/api/export/minutes?format=json" target="_blank">Export JSON</a>
+        <button class="btn btn-outline" onclick="window.print()">Print</button>
+        <button class="btn btn-danger" onclick="closeModal('minutes-modal')">Close</button>
+      </div>
+      <h4>Recent Audit Log</h4>
+      <div id="audit-log-list" class="audit-list"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="account-modals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
