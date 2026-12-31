@@ -222,6 +222,10 @@ socket.on('state:sync', () => {
   }
 });
 
+socket.on('motion:second:error', ({ error }) => {
+  if (error) showToast(error, 'error');
+});
+
 function toggleSidebar() {
   const shell = document.getElementById('admin-page-shell');
   if (!shell) return;
@@ -528,6 +532,43 @@ function renderContacts() {
     : '<tr><td colspan="5" class="muted" style="text-align:center;">No matching contact records.</td></tr>';
 }
 
+let adminAttPage = 1;
+
+function parseSessionYearQuarter(dateStr) {
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})/);
+  if (m) {
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    return { year, quarter: Math.min(4, Math.max(1, Math.ceil(month / 3))) };
+  }
+  const d = new Date(dateStr || Date.now());
+  const valid = !Number.isNaN(d.getTime());
+  const year = valid ? d.getFullYear() : new Date().getFullYear();
+  const month = valid ? d.getMonth() + 1 : new Date().getMonth() + 1;
+  return { year, quarter: Math.min(4, Math.max(1, Math.ceil(month / 3))) };
+}
+
+function switchAdminAttendancePage(page) {
+  adminAttPage = page === 2 ? 2 : 1;
+  document.getElementById('att-page-1').classList.toggle('hidden', adminAttPage !== 1);
+  document.getElementById('att-page-2').classList.toggle('hidden', adminAttPage !== 2);
+  document.getElementById('att-current-actions').classList.toggle('hidden', adminAttPage !== 1);
+  document.getElementById('att-tab-current').classList.toggle('active', adminAttPage === 1);
+  document.getElementById('att-tab-quarterly').classList.toggle('active', adminAttPage === 2);
+  document.getElementById('att-page-indicator').textContent = `Page ${adminAttPage} of 2`;
+  document.getElementById('att-footer-label').textContent =
+    adminAttPage === 1
+      ? 'Showing Page 1 of 2 — Current Session'
+      : 'Showing Page 2 of 2 — Quarterly Attendance';
+  document.getElementById('att-subtitle').textContent =
+    adminAttPage === 1
+      ? 'Monitor real-time quorum and manage member check-ins for the active session.'
+      : 'Review quarterly attendance summaries and export reports across all plenary sessions.';
+  document.getElementById('att-prev-btn').disabled = adminAttPage === 1;
+  document.getElementById('att-next-btn').disabled = adminAttPage === 2;
+  if (adminAttPage === 2) renderAdminQuarterlyAttendance();
+}
+
 function renderAttendanceTab() {
   if (!overviewData) return;
   const { quorum, session, users } = overviewData;
@@ -554,6 +595,177 @@ function renderAttendanceTab() {
       </tr>`;
     })
     .join('');
+
+  renderAdminQuarterlyAttendance();
+}
+
+function renderAdminQuarterlyAttendance() {
+  if (!overviewData) return;
+  const rawSessions = Array.isArray(overviewData.allSessions) && overviewData.allSessions.length
+    ? overviewData.allSessions
+    : [overviewData.session];
+  const sessions = rawSessions.map((s) => ({
+    ...s,
+    ...parseSessionYearQuarter(s.date)
+  }));
+
+  const yearSelect = document.getElementById('att-q-year');
+  const activeYear = parseSessionYearQuarter(overviewData.session?.date).year;
+  const years = Array.from(new Set([activeYear, ...sessions.map((s) => s.year)])).sort((a, b) => b - a);
+  const prevYear = yearSelect.value;
+  yearSelect.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join('');
+  yearSelect.value = prevYear && years.includes(Number(prevYear)) ? prevYear : String(activeYear);
+
+  const selectedYear = Number(yearSelect.value);
+  const selectedQuarter = document.getElementById('att-q-quarter').value;
+  const search = (document.getElementById('att-q-search').value || '').trim().toLowerCase();
+
+  for (let qNum = 1; qNum <= 4; qNum++) {
+    const th = document.getElementById(`aq-th-${qNum}`);
+    if (th) th.classList.toggle('q-cell-active', selectedQuarter === String(qNum));
+  }
+
+  const yearSessions = sessions
+    .filter((s) => s.year === selectedYear)
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const periodSessions =
+    selectedQuarter === 'all'
+      ? yearSessions
+      : yearSessions.filter((s) => s.quarter === Number(selectedQuarter));
+
+  const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (const s of yearSessions) qTotals[s.quarter] += 1;
+
+  const eligibleAll = (overviewData.users || []).filter((u) => u.role !== 'observer');
+  const filteredMembers = eligibleAll.filter(
+    (u) =>
+      !search ||
+      u.name.toLowerCase().includes(search) ||
+      (u.role || '').toLowerCase().includes(search)
+  );
+
+  let totalCheckins = 0;
+  for (const u of eligibleAll) {
+    for (const s of periodSessions) {
+      if (s.attendance?.[u.id]?.status === 'present') totalCheckins += 1;
+    }
+  }
+  const possibleAll = eligibleAll.length * periodSessions.length;
+  const avgRate = possibleAll > 0 ? Math.round((totalCheckins / possibleAll) * 100) : 0;
+
+  document.getElementById('aq-sessions').textContent = periodSessions.length;
+  document.getElementById('aq-avg-rate').textContent = `${avgRate}%`;
+  document.getElementById('aq-total-checkins').textContent = totalCheckins;
+  document.getElementById('aq-period-label').textContent =
+    selectedQuarter === 'all' ? `${selectedYear} · Q1–Q4` : `Q${selectedQuarter} ${selectedYear}`;
+  document.getElementById('aq-sessions-badge').textContent =
+    `${periodSessions.length} Session${periodSessions.length === 1 ? '' : 's'}`;
+
+  document.getElementById('admin-quarterly-tbody').innerHTML = filteredMembers.length
+    ? filteredMembers
+        .map((u) => {
+          const qPresent = { 1: 0, 2: 0, 3: 0, 4: 0 };
+          for (const s of yearSessions) {
+            if (s.attendance?.[u.id]?.status === 'present') qPresent[s.quarter] += 1;
+          }
+          const pCount =
+            selectedQuarter === 'all'
+              ? qPresent[1] + qPresent[2] + qPresent[3] + qPresent[4]
+              : qPresent[Number(selectedQuarter)];
+          const pDenom = periodSessions.length;
+          const rate = pDenom > 0 ? Math.round((pCount / pDenom) * 100) : null;
+          const rateClass = rate === null ? '' : rate >= 75 ? 'live' : rate >= 50 ? 'paused' : 'rejected';
+
+          const qCell = (qNum) => {
+            const activeCls = selectedQuarter === String(qNum) ? 'q-cell-active' : '';
+            if (qTotals[qNum] === 0) return `<td class="${activeCls} q-cell-muted">—</td>`;
+            return `<td class="${activeCls}">${qPresent[qNum]} / ${qTotals[qNum]}</td>`;
+          };
+
+          return `
+          <tr>
+            <td><div class="user-cell"><span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span><strong>${escapeHtml(u.name)}</strong></div></td>
+            <td><span class="role-tag role-${escapeHtml(u.role)}">${escapeHtml(u.role)}</span></td>
+            ${qCell(1)}
+            ${qCell(2)}
+            ${qCell(3)}
+            ${qCell(4)}
+            <td><strong>${pCount} / ${pDenom}</strong></td>
+            <td>${rate === null ? '<span class="muted">—</span>' : `<span class="badge ${rateClass}">${rate}%</span>`}</td>
+          </tr>`;
+        })
+        .join('')
+    : '<tr><td colspan="8" class="muted" style="text-align:center;">No matching members found.</td></tr>';
+
+  document.getElementById('admin-quarterly-sessions-tbody').innerHTML = periodSessions.length
+    ? periodSessions
+        .map((s) => {
+          const presentCount = eligibleAll.filter((u) => s.attendance?.[u.id]?.status === 'present').length;
+          const isCurrent = s.id === overviewData.session.id;
+          return `
+          <tr>
+            <td style="white-space:nowrap;">${escapeHtml(s.date || '—')}</td>
+            <td><span class="code-tag">Q${s.quarter} ${s.year}</span></td>
+            <td><strong>${escapeHtml(s.title)}</strong> ${isCurrent ? '<span class="badge voting_open">ACTIVE</span>' : ''}</td>
+            <td><span class="badge ${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
+            <td><strong>${presentCount}</strong> / ${eligibleAll.length}</td>
+          </tr>`;
+        })
+        .join('')
+    : '<tr><td colspan="5" class="muted" style="text-align:center;">No sessions recorded for this quarter.</td></tr>';
+}
+
+function exportAdminQuarterlyAttendanceCsv() {
+  if (!overviewData) return;
+  const rawSessions = Array.isArray(overviewData.allSessions) && overviewData.allSessions.length
+    ? overviewData.allSessions
+    : [overviewData.session];
+  const sessions = rawSessions.map((s) => ({
+    ...s,
+    ...parseSessionYearQuarter(s.date)
+  }));
+  const selectedYear = Number(document.getElementById('att-q-year').value);
+  const selectedQuarter = document.getElementById('att-q-quarter').value;
+  const yearSessions = sessions.filter((s) => s.year === selectedYear);
+  const periodSessions =
+    selectedQuarter === 'all'
+      ? yearSessions
+      : yearSessions.filter((s) => s.quarter === Number(selectedQuarter));
+  const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (const s of yearSessions) qTotals[s.quarter] += 1;
+
+  const eligible = (overviewData.users || []).filter((u) => u.role !== 'observer');
+  const rows = [
+    ['Member', 'Role', 'Q1', 'Q2', 'Q3', 'Q4', 'Period Present', 'Period Sessions', 'Attendance Rate']
+  ];
+  for (const u of eligible) {
+    const qP = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const s of yearSessions) {
+      if (s.attendance?.[u.id]?.status === 'present') qP[s.quarter] += 1;
+    }
+    const pCount =
+      selectedQuarter === 'all' ? qP[1] + qP[2] + qP[3] + qP[4] : qP[Number(selectedQuarter)];
+    const rate = periodSessions.length > 0 ? `${Math.round((pCount / periodSessions.length) * 100)}%` : '0%';
+    rows.push([
+      `"${String(u.name).replace(/"/g, '""')}"`,
+      u.role,
+      `${qP[1]}/${qTotals[1]}`,
+      `${qP[2]}/${qTotals[2]}`,
+      `${qP[3]}/${qTotals[3]}`,
+      `${qP[4]}/${qTotals[4]}`,
+      pCount,
+      periodSessions.length,
+      rate
+    ]);
+  }
+  const csv = rows.map((r) => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `quarterly_attendance_${selectedYear}_${selectedQuarter === 'all' ? 'all' : 'Q' + selectedQuarter}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Quarterly attendance CSV exported');
 }
 
 function renderQrTab() {
@@ -627,9 +839,7 @@ function renderVotingResults() {
                 <h3 style="margin:6px 0 2px;">${escapeHtml(m.title)}</h3>
                 <small class="muted">Author: ${escapeHtml(m.authorName)} · ${aye + nay + abs} vote(s)</small>
               </div>
-              <div class="btn-group">
-                ${m.status !== 'voting_open' ? `<button class="btn btn-xs btn-primary" onclick="adminMotionVoteStatus('${escapeHtml(m.id)}', 'voting_open')">Open Vote</button>` : `<button class="btn btn-xs btn-danger" onclick="adminCloseVote('${escapeHtml(m.id)}')">Close Vote</button>`}
-              </div>
+              ${m.status === 'voting_open' ? `<div class="btn-group"><button class="btn btn-xs btn-danger" onclick="adminCloseVote('${escapeHtml(m.id)}')">Close Vote</button></div>` : ''}
             </div>
             <div class="tally-bars">
               <div class="bar-row"><span>Yes</span><div class="bar"><div class="fill aye" style="width:${(aye / total) * 100}%"></div></div><strong>${aye}</strong></div>
@@ -653,25 +863,47 @@ function adminCloseVote(motionId) {
   showToast('Voting closed & tallied');
 }
 
+function isMotionAuthor(motion, user) {
+  if (!motion || !user) return false;
+  return (
+    (motion.authorId && user.id && motion.authorId === user.id) ||
+    (motion.authorName &&
+      user.name &&
+      motion.authorName.trim().toLowerCase() === user.name.trim().toLowerCase())
+  );
+}
+
 function renderSecondMotion() {
   if (!overviewData) return;
   const container = document.getElementById('admin-second-list');
   container.innerHTML = overviewData.motions.length
     ? overviewData.motions
         .map((m) => {
-          const seconders = m.secondedBy || [];
-          const alreadySeconded = seconders.includes(currentUser.name);
+          const seconders = Array.isArray(m.secondedBy) ? m.secondedBy : [];
+          const alreadySeconded = seconders.length >= 1;
+          const isAuthor = isMotionAuthor(m, currentUser);
+          const disabled = alreadySeconded || isAuthor;
+          const label = alreadySeconded
+            ? '✔ Seconded'
+            : isAuthor
+              ? 'Author Cannot Second'
+              : '✋ Second Motion';
+          const title = alreadySeconded
+            ? `Already seconded by ${seconders[0]}`
+            : isAuthor
+              ? 'You cannot second a motion that you submitted.'
+              : '';
           return `
           <div class="list-card">
             <div>
               <span class="code-tag">${escapeHtml(m.code)}</span>
               <span class="badge ${escapeHtml(m.status)}">${escapeHtml(m.status.replace('_', ' '))}</span>
               <div style="margin-top:4px;"><strong>${escapeHtml(m.title)}</strong></div>
-              <small class="muted">Author: ${escapeHtml(m.authorName)} · Seconded by: ${seconders.length ? escapeHtml(seconders.join(', ')) : 'None yet'}</small>
+              <small class="muted">Author: ${escapeHtml(m.authorName)} · Seconded by: ${seconders.length ? escapeHtml(seconders[0]) : 'None yet'}</small>
             </div>
             <div>
-              <button class="btn btn-sm ${alreadySeconded ? 'btn-outline' : 'btn-primary'}" ${alreadySeconded ? 'disabled' : ''} onclick="secondMotionById('${escapeHtml(m.id)}')">
-                ${alreadySeconded ? '✔ Seconded' : '✋ Second Motion'}
+              <button class="btn btn-sm ${disabled ? 'btn-outline' : 'btn-primary'}" ${disabled ? 'disabled' : ''} title="${escapeHtml(title)}" onclick="secondMotionById('${escapeHtml(m.id)}')">
+                ${label}
               </button>
             </div>
           </div>`;
@@ -681,6 +913,17 @@ function renderSecondMotion() {
 }
 
 function secondMotionById(motionId) {
+  const m = (overviewData?.motions || []).find((item) => item.id === motionId);
+  if (m) {
+    if (isMotionAuthor(m, currentUser)) {
+      showToast('You cannot second a motion that you submitted.', 'error');
+      return;
+    }
+    if (Array.isArray(m.secondedBy) && m.secondedBy.length >= 1) {
+      showToast(`This motion has already been seconded by ${m.secondedBy[0]}.`, 'error');
+      return;
+    }
+  }
   socket.emit('motion:second', { actor: currentUser, motionId });
   showToast('Motion seconded');
 }

@@ -5,12 +5,23 @@ let appState = null;
 let viewedMotionId = null;
 let lastSessionActiveMotionId = null;
 let pendingMotionFiles = [];
+let existingMotionAttachments = [];
 
 function formatBytes(bytes) {
   if (!bytes) return '0 B';
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function isMotionAuthor(motion, user) {
+  if (!motion || !user) return false;
+  return (
+    (motion.authorId && user.id && motion.authorId === user.id) ||
+    (motion.authorName &&
+      user.name &&
+      motion.authorName.trim().toLowerCase() === user.name.trim().toLowerCase())
+  );
 }
 
 function escapeHtml(str) {
@@ -199,6 +210,10 @@ socket.on('chat:new', (msg) => {
   renderChat();
 });
 
+socket.on('motion:second:error', ({ error }) => {
+  if (error) alert(error);
+});
+
 function render() {
   const { session, quorum, users, motions, votes, liveFloor, auditLogs } = appState;
   const freshMe = users.find((u) => u.id === currentUser.id);
@@ -228,7 +243,6 @@ function render() {
 
   document.getElementById('speaker-session-controls').classList.toggle('hidden', !(isSpeaker || isClerk));
   document.getElementById('speaker-timer-controls').classList.toggle('hidden', !isSpeaker);
-  document.getElementById('speaker-motion-controls').classList.toggle('hidden', !(isSpeaker || isClerk));
   document.getElementById('member-floor-actions').classList.toggle('hidden', isObserver);
   document.getElementById('new-motion-btn').classList.toggle('hidden', isObserver);
   document.getElementById('self-checkin-btn').classList.toggle('hidden', isObserver);
@@ -295,10 +309,26 @@ function render() {
     document.getElementById('active-motion-title').textContent = active.title;
     document.getElementById('active-motion-desc').textContent = active.description;
     document.getElementById('active-motion-author').textContent = active.authorName;
-    document.getElementById('active-motion-seconded').textContent = active.secondedBy.length
-      ? active.secondedBy.join(', ')
+    const seconders = Array.isArray(active.secondedBy) ? active.secondedBy : [];
+    document.getElementById('active-motion-seconded').textContent = seconders.length
+      ? seconders[0]
       : 'None';
     document.getElementById('active-motion-mode').textContent = active.votingMode.toUpperCase();
+
+    const secondBtn = document.getElementById('second-btn');
+    const alreadySeconded = seconders.length >= 1;
+    const isAuthor = isMotionAuthor(active, currentUser);
+    secondBtn.disabled = alreadySeconded || isAuthor;
+    if (alreadySeconded) {
+      secondBtn.textContent = '✔ Seconded';
+      secondBtn.title = `Already seconded by ${seconders[0]}`;
+    } else if (isAuthor) {
+      secondBtn.textContent = 'Second Motion';
+      secondBtn.title = 'You cannot second a motion that you submitted.';
+    } else {
+      secondBtn.textContent = 'Second Motion';
+      secondBtn.title = '';
+    }
 
     const passedBanner = document.getElementById('passed-summary-banner');
     const passedRes = (appState.resolutions || []).find((r) => r.motionId === active.id);
@@ -312,11 +342,13 @@ function render() {
       passedBanner.classList.add('hidden');
     }
 
-    const canRestart =
+    const canManageMotion =
       ADMIN_ROLES.includes(role) ||
       active.authorId === currentUser.id ||
       active.authorName === currentUser.name;
-    document.getElementById('restart-motion-btn').classList.toggle('hidden', !canRestart);
+    document.getElementById('edit-motion-btn').classList.toggle('hidden', !(canManageMotion && alreadySeconded));
+    document.getElementById('restart-motion-btn').classList.toggle('hidden', !(canManageMotion && alreadySeconded));
+    document.getElementById('speaker-motion-controls').classList.toggle('hidden', !((isSpeaker || isClerk) && alreadySeconded));
 
     const canVote = (role === 'member' || role === 'speaker') && active.status === 'voting_open';
     document.getElementById('vote-buttons').classList.toggle('hidden', !canVote);
@@ -362,6 +394,10 @@ function render() {
     document.getElementById('amendments-list').innerHTML = active.amendments.length
       ? active.amendments.map((a) => `<li><strong>${a.authorName}:</strong> ${a.text}</li>`).join('')
       : '<li><em>No amendments proposed yet.</em></li>';
+  } else {
+    document.getElementById('edit-motion-btn').classList.add('hidden');
+    document.getElementById('restart-motion-btn').classList.add('hidden');
+    document.getElementById('speaker-motion-controls').classList.add('hidden');
   }
 
   const qList = document.getElementById('speaker-queue-list');
@@ -440,7 +476,17 @@ function setMotionStatus(status, votingMode) {
 }
 function secondActiveMotion() {
   const motionId = getDisplayedMotionId();
-  if (!motionId) return;
+  if (!motionId || !appState) return;
+  const active = (appState.motions || []).find((m) => m.id === motionId);
+  if (!active) return;
+  if (isMotionAuthor(active, currentUser)) {
+    alert('You cannot second a motion that you submitted.');
+    return;
+  }
+  if (Array.isArray(active.secondedBy) && active.secondedBy.length >= 1) {
+    alert(`This motion has already been seconded by ${active.secondedBy[0]}.`);
+    return;
+  }
   socket.emit('motion:second', { actor: currentUser, motionId });
 }
 function restartActiveMotion() {
@@ -504,6 +550,11 @@ function handleChamberFileSelect(event) {
   renderChamberFilesPreview();
 }
 
+function removeChamberExistingAttachment(idx) {
+  existingMotionAttachments.splice(idx, 1);
+  renderChamberFilesPreview();
+}
+
 function removeChamberPendingFile(idx) {
   pendingMotionFiles.splice(idx, 1);
   renderChamberFilesPreview();
@@ -511,24 +562,71 @@ function removeChamberPendingFile(idx) {
 
 function renderChamberFilesPreview() {
   const wrap = document.getElementById('m-files-preview');
-  wrap.innerHTML = pendingMotionFiles
+  const existingHtml = existingMotionAttachments
     .map(
       (f, i) => `
       <div class="attach-preview-item">
-        <span>📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></span>
+        <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></a>
+        <button type="button" class="btn-icon-remove" onclick="removeChamberExistingAttachment(${i})" title="Remove">✕</button>
+      </div>`
+    )
+    .join('');
+  const pendingHtml = pendingMotionFiles
+    .map(
+      (f, i) => `
+      <div class="attach-preview-item">
+        <span>📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)}${existingMotionAttachments.length ? ' · new' : ''})</small></span>
         <button type="button" class="btn-icon-remove" onclick="removeChamberPendingFile(${i})" title="Remove">✕</button>
       </div>`
     )
     .join('');
+  wrap.innerHTML = existingHtml + pendingHtml;
+}
+
+function openNewMotionModal() {
+  document.getElementById('motion-modal-title').textContent = 'Submit New Motion / Resolution';
+  document.getElementById('m-id').value = '';
+  document.getElementById('m-code').value = '';
+  document.getElementById('m-title').value = '';
+  document.getElementById('m-desc').value = '';
+  document.getElementById('m-mode').value = 'open';
+  document.getElementById('m-submit-btn').textContent = 'Submit';
+  pendingMotionFiles = [];
+  existingMotionAttachments = [];
+  renderChamberFilesPreview();
+  openModal('motion-modal');
+}
+
+function openEditActiveMotionModal() {
+  const motionId = getDisplayedMotionId();
+  if (!motionId || !appState) return;
+  const active = (appState.motions || []).find((m) => m.id === motionId);
+  if (!active) return;
+
+  document.getElementById('motion-modal-title').textContent = 'Edit Motion / Resolution';
+  document.getElementById('m-id').value = active.id;
+  document.getElementById('m-code').value = active.code || '';
+  document.getElementById('m-title').value = active.title || '';
+  document.getElementById('m-desc').value = active.description || '';
+  document.getElementById('m-mode').value = active.votingMode || 'open';
+  document.getElementById('m-submit-btn').textContent = 'Save Changes';
+  pendingMotionFiles = [];
+  existingMotionAttachments = Array.isArray(active.attachments) ? [...active.attachments] : [];
+  renderChamberFilesPreview();
+  openModal('motion-modal');
 }
 
 function closeMotionModal() {
   pendingMotionFiles = [];
+  existingMotionAttachments = [];
+  document.getElementById('m-id').value = '';
   renderChamberFilesPreview();
   closeModal('motion-modal');
 }
 
-async function createMotion() {
+async function saveChamberMotion() {
+  const id = document.getElementById('m-id').value.trim();
+  const isEdit = Boolean(id);
   const code = document.getElementById('m-code').value.trim();
   const title = document.getElementById('m-title').value.trim();
   const description = document.getElementById('m-desc').value.trim();
@@ -536,23 +634,65 @@ async function createMotion() {
   if (!title) return alert('Please enter a motion title.');
 
   const submitBtn = document.getElementById('m-submit-btn');
-  let attachments = [];
+  const defaultBtnLabel = isEdit ? 'Save Changes' : 'Submit';
+  let uploaded = [];
   if (pendingMotionFiles.length) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Uploading...';
     try {
-      attachments = await uploadSelectedFiles(pendingMotionFiles, currentUser.id);
+      uploaded = await uploadSelectedFiles(pendingMotionFiles, currentUser.id);
     } catch (err) {
       alert(err.message || 'File upload failed');
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit';
+      submitBtn.textContent = defaultBtnLabel;
       return;
     }
   }
 
-  socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, attachments });
+  if (isEdit) {
+    const attachments = [...existingMotionAttachments, ...uploaded];
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving...';
+    try {
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-user-id': currentUser.id
+      };
+      const payload = JSON.stringify({ code, title, description, votingMode, attachments });
+      let res = await fetch(`/api/motions/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers,
+        body: payload
+      });
+      if (res.status === 404 && ADMIN_ROLES.includes(currentUser.role)) {
+        res = await fetch(`/api/admin/motions/${encodeURIComponent(id)}`, {
+          method: 'PUT',
+          headers,
+          body: payload
+        });
+      }
+      const ct = res.headers.get('content-type') || '';
+      const data = ct.includes('application/json') ? await res.json() : {};
+      if (!res.ok) {
+        throw new Error(
+          data.error ||
+            (res.status === 404
+              ? 'Edit API not found — please restart the server (Ctrl+C, then npm start) and try again.'
+              : 'Failed to update motion')
+        );
+      }
+    } catch (err) {
+      alert(err.message || 'Failed to update motion');
+      submitBtn.disabled = false;
+      submitBtn.textContent = defaultBtnLabel;
+      return;
+    }
+  } else {
+    socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, attachments: uploaded });
+  }
+
   submitBtn.disabled = false;
-  submitBtn.textContent = 'Submit';
+  submitBtn.textContent = defaultBtnLabel;
   closeMotionModal();
   document.getElementById('m-code').value = '';
   document.getElementById('m-title').value = '';

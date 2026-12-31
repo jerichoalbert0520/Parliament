@@ -1,20 +1,24 @@
 [
   {
     "id": "sess_101",
-    "title": "12th Regular Plenary Session",
+    "title": "1st Regular Plenary Session",
     "date": "2026-12-27",
     "status": "live",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
-    "activeMotionId": "mot_1",
+    "activeMotionId": "mot_1798680451043_my2w6",
     "attendance": {
       "u_admin": {
-        "status": "absent",
-        "checkInTime": null
+        "status": "present",
+        "checkInTime": "2026-12-31T01:13:26.082Z"
+      },
+      "u_1798505224283_s01e5": {
+        "status": "present",
+        "checkInTime": "2026-12-31T01:38:42.018Z"
       }
     },
     "minutes": "Session convened for regular legislative business. Agenda items include Office Digitalization, Hybrid Work Policy, and Annual Wellness Grant.",
-    "isActive": false
+    "isActive": true
   },
   {
     "id": "sess_1798504245743_blh9i",
@@ -56,19 +60,23 @@
     "status": "live",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
-    "activeMotionId": "mot_1798508228732_nhit8",
+    "activeMotionId": "mot_1798679384383_8emti",
     "attendance": {
       "u_1798505224283_s01e5": {
         "status": "present",
-        "checkInTime": "2026-12-29T03:52:58.088Z",
-        "method": "qr"
+        "checkInTime": "2026-12-31T01:08:49.400Z"
       },
       "u_1798510814929_zy9lt": {
         "status": "present",
-        "checkInTime": "2026-12-29T02:37:22.046Z"
+        "checkInTime": "2026-12-31T01:08:49.400Z"
+      },
+      "u_admin": {
+        "status": "present",
+        "checkInTime": "2026-12-31T01:12:12.631Z",
+        "method": "qr"
       }
     },
     "minutes": "",
-    "isActive": true
+    "isActive": false
   }
 ]

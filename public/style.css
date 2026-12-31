@@ -1650,3 +1650,31 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 10px;
 }
+
+/* Attendance Tracker Sub-Pages & Quarterly Table */
+.att-subnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.att-page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.q-cell-active {
+  background: #eff6ff;
+  font-weight: 700;
+  color: var(--primary);
+}
+.q-cell-muted {
+  color: #94a3b8;
+}

@@ -1143,246 +1143,1047 @@
     "timestamp": "2026-12-29T01:32:25.692Z"
   },
   {
-    "id": "msg_1798508141544_4sfy4",
+    "id": "msg_1798679300103_hlhdz",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session configuration updated by System Administrator.",
-    "timestamp": "2026-12-29T01:35:41.544Z"
+    "text": "Chamber chat feed was cleared by System Administrator.",
+    "timestamp": "2026-12-31T01:08:20.103Z"
   },
   {
-    "id": "msg_1798508228745_29382",
+    "id": "msg_1798679326032_wti3k",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "New motion submitted by JERICHO ALBERT G. LEGASPINO: [123] YEAR END PARTY",
-    "timestamp": "2026-12-29T01:37:08.745Z"
+    "text": "All eligible members marked PRESENT. (by System Administrator)",
+    "timestamp": "2026-12-31T01:08:46.032Z"
   },
   {
-    "id": "msg_1798508248513_6wuxl",
+    "id": "msg_1798679327959_7wkb9",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "All attendance statuses reset to ABSENT. (by System Administrator)",
+    "timestamp": "2026-12-31T01:08:47.959Z"
+  },
+  {
+    "id": "msg_1798679329408_her0p",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "All eligible members marked PRESENT. (by System Administrator)",
+    "timestamp": "2026-12-31T01:08:49.408Z"
+  },
+  {
+    "id": "msg_1798679384391_28ii2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by System Administrator: [456] PHYSLSIS AND CASS REPORT (1 file attached)",
+    "timestamp": "2026-12-31T01:09:44.391Z"
+  },
+  {
+    "id": "msg_1798679389998_6hy2q",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"PHYSLSIS AND CASS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:09:49.998Z"
+  },
+  {
+    "id": "msg_1798679455656_nrs6c",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
     "text": "[123] \"YEAR END PARTY\" is now on the floor.",
-    "timestamp": "2026-12-29T01:37:28.513Z"
+    "timestamp": "2026-12-31T01:10:55.656Z"
   },
   {
-    "id": "msg_1798508263553_bparj",
+    "id": "msg_1798679456198_8c4e1",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now LIVE (by System Administrator).",
-    "timestamp": "2026-12-29T01:37:43.553Z"
+    "text": "[456] \"PHYSLSIS AND CASS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:10:56.198Z"
   },
   {
-    "id": "msg_1798508270728_c0p3b",
-    "sessionId": "sess_1798508079164_34rxu",
-    "type": "system",
-    "sender": "Official Record",
-    "role": "system",
-    "text": "Session is now PAUSED (by System Administrator).",
-    "timestamp": "2026-12-29T01:37:50.728Z"
-  },
-  {
-    "id": "msg_1798508272561_h6way",
-    "sessionId": "sess_1798508079164_34rxu",
-    "type": "system",
-    "sender": "Official Record",
-    "role": "system",
-    "text": "Session is now ENDED (by System Administrator).",
-    "timestamp": "2026-12-29T01:37:52.561Z"
-  },
-  {
-    "id": "msg_1798508282754_fi7t8",
-    "sessionId": "sess_1798508079164_34rxu",
-    "type": "system",
-    "sender": "Official Record",
-    "role": "system",
-    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [123].",
-    "timestamp": "2026-12-29T01:38:02.754Z"
-  },
-  {
-    "id": "msg_1798508425456_aza8a",
+    "id": "msg_1798679524672_p8kbg",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
     "text": "Voting OPENED (OPEN) on [123] by System Administrator.",
-    "timestamp": "2026-12-29T01:40:25.456Z"
+    "timestamp": "2026-12-31T01:12:04.672Z"
   },
   {
-    "id": "msg_1798508486698_8lke7",
+    "id": "msg_1798679525934_1nq40",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "[123] \"YEAR END PARTY\" is now on the floor.",
-    "timestamp": "2026-12-29T01:41:26.698Z"
+    "text": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:12:05.934Z"
   },
   {
-    "id": "msg_1798508555455_ehq1j",
+    "id": "msg_1798679532640_0igcw",
     "sessionId": "sess_1798508079164_34rxu",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
-    "timestamp": "2026-12-29T01:42:35.455Z"
+    "text": "System Administrator checked in via QR code (PARL-SESS_1798508079164_34RXU).",
+    "timestamp": "2026-12-31T01:12:12.640Z"
   },
   {
-    "id": "msg_1798509252591_fmjam",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679541840_0ol5x",
+    "sessionId": "sess_1798504506166_if8af",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
-    "timestamp": "2026-12-29T01:54:12.591Z"
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2026-12-31T01:12:21.840Z"
   },
   {
-    "id": "msg_1798509408111_8x68j",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679543208_jx6ji",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2026-12-31T01:12:23.208Z"
+  },
+  {
+    "id": "msg_1798679543839_hcikn",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"12th Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2026-12-31T01:12:23.839Z"
+  },
+  {
+    "id": "msg_1798679563636_rgmot",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:12:43.636Z"
+  },
+  {
+    "id": "msg_1798679564732_ao6qe",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:12:44.732Z"
+  },
+  {
+    "id": "msg_1798679592616_723ga",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:13:12.616Z"
+  },
+  {
+    "id": "msg_1798679601763_zc4n1",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:21.763Z"
+  },
+  {
+    "id": "msg_1798679603251_mg6c6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:23.251Z"
+  },
+  {
+    "id": "msg_1798679604173_coys1",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:24.173Z"
+  },
+  {
+    "id": "msg_1798679604754_t7qpq",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:24.755Z"
+  },
+  {
+    "id": "msg_1798679605093_sdkzd",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.093Z"
+  },
+  {
+    "id": "msg_1798679605267_a6fjf",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.267Z"
+  },
+  {
+    "id": "msg_1798679605444_z7rgs",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.444Z"
+  },
+  {
+    "id": "msg_1798679605595_foo6r",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.595Z"
+  },
+  {
+    "id": "msg_1798679605770_yqkbx",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.770Z"
+  },
+  {
+    "id": "msg_1798679605947_7vwtq",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.947Z"
+  },
+  {
+    "id": "msg_1798679606090_cklpc",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:26.090Z"
+  },
+  {
+    "id": "msg_1798679609356_ajqsr",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
     "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
-    "timestamp": "2026-12-29T01:56:48.111Z"
+    "timestamp": "2026-12-31T01:13:29.356Z"
   },
   {
-    "id": "msg_1798510814939_jbai3",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679621990_ikfa5",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "JOHN LOUIE D. PASOS (member) registered and joined the parliament portal.",
-    "timestamp": "2026-12-29T02:20:14.939Z"
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [BILL-2026-014].",
+    "timestamp": "2026-12-31T01:13:41.990Z"
   },
   {
-    "id": "msg_1798511718083_rj9ng",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679635778_8w4gm",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now LIVE (by System Administrator).",
-    "timestamp": "2026-12-29T02:35:18.083Z"
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:13:55.778Z"
   },
   {
-    "id": "msg_1798511719107_fbabn",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679638249_gp9dn",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now LIVE (by System Administrator).",
-    "timestamp": "2026-12-29T02:35:19.107Z"
+    "text": "↻ Motion [RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T01:13:58.249Z"
   },
   {
-    "id": "msg_1798511842054_gomhw",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679639569_lbp17",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by System Administrator).",
-    "timestamp": "2026-12-29T02:37:22.054Z"
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:13:59.569Z"
   },
   {
-    "id": "msg_1798511991815_rgjg2",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679641041_c52h6",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now PAUSED (by System Administrator).",
-    "timestamp": "2026-12-29T02:39:51.815Z"
+    "text": "↻ Motion [BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T01:14:01.041Z"
   },
   {
-    "id": "msg_1798513109533_phmpi",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679643347_6bcw7",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [123].",
-    "timestamp": "2026-12-29T02:58:29.533Z"
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:03.347Z"
   },
   {
-    "id": "msg_1798513112054_h7jgj",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679644107_3nubn",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
-    "timestamp": "2026-12-29T02:58:32.054Z"
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:04.107Z"
   },
   {
-    "id": "msg_1798516360042_4l2vt",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679644715_4gatc",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now PAUSED (by System Administrator).",
-    "timestamp": "2026-12-29T03:52:40.042Z"
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:04.715Z"
   },
   {
-    "id": "msg_1798516360674_3rxd5",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679646467_g8lmx",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now PAUSED (by System Administrator).",
-    "timestamp": "2026-12-29T03:52:40.674Z"
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:06.467Z"
   },
   {
-    "id": "msg_1798516362642_wa9qx",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679646820_kykl3",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "Session is now PAUSED (by System Administrator).",
-    "timestamp": "2026-12-29T03:52:42.642Z"
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:06.820Z"
   },
   {
-    "id": "msg_1798516363178_qgwor",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798679654628_wt29g",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:14.628Z"
+  },
+  {
+    "id": "msg_1798679655260_vy859",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:15.260Z"
+  },
+  {
+    "id": "msg_1798679655701_c0i5b",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:15.701Z"
+  },
+  {
+    "id": "msg_1798679656022_evg4h",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:16.022Z"
+  },
+  {
+    "id": "msg_1798679659905_n6sof",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] status changed to TABLED.",
+    "timestamp": "2026-12-31T01:14:19.905Z"
+  },
+  {
+    "id": "msg_1798679665123_ky6cy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T01:14:25.123Z"
+  },
+  {
+    "id": "msg_1798679670427_d5jhp",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "⚠️ POINT OF ORDER raised by System Administrator",
+    "timestamp": "2026-12-31T01:14:30.427Z"
+  },
+  {
+    "id": "msg_1798679675418_2yhul",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Speaker recognizes System Administrator (Point of Order).",
+    "timestamp": "2026-12-31T01:14:35.418Z"
+  },
+  {
+    "id": "msg_1798679691561_teuy6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:14:51.561Z"
+  },
+  {
+    "id": "msg_1798679795354_7q75w",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Speaking time has expired.",
+    "timestamp": "2026-12-31T01:16:35.354Z"
+  },
+  {
+    "id": "msg_1798679819001_z787p",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:16:59.001Z"
+  },
+  {
+    "id": "msg_1798679819556_pox17",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:16:59.556Z"
+  },
+  {
+    "id": "msg_1798679820875_f9h2e",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:17:00.875Z"
+  },
+  {
+    "id": "msg_1798679821942_omucv",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:17:01.942Z"
+  },
+  {
+    "id": "msg_1798679822540_tt90c",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:17:02.540Z"
+  },
+  {
+    "id": "msg_1798679866374_jyh9m",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-31T01:17:46.374Z"
+  },
+  {
+    "id": "msg_1798679877186_vpfmm",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2026-12-31T01:17:57.186Z"
+  },
+  {
+    "id": "msg_1798679947713_qhmcc",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2026-12-31T01:19:07.713Z"
+  },
+  {
+    "id": "msg_1798679984743_j0f1j",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-002] by System Administrator.",
+    "timestamp": "2026-12-31T01:19:44.743Z"
+  },
+  {
+    "id": "msg_1798680303036_dshn7",
+    "sessionId": "sess_101",
+    "type": "debate",
+    "sender": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "text": "iji",
+    "timestamp": "2026-12-31T01:25:03.036Z"
+  },
+  {
+    "id": "msg_1798680312973_xnrv0",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
     "text": "Session is now ENDED (by System Administrator).",
-    "timestamp": "2026-12-29T03:52:43.178Z"
+    "timestamp": "2026-12-31T01:25:12.973Z"
   },
   {
-    "id": "msg_1798516364475_wjaii",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798680315981_634hv",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-31T01:25:15.981Z"
+  },
+  {
+    "id": "msg_1798680316909_8gtto",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
     "text": "Session is now LIVE (by System Administrator).",
-    "timestamp": "2026-12-29T03:52:44.475Z"
+    "timestamp": "2026-12-31T01:25:16.909Z"
   },
   {
-    "id": "msg_1798516378096_3pmbm",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798680402185_86l2j",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "JERICHO ALBERT G. LEGASPINO checked in via QR code (PARL-SESS_1798508079164_34RXU).",
-    "timestamp": "2026-12-29T03:52:58.096Z"
+    "text": "System Administrator SECONDED motion [RES-2026-002].",
+    "timestamp": "2026-12-31T01:26:42.185Z"
   },
   {
-    "id": "msg_1798518081284_sgh2v",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798680414677_tx1fd",
+    "sessionId": "sess_101",
     "type": "system",
     "sender": "Official Record",
     "role": "system",
-    "text": "↻ Motion [123] \"YEAR END PARTY\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
-    "timestamp": "2026-12-29T04:21:21.284Z"
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:26:54.677Z"
   },
   {
-    "id": "msg_1798518085955_u9pxn",
-    "sessionId": "sess_1798508079164_34rxu",
+    "id": "msg_1798680415684_lgm8y",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:26:55.684Z"
+  },
+  {
+    "id": "msg_1798680451053_cnohe",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by System Administrator: [RES-2026-003] CRS AND PHYLSIS REPORT (1 file attached)",
+    "timestamp": "2026-12-31T01:27:31.053Z"
+  },
+  {
+    "id": "msg_1798680452776_omo38",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:27:32.776Z"
+  },
+  {
+    "id": "msg_1798680570853_6v1fd",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [RES-2026-003] \"CRS AND PHYLSIS REPORT\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T01:29:30.853Z"
+  },
+  {
+    "id": "msg_1798680605272_p8jsy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:05.272Z"
+  },
+  {
+    "id": "msg_1798680606127_h5mf2",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:06.127Z"
+  },
+  {
+    "id": "msg_1798680607207_e2037",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:07.207Z"
+  },
+  {
+    "id": "msg_1798680609263_1j9sj",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:09.263Z"
+  },
+  {
+    "id": "msg_1798680611451_h82zk",
+    "sessionId": "sess_101",
     "type": "debate",
-    "sender": "JERICHO ALBERT G. LEGASPINO",
-    "role": "member",
-    "text": "yes",
-    "timestamp": "2026-12-29T04:21:25.955Z"
+    "sender": "System Administrator",
+    "role": "admin",
+    "text": "l",
+    "timestamp": "2026-12-31T01:30:11.451Z"
+  },
+  {
+    "id": "msg_1798680613120_b0sh6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:13.120Z"
+  },
+  {
+    "id": "msg_1798680615772_cwso5",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:15.772Z"
+  },
+  {
+    "id": "msg_1798680617184_38g3r",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:17.184Z"
+  },
+  {
+    "id": "msg_1798680617943_m2wf0",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:17.943Z"
+  },
+  {
+    "id": "msg_1798680625226_ciggb",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:25.226Z"
+  },
+  {
+    "id": "msg_1798680626931_vlil8",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:26.931Z"
+  },
+  {
+    "id": "msg_1798680633570_vmz6q",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:33.570Z"
+  },
+  {
+    "id": "msg_1798680634746_l33h9",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:34.746Z"
+  },
+  {
+    "id": "msg_1798680654308_5x8yy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:30:54.308Z"
+  },
+  {
+    "id": "msg_1798680668166_pnjf0",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:31:08.166Z"
+  },
+  {
+    "id": "msg_1798680670939_jqm4r",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T01:31:10.939Z"
+  },
+  {
+    "id": "msg_1798680674285_99p6s",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:31:14.285Z"
+  },
+  {
+    "id": "msg_1798680679516_gv9af",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO SECONDED motion [RES-2026-003].",
+    "timestamp": "2026-12-31T01:31:19.516Z"
+  },
+  {
+    "id": "msg_1798680711187_8m78t",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Amendment proposed by JERICHO ALBERT G. LEGASPINO on [RES-2026-003]: \"KANUS A MANI\"",
+    "timestamp": "2026-12-31T01:31:51.187Z"
+  },
+  {
+    "id": "msg_1798680772554_8icx9",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:32:52.554Z"
+  },
+  {
+    "id": "msg_1798680782019_2180d",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:33:02.019Z"
+  },
+  {
+    "id": "msg_1798680797682_e6ora",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:33:17.682Z"
+  },
+  {
+    "id": "msg_1798680801694_63n89",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:33:21.694Z"
+  },
+  {
+    "id": "msg_1798680804406_vsxit",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:33:24.406Z"
+  },
+  {
+    "id": "msg_1798680805750_svcy6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:33:25.750Z"
+  },
+  {
+    "id": "msg_1798680806685_nxp9m",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:33:26.685Z"
+  },
+  {
+    "id": "msg_1798680842586_5wuis",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (SECRET) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:34:02.586Z"
+  },
+  {
+    "id": "msg_1798680852443_49hpz",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (SECRET) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:34:12.443Z"
+  },
+  {
+    "id": "msg_1798680858540_gwdgp",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:34:18.540Z"
+  },
+  {
+    "id": "msg_1798680872601_m9cgp",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 1, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:34:32.601Z"
+  },
+  {
+    "id": "msg_1798680913536_ktpn7",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [RES-2026-003] by System Administrator.",
+    "timestamp": "2026-12-31T01:35:13.536Z"
+  },
+  {
+    "id": "msg_1798680920015_kk5zb",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:35:20.015Z"
+  },
+  {
+    "id": "msg_1798680920028_phhgk",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📜 Official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" has been posted to the Resolutions Passed page.",
+    "timestamp": "2026-12-31T01:35:20.028Z"
+  },
+  {
+    "id": "msg_1798680965188_barfr",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:36:05.188Z"
+  },
+  {
+    "id": "msg_1798680965202_v6i1f",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📜 Official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" has been posted to the Resolutions Passed page.",
+    "timestamp": "2026-12-31T01:36:05.202Z"
+  },
+  {
+    "id": "msg_1798680966413_l0qs9",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:36:06.413Z"
+  },
+  {
+    "id": "msg_1798680966425_edfhm",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📜 Official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" has been posted to the Resolutions Passed page.",
+    "timestamp": "2026-12-31T01:36:06.425Z"
+  },
+  {
+    "id": "msg_1798680972934_fz4lp",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:12.934Z"
+  },
+  {
+    "id": "msg_1798680973412_p1n79",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:13.412Z"
+  },
+  {
+    "id": "msg_1798680973933_tbza6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:13.933Z"
+  },
+  {
+    "id": "msg_1798680975621_9pdof",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:15.621Z"
+  },
+  {
+    "id": "msg_1798680986262_t5g2i",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:26.262Z"
+  },
+  {
+    "id": "msg_1798680987278_sy59x",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:27.278Z"
+  },
+  {
+    "id": "msg_1798680987608_6boj4",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:27.608Z"
+  },
+  {
+    "id": "msg_1798680988254_tyd1t",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:28.254Z"
+  },
+  {
+    "id": "msg_1798680988727_upnuu",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" is now on the floor.",
+    "timestamp": "2026-12-31T01:36:28.727Z"
+  },
+  {
+    "id": "msg_1798681120211_epx3w",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T01:38:40.211Z"
+  },
+  {
+    "id": "msg_1798681122027_f2r4x",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T01:38:42.027Z"
   }
 ]

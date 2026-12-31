@@ -1,73 +1,5 @@
 [
   {
-    "id": "mot_1",
-    "sessionId": "sess_101",
-    "code": "RES-2026-001",
-    "title": "Resolution on Paperless Office & E-Parliament Adoption",
-    "description": "Mandates that all committee reports, resolutions, and memoranda be submitted digitally through the online parliament portal starting next quarter.",
-    "authorName": "Rep. Clara Cruz",
-    "status": "rejected",
-    "secondedBy": [
-      "Rep. David Lim",
-      "Rep. Hanna Tan"
-    ],
-    "amendments": [
-      {
-        "id": "amd_1",
-        "authorName": "Rep. David Lim",
-        "text": "Provide a 60-day transition window for archived physical records.",
-        "createdAt": "2026-12-27T07:34:34.018Z"
-      }
-    ],
-    "votingMode": "open",
-    "result": {
-      "aye": 0,
-      "nay": 0,
-      "abstain": 0,
-      "outcome": "REJECTED",
-      "closedAt": "2026-12-27T07:35:08.738Z"
-    },
-    "createdAt": "2026-12-27T07:34:34.018Z"
-  },
-  {
-    "id": "mot_2",
-    "sessionId": "sess_101",
-    "code": "BILL-2026-014",
-    "title": "Updated Hybrid Work & Flexible Hours Framework",
-    "description": "Establishes a standardized 3-day onsite and 2-day remote schedule for eligible administrative staff, subject to quarterly productivity reviews.",
-    "authorName": "Rep. Sofia Mendoza",
-    "status": "under_debate",
-    "secondedBy": [
-      "Marcus Reyes",
-      "Hon. Elena Santos"
-    ],
-    "amendments": [
-      {
-        "id": "amd_1798503508841_w202z",
-        "authorName": "Hon. Elena Santos",
-        "text": "asdasdasd",
-        "createdAt": "2026-12-29T00:18:28.841Z"
-      }
-    ],
-    "votingMode": "open",
-    "result": null,
-    "createdAt": "2026-12-27T07:34:34.018Z"
-  },
-  {
-    "id": "mot_3",
-    "sessionId": "sess_101",
-    "code": "RES-2026-002",
-    "title": "Annual Employee Wellness & Mental Health Grant",
-    "description": "Allocates an annual stipend per employee for ergonomic equipment, counseling, or preventive health checkups.",
-    "authorName": "Rep. Rafael Garcia",
-    "status": "scheduled",
-    "secondedBy": [],
-    "amendments": [],
-    "votingMode": "secret",
-    "result": null,
-    "createdAt": "2026-12-27T07:34:34.018Z"
-  },
-  {
     "id": "mot_1798505289709_mnbjc",
     "sessionId": "sess_1798504506166_if8af",
     "code": "789",
@@ -108,11 +40,87 @@
     "description": "BOTOHAN AHA TA MAG YEAR END PARTY",
     "authorId": "u_1798505224283_s01e5",
     "authorName": "JERICHO ALBERT G. LEGASPINO",
-    "status": "on_floor",
+    "status": "rejected",
     "secondedBy": [],
     "amendments": [],
     "votingMode": "open",
-    "result": null,
+    "result": {
+      "aye": 0,
+      "nay": 0,
+      "abstain": 0,
+      "outcome": "REJECTED",
+      "closedAt": "2026-12-31T01:12:05.925Z"
+    },
     "createdAt": "2026-12-29T01:37:08.732Z"
+  },
+  {
+    "id": "mot_1798679384383_8emti",
+    "sessionId": "sess_1798508079164_34rxu",
+    "code": "456",
+    "title": "PHYSLSIS AND CASS REPORT",
+    "description": "READY PRESENTATION",
+    "authorId": "u_admin",
+    "authorName": "System Administrator",
+    "status": "on_floor",
+    "secondedBy": [],
+    "amendments": [],
+    "attachments": [
+      {
+        "id": "file_1798679384373_g3owz",
+        "name": "2x2_pic_optimized_250.png",
+        "storedName": "file_1798679384373_g3owz_2x2_pic_optimized_250.png",
+        "mimeType": "image/png",
+        "size": 19957,
+        "url": "/uploads/file_1798679384373_g3owz_2x2_pic_optimized_250.png",
+        "uploadedBy": "System Administrator",
+        "uploadedAt": "2026-12-31T01:09:44.374Z"
+      }
+    ],
+    "votingMode": "open",
+    "result": null,
+    "createdAt": "2026-12-31T01:09:44.383Z"
+  },
+  {
+    "id": "mot_1798680451043_my2w6",
+    "sessionId": "sess_101",
+    "code": "RES-2026-003",
+    "title": "CRS AND PHYLSIS REPORT",
+    "description": "PREPARE PRESENTATION",
+    "authorId": "u_admin",
+    "authorName": "System Administrator",
+    "status": "passed",
+    "secondedBy": [
+      "JERICHO ALBERT G. LEGASPINO"
+    ],
+    "amendments": [
+      {
+        "id": "amd_1798680711177_4dejb",
+        "authorId": "u_1798505224283_s01e5",
+        "authorName": "JERICHO ALBERT G. LEGASPINO",
+        "text": "KANUS A MANI",
+        "createdAt": "2026-12-31T01:31:51.177Z"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "file_1798680451034_f1rxe",
+        "name": "2x2_pic_optimized_250.png",
+        "storedName": "file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
+        "mimeType": "image/png",
+        "size": 19957,
+        "url": "/uploads/file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
+        "uploadedBy": "System Administrator",
+        "uploadedAt": "2026-12-31T01:27:31.036Z"
+      }
+    ],
+    "votingMode": "open",
+    "result": {
+      "aye": 1,
+      "nay": 0,
+      "abstain": 0,
+      "outcome": "PASSED",
+      "closedAt": "2026-12-31T01:36:06.403Z"
+    },
+    "createdAt": "2026-12-31T01:27:31.043Z"
   }
 ]

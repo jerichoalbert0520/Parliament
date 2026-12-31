@@ -279,45 +279,140 @@
           <div class="section-head">
             <div>
               <h1>Attendance Tracker</h1>
-              <p class="muted">Monitor real-time quorum and manage member check-ins for the active session.</p>
+              <p class="muted" id="att-subtitle">Monitor real-time quorum and manage member check-ins for the active session.</p>
             </div>
-            <div class="btn-group">
+            <div id="att-current-actions" class="btn-group">
               <button class="btn btn-sm btn-success" onclick="bulkAttendance('mark_all_present')">✔ Mark All Present</button>
               <button class="btn btn-sm btn-outline" onclick="bulkAttendance('reset_all')">↺ Reset Attendance</button>
             </div>
           </div>
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">Present</span>
-              <strong class="kpi-value" id="att-kpi-present">0</strong>
+
+          <div class="att-subnav">
+            <div class="pill-tabs" role="tablist" aria-label="Attendance pages">
+              <button type="button" id="att-tab-current" class="pill-tab active" onclick="switchAdminAttendancePage(1)">Page 1 · Current Session</button>
+              <button type="button" id="att-tab-quarterly" class="pill-tab" onclick="switchAdminAttendancePage(2)">Page 2 · Quarterly Attendance</button>
             </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Absent</span>
-              <strong class="kpi-value" id="att-kpi-absent">0</strong>
+            <span id="att-page-indicator" class="muted" style="font-size: 13px;">Page 1 of 2</span>
+          </div>
+
+          <!-- Page 1: Current Session Attendance -->
+          <div id="att-page-1">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Present</span>
+                <strong class="kpi-value" id="att-kpi-present">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Absent</span>
+                <strong class="kpi-value" id="att-kpi-absent">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Needed</span>
+                <strong class="kpi-value" id="att-kpi-needed">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Status</span>
+                <strong class="kpi-value" id="att-kpi-status">-</strong>
+              </div>
             </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Quorum Needed</span>
-              <strong class="kpi-value" id="att-kpi-needed">0</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Quorum Status</span>
-              <strong class="kpi-value" id="att-kpi-status">-</strong>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Check-In Time</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-attendance-tbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
-          <div class="panel">
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Member</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Check-In Time</th>
-                    <th style="text-align: right;">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-attendance-tbody"></tbody>
-              </table>
+
+          <!-- Page 2: Quarterly Attendance -->
+          <div id="att-page-2" class="hidden">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Sessions Held</span>
+                <strong class="kpi-value" id="aq-sessions">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Avg. Attendance Rate</span>
+                <strong class="kpi-value" id="aq-avg-rate">0%</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Total Check-Ins</span>
+                <strong class="kpi-value" id="aq-total-checkins">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Period</span>
+                <strong class="kpi-value" id="aq-period-label" style="font-size: 20px;">-</strong>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="toolbar">
+                <input type="text" id="att-q-search" placeholder="Search member by name or role..." oninput="renderAdminQuarterlyAttendance()" />
+                <select id="att-q-year" onchange="renderAdminQuarterlyAttendance()"></select>
+                <select id="att-q-quarter" onchange="renderAdminQuarterlyAttendance()">
+                  <option value="all">All Quarters (Q1–Q4)</option>
+                  <option value="1">Q1 (Jan – Mar)</option>
+                  <option value="2">Q2 (Apr – Jun)</option>
+                  <option value="3">Q3 (Jul – Sep)</option>
+                  <option value="4">Q4 (Oct – Dec)</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-outline" onclick="exportAdminQuarterlyAttendanceCsv()">Export CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th id="aq-th-1">Q1</th>
+                      <th id="aq-th-2">Q2</th>
+                      <th id="aq-th-3">Q3</th>
+                      <th id="aq-th-4">Q4</th>
+                      <th>Total</th>
+                      <th>Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-quarterly-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top: 16px;">
+              <div class="panel-header">
+                <h3>Sessions Included in Period</h3>
+                <span id="aq-sessions-badge" class="badge">0 Sessions</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Quarter</th>
+                      <th>Session Title</th>
+                      <th>Status</th>
+                      <th>Present / Eligible</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-quarterly-sessions-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="att-page-footer">
+            <span id="att-footer-label">Showing Page 1 of 2 — Current Session</span>
+            <div class="btn-group">
+              <button type="button" id="att-prev-btn" class="rep-page-btn" disabled onclick="switchAdminAttendancePage(1)">← Previous</button>
+              <button type="button" id="att-next-btn" class="rep-page-btn" onclick="switchAdminAttendancePage(2)">Next · Quarterly Attendance →</button>
             </div>
           </div>
         </section>
@@ -759,6 +854,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="admin.js"></script>
+  <script src="admin.js?v=4"></script>
 </body>
 </html>

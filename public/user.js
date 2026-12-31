@@ -218,6 +218,10 @@ socket.on('state:sync', () => {
   if (currentUser) fetchProfile();
 });
 
+socket.on('motion:second:error', ({ error }) => {
+  if (error) showToast(error, 'error');
+});
+
 function toggleSidebar() {
   const shell = document.getElementById('user-page-shell');
   if (!shell) return;
@@ -630,6 +634,63 @@ function renderUserContacts() {
     : '<tr><td colspan="4" class="muted" style="text-align:center;">No matching contact records.</td></tr>';
 }
 
+let uattPage = 1;
+
+function parseSessionYearQuarter(dateStr) {
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})/);
+  if (m) {
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    return { year, quarter: Math.min(4, Math.max(1, Math.ceil(month / 3))) };
+  }
+  const d = new Date(dateStr || Date.now());
+  const valid = !Number.isNaN(d.getTime());
+  const year = valid ? d.getFullYear() : new Date().getFullYear();
+  const month = valid ? d.getMonth() + 1 : new Date().getMonth() + 1;
+  return { year, quarter: Math.min(4, Math.max(1, Math.ceil(month / 3))) };
+}
+
+function getUserAllSessions() {
+  if (!profileData) return [];
+  if (Array.isArray(profileData.allSessions) && profileData.allSessions.length) {
+    return profileData.allSessions;
+  }
+  const fallbackAtt = {};
+  for (const u of profileData.directory || []) {
+    if (u.attendance) fallbackAtt[u.id] = u.attendance;
+  }
+  return [
+    {
+      id: profileData.session.id,
+      title: profileData.session.title,
+      date: profileData.session.date,
+      status: profileData.session.status,
+      isActive: true,
+      attendance: fallbackAtt
+    }
+  ];
+}
+
+function switchUserAttendancePage(page) {
+  uattPage = page === 2 ? 2 : 1;
+  document.getElementById('uatt-page-1').classList.toggle('hidden', uattPage !== 1);
+  document.getElementById('uatt-page-2').classList.toggle('hidden', uattPage !== 2);
+  document.getElementById('uatt-tab-current').classList.toggle('active', uattPage === 1);
+  document.getElementById('uatt-tab-quarterly').classList.toggle('active', uattPage === 2);
+  document.getElementById('uatt-page-indicator').textContent = `Page ${uattPage} of 2`;
+  document.getElementById('uatt-footer-label').textContent =
+    uattPage === 1
+      ? 'Showing Page 1 of 2 — Current Session'
+      : 'Showing Page 2 of 2 — Quarterly Attendance';
+  document.getElementById('uatt-subtitle').textContent =
+    uattPage === 1
+      ? 'Check in for the current session and view live chamber quorum.'
+      : 'Review quarterly attendance summaries across all plenary sessions.';
+  document.getElementById('uatt-prev-btn').disabled = uattPage === 1;
+  document.getElementById('uatt-next-btn').disabled = uattPage === 2;
+  if (uattPage === 2) renderUserQuarterlyAttendance();
+}
+
 function renderUserAttendance() {
   if (!profileData) return;
   const q = profileData.quorum || { present: 0, absent: 0, needed: 0, met: false };
@@ -651,6 +712,183 @@ function renderUserAttendance() {
       </tr>`;
     })
     .join('');
+
+  renderUserQuarterlyAttendance();
+}
+
+function renderUserQuarterlyAttendance() {
+  if (!profileData) return;
+  const sessions = getUserAllSessions().map((s) => ({
+    ...s,
+    ...parseSessionYearQuarter(s.date)
+  }));
+
+  const yearSelect = document.getElementById('uatt-q-year');
+  const activeYear = parseSessionYearQuarter(profileData.session?.date).year;
+  const years = Array.from(new Set([activeYear, ...sessions.map((s) => s.year)])).sort((a, b) => b - a);
+  const prevYear = yearSelect.value;
+  yearSelect.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join('');
+  yearSelect.value = prevYear && years.includes(Number(prevYear)) ? prevYear : String(activeYear);
+
+  const selectedYear = Number(yearSelect.value);
+  const selectedQuarter = document.getElementById('uatt-q-quarter').value;
+  const search = (document.getElementById('uatt-q-search').value || '').trim().toLowerCase();
+
+  for (let qNum = 1; qNum <= 4; qNum++) {
+    const th = document.getElementById(`uq-th-${qNum}`);
+    if (th) th.classList.toggle('q-cell-active', selectedQuarter === String(qNum));
+  }
+
+  const yearSessions = sessions
+    .filter((s) => s.year === selectedYear)
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const periodSessions =
+    selectedQuarter === 'all'
+      ? yearSessions
+      : yearSessions.filter((s) => s.quarter === Number(selectedQuarter));
+
+  const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (const s of yearSessions) qTotals[s.quarter] += 1;
+
+  const eligibleAll = (profileData.directory || []).filter((u) => u.role !== 'observer');
+  const filteredMembers = eligibleAll.filter(
+    (u) =>
+      !search ||
+      u.name.toLowerCase().includes(search) ||
+      (u.role || '').toLowerCase().includes(search)
+  );
+
+  let totalPresentAll = 0;
+  for (const u of eligibleAll) {
+    for (const s of periodSessions) {
+      if (s.attendance?.[u.id]?.status === 'present') totalPresentAll += 1;
+    }
+  }
+  const possibleAll = eligibleAll.length * periodSessions.length;
+  const avgRate = possibleAll > 0 ? Math.round((totalPresentAll / possibleAll) * 100) : 0;
+
+  const myPresent = periodSessions.filter((s) => s.attendance?.[profileData.user.id]?.status === 'present').length;
+  const myRate = periodSessions.length > 0 ? Math.round((myPresent / periodSessions.length) * 100) : 0;
+
+  document.getElementById('uq-sessions').textContent = periodSessions.length;
+  document.getElementById('uq-avg-rate').textContent = `${avgRate}%`;
+  document.getElementById('uq-my-rate').textContent = profileData.user.role === 'observer' ? 'N/A' : `${myRate}%`;
+  document.getElementById('uq-my-sub').textContent =
+    profileData.user.role === 'observer'
+      ? 'Observer account'
+      : `${myPresent} / ${periodSessions.length} session(s)`;
+  document.getElementById('uq-period-label').textContent =
+    selectedQuarter === 'all' ? `${selectedYear} · Q1–Q4` : `Q${selectedQuarter} ${selectedYear}`;
+  document.getElementById('uq-sessions-badge').textContent =
+    `${periodSessions.length} Session${periodSessions.length === 1 ? '' : 's'}`;
+
+  document.getElementById('user-quarterly-tbody').innerHTML = filteredMembers.length
+    ? filteredMembers
+        .map((u) => {
+          const qPresent = { 1: 0, 2: 0, 3: 0, 4: 0 };
+          for (const s of yearSessions) {
+            if (s.attendance?.[u.id]?.status === 'present') qPresent[s.quarter] += 1;
+          }
+          const pCount =
+            selectedQuarter === 'all'
+              ? qPresent[1] + qPresent[2] + qPresent[3] + qPresent[4]
+              : qPresent[Number(selectedQuarter)];
+          const pDenom = periodSessions.length;
+          const rate = pDenom > 0 ? Math.round((pCount / pDenom) * 100) : null;
+          const rateClass = rate === null ? '' : rate >= 75 ? 'live' : rate >= 50 ? 'paused' : 'rejected';
+
+          const qCell = (qNum) => {
+            const activeCls = selectedQuarter === String(qNum) ? 'q-cell-active' : '';
+            if (qTotals[qNum] === 0) return `<td class="${activeCls} q-cell-muted">—</td>`;
+            return `<td class="${activeCls}">${qPresent[qNum]} / ${qTotals[qNum]}</td>`;
+          };
+
+          return `
+          <tr>
+            <td><div class="user-cell"><span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span><strong>${escapeHtml(u.name)}</strong></div></td>
+            <td><span class="role-tag role-${escapeHtml(u.role)}">${escapeHtml(u.role)}</span></td>
+            ${qCell(1)}
+            ${qCell(2)}
+            ${qCell(3)}
+            ${qCell(4)}
+            <td><strong>${pCount} / ${pDenom}</strong></td>
+            <td>${rate === null ? '<span class="muted">—</span>' : `<span class="badge ${rateClass}">${rate}%</span>`}</td>
+          </tr>`;
+        })
+        .join('')
+    : '<tr><td colspan="8" class="muted" style="text-align:center;">No matching members found.</td></tr>';
+
+  document.getElementById('user-quarterly-sessions-tbody').innerHTML = periodSessions.length
+    ? periodSessions
+        .map((s) => {
+          const presentCount = eligibleAll.filter((u) => s.attendance?.[u.id]?.status === 'present').length;
+          const myPresentThis = s.attendance?.[profileData.user.id]?.status === 'present';
+          const myBadge =
+            profileData.user.role === 'observer'
+              ? '<span class="muted">Observer</span>'
+              : `<span class="badge ${myPresentThis ? 'live' : 'rejected'}">${myPresentThis ? 'PRESENT' : 'ABSENT'}</span>`;
+          return `
+          <tr>
+            <td style="white-space:nowrap;">${escapeHtml(s.date || '—')}</td>
+            <td><span class="code-tag">Q${s.quarter} ${s.year}</span></td>
+            <td><strong>${escapeHtml(s.title)}</strong> ${s.isActive ? '<span class="badge voting_open">ACTIVE</span>' : ''}</td>
+            <td><span class="badge ${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
+            <td><strong>${presentCount}</strong> / ${eligibleAll.length}</td>
+            <td>${myBadge}</td>
+          </tr>`;
+        })
+        .join('')
+    : '<tr><td colspan="6" class="muted" style="text-align:center;">No sessions recorded for this quarter.</td></tr>';
+}
+
+function exportUserQuarterlyAttendanceCsv() {
+  if (!profileData) return;
+  const sessions = getUserAllSessions().map((s) => ({
+    ...s,
+    ...parseSessionYearQuarter(s.date)
+  }));
+  const selectedYear = Number(document.getElementById('uatt-q-year').value);
+  const selectedQuarter = document.getElementById('uatt-q-quarter').value;
+  const yearSessions = sessions.filter((s) => s.year === selectedYear);
+  const periodSessions =
+    selectedQuarter === 'all'
+      ? yearSessions
+      : yearSessions.filter((s) => s.quarter === Number(selectedQuarter));
+  const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (const s of yearSessions) qTotals[s.quarter] += 1;
+
+  const eligible = (profileData.directory || []).filter((u) => u.role !== 'observer');
+  const rows = [
+    ['Member', 'Role', 'Q1', 'Q2', 'Q3', 'Q4', 'Period Present', 'Period Sessions', 'Attendance Rate']
+  ];
+  for (const u of eligible) {
+    const qP = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const s of yearSessions) {
+      if (s.attendance?.[u.id]?.status === 'present') qP[s.quarter] += 1;
+    }
+    const pCount =
+      selectedQuarter === 'all' ? qP[1] + qP[2] + qP[3] + qP[4] : qP[Number(selectedQuarter)];
+    const rate = periodSessions.length > 0 ? `${Math.round((pCount / periodSessions.length) * 100)}%` : '0%';
+    rows.push([
+      `"${String(u.name).replace(/"/g, '""')}"`,
+      u.role,
+      `${qP[1]}/${qTotals[1]}`,
+      `${qP[2]}/${qTotals[2]}`,
+      `${qP[3]}/${qTotals[3]}`,
+      `${qP[4]}/${qTotals[4]}`,
+      pCount,
+      periodSessions.length,
+      rate
+    ]);
+  }
+  const csv = rows.map((r) => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `quarterly_attendance_${selectedYear}_${selectedQuarter === 'all' ? 'all' : 'Q' + selectedQuarter}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Quarterly attendance CSV exported');
 }
 
 function renderUserQr() {
@@ -733,6 +971,16 @@ function renderUserVotingResults() {
     : '<div class="muted">No motions available in this session.</div>';
 }
 
+function isMotionAuthor(motion, user) {
+  if (!motion || !user) return false;
+  return (
+    (motion.authorId && user.id && motion.authorId === user.id) ||
+    (motion.authorName &&
+      user.name &&
+      motion.authorName.trim().toLowerCase() === user.name.trim().toLowerCase())
+  );
+}
+
 function renderUserSecondMotion() {
   if (!profileData) return;
   const motions = profileData.sessionMotions || [];
@@ -741,18 +989,30 @@ function renderUserSecondMotion() {
   document.getElementById('user-second-list').innerHTML = motions.length
     ? motions
         .map((m) => {
-          const seconders = m.secondedBy || [];
-          const alreadySeconded = seconders.includes(profileData.user.name);
+          const seconders = Array.isArray(m.secondedBy) ? m.secondedBy : [];
+          const alreadySeconded = seconders.length >= 1;
+          const isAuthor = isMotionAuthor(m, profileData.user);
+          const disabled = alreadySeconded || isAuthor;
+          const label = alreadySeconded
+            ? '✔ Seconded'
+            : isAuthor
+              ? 'Author Cannot Second'
+              : '✋ Second Motion';
+          const title = alreadySeconded
+            ? `Already seconded by ${seconders[0]}`
+            : isAuthor
+              ? 'You cannot second a motion that you submitted.'
+              : '';
           const actionBtn = isObserver
             ? '<span class="muted" style="font-size:12px;">Observer view</span>'
-            : `<button class="btn btn-sm ${alreadySeconded ? 'btn-outline' : 'btn-primary'}" ${alreadySeconded ? 'disabled' : ''} onclick="secondMotionById('${escapeHtml(m.id)}')">${alreadySeconded ? '✔ Seconded' : '✋ Second Motion'}</button>`;
+            : `<button class="btn btn-sm ${disabled ? 'btn-outline' : 'btn-primary'}" ${disabled ? 'disabled' : ''} title="${escapeHtml(title)}" onclick="secondMotionById('${escapeHtml(m.id)}')">${label}</button>`;
           return `
           <div class="list-card">
             <div>
               <span class="code-tag">${escapeHtml(m.code)}</span>
               <span class="badge ${escapeHtml(m.status)}">${escapeHtml(m.status.replace('_', ' '))}</span>
               <div style="margin-top:4px;"><strong>${escapeHtml(m.title)}</strong></div>
-              <small class="muted">Author: ${escapeHtml(m.authorName)} · Seconded by: ${seconders.length ? escapeHtml(seconders.join(', ')) : 'None yet'}</small>
+              <small class="muted">Author: ${escapeHtml(m.authorName)} · Seconded by: ${seconders.length ? escapeHtml(seconders[0]) : 'None yet'}</small>
             </div>
             <div>${actionBtn}</div>
           </div>`;
@@ -762,6 +1022,17 @@ function renderUserSecondMotion() {
 }
 
 function secondMotionById(motionId) {
+  const m = (profileData?.sessionMotions || []).find((item) => item.id === motionId);
+  if (m) {
+    if (isMotionAuthor(m, currentUser)) {
+      showToast('You cannot second a motion that you submitted.', 'error');
+      return;
+    }
+    if (Array.isArray(m.secondedBy) && m.secondedBy.length >= 1) {
+      showToast(`This motion has already been seconded by ${m.secondedBy[0]}.`, 'error');
+      return;
+    }
+  }
   socket.emit('motion:second', { actor: currentUser, motionId });
   showToast('Motion seconded!');
 }

@@ -1,5 +1,20 @@
 [
   {
+    "id": "eval_1798679803493_cbafr",
+    "sessionId": "sess_101",
+    "resolutionId": "res_1798507364654_7vc6h",
+    "resolutionCode": "789",
+    "resolutionTitle": "SAMPLE",
+    "userId": "u_1798505224283_s01e5",
+    "userName": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "overallRating": 5,
+    "fairnessRating": 5,
+    "techRating": 5,
+    "comments": "",
+    "createdAt": "2026-12-31T01:16:43.493Z"
+  },
+  {
     "id": "eval_1798506374466_8jj86",
     "sessionId": "sess_101",
     "userId": "u_mem1",

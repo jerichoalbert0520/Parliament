@@ -150,7 +150,7 @@
 
         <div class="panel-header">
           <h3>Agenda & Motions</h3>
-          <button id="new-motion-btn" class="btn btn-sm btn-outline" onclick="openModal('motion-modal')">+ Motion</button>
+          <button id="new-motion-btn" class="btn btn-sm btn-outline" onclick="openNewMotionModal()">+ Motion</button>
         </div>
         <div id="motions-list" class="motions-list"></div>
       </aside>
@@ -196,6 +196,7 @@
           <div class="action-bar">
             <button id="second-btn" class="btn btn-sm btn-outline" onclick="secondActiveMotion()">Second Motion</button>
             <button id="amend-toggle-btn" class="btn btn-sm btn-outline" onclick="toggleAmendmentForm()">+ Propose Amendment</button>
+            <button id="edit-motion-btn" class="btn btn-sm btn-outline hidden" onclick="openEditActiveMotionModal()">✎ Edit Motion</button>
             <button id="restart-motion-btn" class="btn btn-sm btn-warning hidden" onclick="restartActiveMotion()">↻ Restart Motion</button>
             <div id="speaker-motion-controls" class="btn-group hidden">
               <button class="btn btn-sm btn-outline" onclick="setMotionStatus('under_debate')">Debate</button>
@@ -268,7 +269,8 @@
 
   <div id="motion-modal" class="modal hidden">
     <div class="modal-card">
-      <h3>Submit New Motion / Resolution</h3>
+      <h3 id="motion-modal-title">Submit New Motion / Resolution</h3>
+      <input type="hidden" id="m-id" />
       <input type="text" id="m-code" placeholder="Code (e.g. RES-2026-005)" />
       <input type="text" id="m-title" placeholder="Motion Title" />
       <textarea id="m-desc" rows="4" placeholder="Full text or summary..."></textarea>
@@ -284,7 +286,7 @@
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeMotionModal()">Cancel</button>
-        <button id="m-submit-btn" class="btn btn-primary" onclick="createMotion()">Submit</button>
+        <button id="m-submit-btn" class="btn btn-primary" onclick="saveChamberMotion()">Submit</button>
       </div>
     </div>
   </div>
@@ -309,6 +311,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -609,6 +609,14 @@ app.get('/api/users/:id/profile', (req, res) => {
       minutes: activeSession.minutes || '',
       qrCode: activeSession.qrCode || getSessionQrCode(activeSession)
     },
+    allSessions: sessions.map((s) => ({
+      id: s.id,
+      title: s.title,
+      date: s.date,
+      status: s.status,
+      isActive: s.id === activeSession.id,
+      attendance: s.attendance || {}
+    })),
     quorum: {
       present: presentCount,
       absent: totalVoting - presentCount,
@@ -1125,6 +1133,39 @@ app.post('/api/admin/floor/clear', requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
+app.put('/api/motions/:id', requireAuth, (req, res) => {
+  const { code, title, description, votingMode, attachments } = req.body || {};
+  const motions = readJSON('motions');
+  const motion = motions.find((m) => m.id === req.params.id);
+  if (!motion) return res.status(404).json({ error: 'Motion not found' });
+
+  const isAllowed =
+    ADMIN_ROLES.includes(req.authUser.role) ||
+    motion.authorId === req.authUser.id ||
+    motion.authorName === req.authUser.name;
+  if (!isAllowed) {
+    return res.status(403).json({ error: 'Only admins, presiding officers, or the motion author can edit this motion' });
+  }
+
+  if (code !== undefined && String(code).trim()) motion.code = String(code).trim();
+  if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
+  if (description !== undefined) motion.description = String(description).trim();
+  if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
+  if (Array.isArray(attachments)) {
+    motion.attachments = attachments;
+  }
+
+  writeJSON('motions', motions);
+  const activeSession = getActiveSession();
+  if (motion.status === 'passed') {
+    publishPassedResolution(motion, activeSession, readJSON('votes'), req.authUser);
+  }
+  logAudit(activeSession.id, req.authUser, 'MOTION_UPDATED', `Updated [${motion.code}] ${motion.title}`);
+  addSystemMessage(activeSession.id, `✎ Motion [${motion.code}] "${motion.title}" was edited by ${req.authUser.name}.`);
+  broadcastState();
+  res.json(motion);
+});
+
 app.put('/api/admin/motions/:id', requireAdmin, (req, res) => {
   const { code, title, description, votingMode, status, attachments } = req.body;
   const motions = readJSON('motions');
@@ -1401,18 +1442,41 @@ io.on('connection', (socket) => {
   });
 
   socket.on('motion:second', ({ actor, motionId }) => {
+    if (!actor || actor.role === 'observer') return;
     const motions = readJSON('motions');
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
     if (!motion) return;
-    if (!motion.secondedBy.includes(actor.name)) {
-      motion.secondedBy.push(actor.name);
-      writeJSON('motions', motions);
-      logAudit(session.id, actor, 'MOTION_SECONDED', `Seconded [${motion.code}].`);
-      addSystemMessage(session.id, `${actor.name} SECONDED motion [${motion.code}].`);
-      broadcastState();
+
+    if (!Array.isArray(motion.secondedBy)) motion.secondedBy = [];
+
+    const isAuthor =
+      (motion.authorId && actor.id && motion.authorId === actor.id) ||
+      (motion.authorName &&
+        actor.name &&
+        motion.authorName.trim().toLowerCase() === actor.name.trim().toLowerCase());
+    if (isAuthor) {
+      socket.emit('motion:second:error', {
+        motionId,
+        error: 'You cannot second a motion that you submitted.'
+      });
+      return;
     }
+
+    if (motion.secondedBy.length >= 1) {
+      socket.emit('motion:second:error', {
+        motionId,
+        error: `This motion has already been seconded by ${motion.secondedBy[0]}.`
+      });
+      return;
+    }
+
+    motion.secondedBy = [actor.name];
+    writeJSON('motions', motions);
+    logAudit(session.id, actor, 'MOTION_SECONDED', `Seconded [${motion.code}].`);
+    addSystemMessage(session.id, `${actor.name} SECONDED motion [${motion.code}].`);
+    broadcastState();
   });
 
   socket.on('motion:amend', ({ actor, motionId, text }) => {
@@ -1431,6 +1495,35 @@ io.on('connection', (socket) => {
     writeJSON('motions', motions);
     logAudit(session.id, actor, 'AMENDMENT_PROPOSED', `On [${motion.code}]: ${text.trim()}`);
     addSystemMessage(session.id, `Amendment proposed by ${actor.name} on [${motion.code}]: "${text.trim()}"`);
+    broadcastState();
+  });
+
+  socket.on('motion:update', ({ actor, motionId, code, title, description, votingMode, attachments }) => {
+    const motions = readJSON('motions');
+    const sessions = readJSON('sessions');
+    const session = getActiveSession(sessions);
+    const motion = motions.find((m) => m.id === motionId);
+    if (!motion || !actor) return;
+
+    const isAllowed =
+      ADMIN_ROLES.includes(actor.role) ||
+      motion.authorId === actor.id ||
+      motion.authorName === actor.name;
+    if (!isAllowed) return;
+
+    if (code !== undefined && String(code).trim()) motion.code = String(code).trim();
+    if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
+    if (description !== undefined) motion.description = String(description).trim();
+    if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
+    if (Array.isArray(attachments)) motion.attachments = attachments;
+
+    writeJSON('motions', motions);
+    if (motion.status === 'passed') {
+      publishPassedResolution(motion, session, readJSON('votes'), actor);
+    }
+
+    logAudit(session.id, actor, 'MOTION_UPDATED', `Updated [${motion.code}] ${motion.title}`);
+    addSystemMessage(session.id, `✎ Motion [${motion.code}] "${motion.title}" was edited by ${actor.name}.`);
     broadcastState();
   });
 

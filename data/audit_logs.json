@@ -1,5 +1,1157 @@
 [
   {
+    "id": "log_1798681528839_91jnn",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2026-12-31T01:45:28.839Z"
+  },
+  {
+    "id": "log_1798681122023_c3k6s",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T01:38:42.023Z"
+  },
+  {
+    "id": "log_1798681120205_rajyq",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T01:38:40.205Z"
+  },
+  {
+    "id": "log_1798681002244_tv0fx",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [BILL-2026-014] Updated Hybrid Work & Flexible Hours Framework",
+    "timestamp": "2026-12-31T01:36:42.244Z"
+  },
+  {
+    "id": "log_1798680998781_n6ajh",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [RES-2026-001] Resolution on Paperless Office & E-Parliament Adoption",
+    "timestamp": "2026-12-31T01:36:38.781Z"
+  },
+  {
+    "id": "log_1798680996675_41ic0",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [RES-2026-002] Annual Employee Wellness & Mental Health Grant",
+    "timestamp": "2026-12-31T01:36:36.675Z"
+  },
+  {
+    "id": "log_1798680988722_cfbj7",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:36:28.722Z"
+  },
+  {
+    "id": "log_1798680988250_9cjzu",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:36:28.250Z"
+  },
+  {
+    "id": "log_1798680987603_f24xi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:36:27.603Z"
+  },
+  {
+    "id": "log_1798680987273_oyk9h",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:36:27.273Z"
+  },
+  {
+    "id": "log_1798680986258_l29eo",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:36:26.258Z"
+  },
+  {
+    "id": "log_1798680975617_78kds",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:36:15.617Z"
+  },
+  {
+    "id": "log_1798680973928_5hkfy",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:36:13.928Z"
+  },
+  {
+    "id": "log_1798680973408_o4t2c",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:36:13.408Z"
+  },
+  {
+    "id": "log_1798680972930_rrxgp",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:36:12.930Z"
+  },
+  {
+    "id": "log_1798680966421_i5fae",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "RESOLUTION_POSTED",
+    "details": "Posted official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" to Resolutions Passed.",
+    "timestamp": "2026-12-31T01:36:06.421Z"
+  },
+  {
+    "id": "log_1798680966408_wnr3i",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:36:06.408Z"
+  },
+  {
+    "id": "log_1798680965197_dv47p",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "RESOLUTION_POSTED",
+    "details": "Posted official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" to Resolutions Passed.",
+    "timestamp": "2026-12-31T01:36:05.197Z"
+  },
+  {
+    "id": "log_1798680965183_3sfeo",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:36:05.183Z"
+  },
+  {
+    "id": "log_1798680920023_v9909",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "RESOLUTION_POSTED",
+    "details": "Posted official summary for [RES-2026-003] \"CRS AND PHYLSIS REPORT\" to Resolutions Passed.",
+    "timestamp": "2026-12-31T01:35:20.023Z"
+  },
+  {
+    "id": "log_1798680920011_3digj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 1, No: 0, Abstain: 0 — Result: PASSED.",
+    "timestamp": "2026-12-31T01:35:20.011Z"
+  },
+  {
+    "id": "log_1798680916498_eijyg",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted YES on [RES-2026-003].",
+    "timestamp": "2026-12-31T01:35:16.498Z"
+  },
+  {
+    "id": "log_1798680913543_pcb3l",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:35:13.544Z"
+  },
+  {
+    "id": "log_1798680872597_5x9vq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 1, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:34:32.597Z"
+  },
+  {
+    "id": "log_1798680861772_b4icg",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted NO on [RES-2026-003].",
+    "timestamp": "2026-12-31T01:34:21.772Z"
+  },
+  {
+    "id": "log_1798680858547_xvc17",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:34:18.547Z"
+  },
+  {
+    "id": "log_1798680855155_4zc1a",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Cast secret ballot on [RES-2026-003].",
+    "timestamp": "2026-12-31T01:34:15.155Z"
+  },
+  {
+    "id": "log_1798680852449_agrgs",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:34:12.449Z"
+  },
+  {
+    "id": "log_1798680845662_gxq1n",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Cast secret ballot on [RES-2026-003].",
+    "timestamp": "2026-12-31T01:34:05.662Z"
+  },
+  {
+    "id": "log_1798680842603_w1ck1",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:34:02.603Z"
+  },
+  {
+    "id": "log_1798680806691_22b4l",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:33:26.691Z"
+  },
+  {
+    "id": "log_1798680805757_iz3rj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:33:25.757Z"
+  },
+  {
+    "id": "log_1798680804413_alwnw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:33:24.413Z"
+  },
+  {
+    "id": "log_1798680801701_bxnax",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:33:21.701Z"
+  },
+  {
+    "id": "log_1798680797678_214tq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:33:17.678Z"
+  },
+  {
+    "id": "log_1798680782014_fvpgf",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [RES-2026-003]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:33:02.015Z"
+  },
+  {
+    "id": "log_1798680772561_mlznw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:32:52.561Z"
+  },
+  {
+    "id": "log_1798680711182_cekau",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "AMENDMENT_PROPOSED",
+    "details": "On [RES-2026-003]: KANUS A MANI",
+    "timestamp": "2026-12-31T01:31:51.182Z"
+  },
+  {
+    "id": "log_1798680679512_jkmm8",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [RES-2026-003].",
+    "timestamp": "2026-12-31T01:31:19.512Z"
+  },
+  {
+    "id": "log_1798680674280_z20c7",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:31:14.280Z"
+  },
+  {
+    "id": "log_1798680670935_1uni3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [RES-2026-002] \"Annual Employee Wellness & Mental Health Grant\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T01:31:10.935Z"
+  },
+  {
+    "id": "log_1798680668161_p6yas",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:31:08.161Z"
+  },
+  {
+    "id": "log_1798680654303_0toa9",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:30:54.303Z"
+  },
+  {
+    "id": "log_1798680634741_1hswn",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:30:34.741Z"
+  },
+  {
+    "id": "log_1798680633566_16cgi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:30:33.566Z"
+  },
+  {
+    "id": "log_1798680626927_s66pt",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:30:26.927Z"
+  },
+  {
+    "id": "log_1798680625222_44c9c",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:30:25.222Z"
+  },
+  {
+    "id": "log_1798680617939_62qz7",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:30:17.939Z"
+  },
+  {
+    "id": "log_1798680617180_pnx2j",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:30:17.180Z"
+  },
+  {
+    "id": "log_1798680615766_cbymk",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:30:15.766Z"
+  },
+  {
+    "id": "log_1798680613116_q5nh6",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:30:13.116Z"
+  },
+  {
+    "id": "log_1798680609259_l9bke",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:30:09.259Z"
+  },
+  {
+    "id": "log_1798680607203_8xn5q",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:30:07.203Z"
+  },
+  {
+    "id": "log_1798680606123_crvaz",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:30:06.123Z"
+  },
+  {
+    "id": "log_1798680605267_e11rm",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:30:05.267Z"
+  },
+  {
+    "id": "log_1798680570847_2x86p",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [RES-2026-003] \"CRS AND PHYLSIS REPORT\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T01:29:30.847Z"
+  },
+  {
+    "id": "log_1798680452771_4vedj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T01:27:32.771Z"
+  },
+  {
+    "id": "log_1798680451048_jwhbs",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [RES-2026-003] CRS AND PHYLSIS REPORT (1 file attached)",
+    "timestamp": "2026-12-31T01:27:31.048Z"
+  },
+  {
+    "id": "log_1798680415679_gbojw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:26:55.679Z"
+  },
+  {
+    "id": "log_1798680414671_x2n43",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:26:54.671Z"
+  },
+  {
+    "id": "log_1798680402180_rkk8f",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [RES-2026-002].",
+    "timestamp": "2026-12-31T01:26:42.180Z"
+  },
+  {
+    "id": "log_1798680316905_0v0k3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-31T01:25:16.905Z"
+  },
+  {
+    "id": "log_1798680315977_a44uz",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-31T01:25:15.977Z"
+  },
+  {
+    "id": "log_1798680312969_zdh69",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-31T01:25:12.969Z"
+  },
+  {
+    "id": "log_1798679984750_7huk3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-002] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:19:44.750Z"
+  },
+  {
+    "id": "log_1798679947708_palit",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2026-12-31T01:19:07.708Z"
+  },
+  {
+    "id": "log_1798679877182_3elf8",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-31T01:17:57.182Z"
+  },
+  {
+    "id": "log_1798679866369_c1uq2",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"1st Regular Plenary Session\".",
+    "timestamp": "2026-12-31T01:17:46.369Z"
+  },
+  {
+    "id": "log_1798679822536_pdb82",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:17:02.536Z"
+  },
+  {
+    "id": "log_1798679821936_bd9by",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:17:01.936Z"
+  },
+  {
+    "id": "log_1798679820871_qfq4w",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:17:00.871Z"
+  },
+  {
+    "id": "log_1798679819552_qngzr",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:16:59.552Z"
+  },
+  {
+    "id": "log_1798679818996_ykuef",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:16:58.996Z"
+  },
+  {
+    "id": "log_1798679803497_aghl0",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "EVALUATION_SUBMITTED",
+    "details": "Evaluated [789] SAMPLE (5/5).",
+    "timestamp": "2026-12-31T01:16:43.497Z"
+  },
+  {
+    "id": "log_1798679691556_wy2er",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:14:51.556Z"
+  },
+  {
+    "id": "log_1798679670433_xb0uk",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "POINT_OF_ORDER",
+    "details": "Queued",
+    "timestamp": "2026-12-31T01:14:30.433Z"
+  },
+  {
+    "id": "log_1798679665118_q8mja",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T01:14:25.118Z"
+  },
+  {
+    "id": "log_1798679659913_u41yx",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-001] -> TABLED",
+    "timestamp": "2026-12-31T01:14:19.913Z"
+  },
+  {
+    "id": "log_1798679656016_r8nxo",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:14:16.016Z"
+  },
+  {
+    "id": "log_1798679655695_m3gs3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:14:15.695Z"
+  },
+  {
+    "id": "log_1798679655255_jmsaz",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:14:15.255Z"
+  },
+  {
+    "id": "log_1798679654623_lngeh",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:14:14.623Z"
+  },
+  {
+    "id": "log_1798679646815_62xa4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:14:06.815Z"
+  },
+  {
+    "id": "log_1798679646463_kvr3s",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:14:06.463Z"
+  },
+  {
+    "id": "log_1798679644711_4uqsf",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:14:04.711Z"
+  },
+  {
+    "id": "log_1798679644102_06put",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:14:04.102Z"
+  },
+  {
+    "id": "log_1798679643342_4eatj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:14:03.342Z"
+  },
+  {
+    "id": "log_1798679641036_gwxbq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [BILL-2026-014] \"Updated Hybrid Work & Flexible Hours Framework\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T01:14:01.036Z"
+  },
+  {
+    "id": "log_1798679639565_j7pvb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:13:59.565Z"
+  },
+  {
+    "id": "log_1798679638245_vejjg",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [RES-2026-001] \"Resolution on Paperless Office & E-Parliament Adoption\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T01:13:58.245Z"
+  },
+  {
+    "id": "log_1798679635773_thz0z",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-001] to the floor.",
+    "timestamp": "2026-12-31T01:13:55.773Z"
+  },
+  {
+    "id": "log_1798679621985_ctxhv",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [BILL-2026-014].",
+    "timestamp": "2026-12-31T01:13:41.985Z"
+  },
+  {
+    "id": "log_1798679609352_9qobd",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T01:13:29.352Z"
+  },
+  {
+    "id": "log_1798679606086_w6fid",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:26.086Z"
+  },
+  {
+    "id": "log_1798679605942_khkgb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.942Z"
+  },
+  {
+    "id": "log_1798679605766_kckh8",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.766Z"
+  },
+  {
+    "id": "log_1798679605590_s6w1q",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.590Z"
+  },
+  {
+    "id": "log_1798679605439_vj3r8",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.439Z"
+  },
+  {
+    "id": "log_1798679605262_0ucsg",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.262Z"
+  },
+  {
+    "id": "log_1798679605087_61bjs",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:25.087Z"
+  },
+  {
+    "id": "log_1798679604750_c1dhi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:24.750Z"
+  },
+  {
+    "id": "log_1798679604167_3v65i",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:24.167Z"
+  },
+  {
+    "id": "log_1798679603247_drmdo",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:23.247Z"
+  },
+  {
+    "id": "log_1798679601759_l9o4i",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "System Administrator marked as PRESENT (by System Administrator).",
+    "timestamp": "2026-12-31T01:13:21.759Z"
+  },
+  {
+    "id": "log_1798679592610_5d3zt",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:13:12.610Z"
+  },
+  {
+    "id": "log_1798679564728_x4ess",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-002] to the floor.",
+    "timestamp": "2026-12-31T01:12:44.728Z"
+  },
+  {
+    "id": "log_1798679563632_rlihc",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [BILL-2026-014] to the floor.",
+    "timestamp": "2026-12-31T01:12:43.632Z"
+  },
+  {
+    "id": "log_1798679543834_5th6f",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"12th Regular Plenary Session\".",
+    "timestamp": "2026-12-31T01:12:23.834Z"
+  },
+  {
+    "id": "log_1798679543203_kuve8",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2026-12-31T01:12:23.203Z"
+  },
+  {
+    "id": "log_1798679541836_zsfvg",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2026-12-31T01:12:21.836Z"
+  },
+  {
+    "id": "log_1798679532636_g7pck",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "QR_CHECKIN",
+    "details": "System Administrator checked in via QR code (PARL-SESS_1798508079164_34RXU).",
+    "timestamp": "2026-12-31T01:12:12.636Z"
+  },
+  {
+    "id": "log_1798679525930_wkquz",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2026-12-31T01:12:05.930Z"
+  },
+  {
+    "id": "log_1798679524680_fjmlm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> VOTING_OPEN",
+    "timestamp": "2026-12-31T01:12:04.680Z"
+  },
+  {
+    "id": "log_1798679456194_ldj61",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-31T01:10:56.194Z"
+  },
+  {
+    "id": "log_1798679455650_0ur3r",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T01:10:55.650Z"
+  },
+  {
+    "id": "log_1798679437869_9x2xi",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-31T01:10:37.869Z"
+  },
+  {
+    "id": "log_1798679426108_l68v3",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2026-12-31T01:10:26.108Z"
+  },
+  {
+    "id": "log_1798679407098_8kfnc",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGOUT",
+    "details": "System Administrator logged out securely.",
+    "timestamp": "2026-12-31T01:10:07.098Z"
+  },
+  {
+    "id": "log_1798679389990_d1f3w",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2026-12-31T01:09:49.990Z"
+  },
+  {
+    "id": "log_1798679384387_ega5m",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [456] PHYSLSIS AND CASS REPORT (1 file attached)",
+    "timestamp": "2026-12-31T01:09:44.387Z"
+  },
+  {
+    "id": "log_1798679329403_upaiy",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_BULK",
+    "details": "All eligible members marked PRESENT.",
+    "timestamp": "2026-12-31T01:08:49.403Z"
+  },
+  {
+    "id": "log_1798679327955_7teps",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_BULK",
+    "details": "All attendance statuses reset to ABSENT.",
+    "timestamp": "2026-12-31T01:08:47.955Z"
+  },
+  {
+    "id": "log_1798679326028_03j9g",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_BULK",
+    "details": "All eligible members marked PRESENT.",
+    "timestamp": "2026-12-31T01:08:46.028Z"
+  },
+  {
+    "id": "log_1798679300099_035le",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-31T01:08:20.099Z"
+  },
+  {
+    "id": "log_1798679296117_l76zg",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-31T01:08:16.117Z"
+  },
+  {
+    "id": "log_1798679291782_wgym2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-31T01:08:11.782Z"
+  },
+  {
+    "id": "log_1798679279240_yq9xo",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "CHAT_CLEARED",
+    "details": "Cleared chamber chat feed for active session.",
+    "timestamp": "2026-12-31T01:07:59.240Z"
+  },
+  {
+    "id": "log_1798679268691_cn95c",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-31T01:07:48.691Z"
+  },
+  {
     "id": "log_1798518262279_4vw2w",
     "sessionId": "sess_1798508079164_34rxu",
     "actor": "JERICHO ALBERT G. LEGASPINO",

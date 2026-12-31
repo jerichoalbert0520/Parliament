@@ -267,41 +267,138 @@
           <div class="section-head">
             <div>
               <h1>Attendance Tracker</h1>
-              <p class="muted">Check in for the current session and view live chamber quorum.</p>
+              <p class="muted" id="uatt-subtitle">Check in for the current session and view live chamber quorum.</p>
             </div>
             <button id="att-self-btn" class="btn btn-success" onclick="toggleSelfAttendance()">✔ Check In</button>
           </div>
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">Present</span>
-              <strong class="kpi-value" id="uatt-present">0</strong>
+
+          <div class="att-subnav">
+            <div class="pill-tabs" role="tablist" aria-label="Attendance pages">
+              <button type="button" id="uatt-tab-current" class="pill-tab active" onclick="switchUserAttendancePage(1)">Page 1 · Current Session</button>
+              <button type="button" id="uatt-tab-quarterly" class="pill-tab" onclick="switchUserAttendancePage(2)">Page 2 · Quarterly Attendance</button>
             </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Absent</span>
-              <strong class="kpi-value" id="uatt-absent">0</strong>
+            <span id="uatt-page-indicator" class="muted" style="font-size: 13px;">Page 1 of 2</span>
+          </div>
+
+          <!-- Page 1: Current Session Attendance -->
+          <div id="uatt-page-1">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Present</span>
+                <strong class="kpi-value" id="uatt-present">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Absent</span>
+                <strong class="kpi-value" id="uatt-absent">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Needed</span>
+                <strong class="kpi-value" id="uatt-needed">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Status</span>
+                <strong class="kpi-value" id="uatt-status">-</strong>
+              </div>
             </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Quorum Needed</span>
-              <strong class="kpi-value" id="uatt-needed">0</strong>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Quorum Status</span>
-              <strong class="kpi-value" id="uatt-status">-</strong>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Check-In Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-attendance-tbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
-          <div class="panel">
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Member</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Check-In Time</th>
-                  </tr>
-                </thead>
-                <tbody id="user-attendance-tbody"></tbody>
-              </table>
+
+          <!-- Page 2: Quarterly Attendance -->
+          <div id="uatt-page-2" class="hidden">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Sessions Held</span>
+                <strong class="kpi-value" id="uq-sessions">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Avg. Attendance Rate</span>
+                <strong class="kpi-value" id="uq-avg-rate">0%</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Your Attendance</span>
+                <strong class="kpi-value" id="uq-my-rate">0%</strong>
+                <small class="muted" id="uq-my-sub">0 / 0 sessions</small>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Period</span>
+                <strong class="kpi-value" id="uq-period-label" style="font-size: 20px;">-</strong>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="toolbar">
+                <input type="text" id="uatt-q-search" placeholder="Search member by name or role..." oninput="renderUserQuarterlyAttendance()" />
+                <select id="uatt-q-year" onchange="renderUserQuarterlyAttendance()"></select>
+                <select id="uatt-q-quarter" onchange="renderUserQuarterlyAttendance()">
+                  <option value="all">All Quarters (Q1–Q4)</option>
+                  <option value="1">Q1 (Jan – Mar)</option>
+                  <option value="2">Q2 (Apr – Jun)</option>
+                  <option value="3">Q3 (Jul – Sep)</option>
+                  <option value="4">Q4 (Oct – Dec)</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-outline" onclick="exportUserQuarterlyAttendanceCsv()">Export CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th id="uq-th-1">Q1</th>
+                      <th id="uq-th-2">Q2</th>
+                      <th id="uq-th-3">Q3</th>
+                      <th id="uq-th-4">Q4</th>
+                      <th>Total</th>
+                      <th>Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-quarterly-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top: 16px;">
+              <div class="panel-header">
+                <h3>Sessions Included in Period</h3>
+                <span id="uq-sessions-badge" class="badge">0 Sessions</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Quarter</th>
+                      <th>Session Title</th>
+                      <th>Status</th>
+                      <th>Attendance</th>
+                      <th>Your Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-quarterly-sessions-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="att-page-footer">
+            <span id="uatt-footer-label">Showing Page 1 of 2 — Current Session</span>
+            <div class="btn-group">
+              <button type="button" id="uatt-prev-btn" class="rep-page-btn" disabled onclick="switchUserAttendancePage(1)">← Previous</button>
+              <button type="button" id="uatt-next-btn" class="rep-page-btn" onclick="switchUserAttendancePage(2)">Next · Quarterly Attendance →</button>
             </div>
           </div>
         </section>
@@ -503,6 +600,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="user.js"></script>
+  <script src="user.js?v=3"></script>
 </body>
 </html>
