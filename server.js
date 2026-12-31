@@ -151,6 +151,16 @@ function sanitizeUser(u) {
   return safe;
 }
 
+function isMotionAuthor(motion, user) {
+  if (!motion || !user) return false;
+  return (
+    (motion.authorId && user.id && motion.authorId === user.id) ||
+    (motion.authorName &&
+      user.name &&
+      motion.authorName.trim().toLowerCase() === user.name.trim().toLowerCase())
+  );
+}
+
 function getRequestUser(req) {
   const sessionUser = getSessionUser(req);
   if (sessionUser) return sessionUser;
@@ -714,6 +724,9 @@ app.post('/api/qr/checkin', requireAuth, (req, res) => {
   const { code, targetUserId } = req.body;
   const sessions = readJSON('sessions');
   const session = getActiveSession(sessions);
+  if (session.status === 'ended') {
+    return res.status(403).json({ error: 'Session has ended. Attendance check-in is closed.' });
+  }
   const expectedCode = (session.qrCode || getSessionQrCode(session)).toUpperCase();
   const submitted = String(code || '').trim().toUpperCase();
 
@@ -1098,6 +1111,9 @@ app.post('/api/admin/attendance/bulk', requireAdmin, (req, res) => {
   const { action } = req.body;
   const sessions = readJSON('sessions');
   const session = getActiveSession(sessions);
+  if (session.status === 'ended') {
+    return res.status(403).json({ error: 'Session has ended. Attendance is locked.' });
+  }
   const users = readJSON('users');
   if (!session.attendance) session.attendance = {};
 
@@ -1139,10 +1155,7 @@ app.put('/api/motions/:id', requireAuth, (req, res) => {
   const motion = motions.find((m) => m.id === req.params.id);
   if (!motion) return res.status(404).json({ error: 'Motion not found' });
 
-  const isAllowed =
-    ADMIN_ROLES.includes(req.authUser.role) ||
-    motion.authorId === req.authUser.id ||
-    motion.authorName === req.authUser.name;
+  const isAllowed = ADMIN_ROLES.includes(req.authUser.role) || isMotionAuthor(motion, req.authUser);
   if (!isAllowed) {
     return res.status(403).json({ error: 'Only admins, presiding officers, or the motion author can edit this motion' });
   }
@@ -1176,7 +1189,7 @@ app.put('/api/admin/motions/:id', requireAdmin, (req, res) => {
   if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
   if (description !== undefined) motion.description = String(description).trim();
   if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
-  if (status && ['scheduled', 'on_floor', 'under_debate', 'voting_open', 'passed', 'rejected', 'tabled'].includes(status)) {
+  if (status && ['scheduled', 'on_floor', 'under_debate', 'voting_open', 'passed', 'rejected', 'tabled', 'cancelled'].includes(status)) {
     motion.status = status;
   }
   if (Array.isArray(attachments)) {
@@ -1320,6 +1333,12 @@ io.on('connection', (socket) => {
   socket.on('attendance:mark', ({ actor, targetUserId, status }) => {
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
+    if (session.status === 'ended') {
+      socket.emit('attendance:error', {
+        error: 'Session has ended. Attendance cannot be changed.'
+      });
+      return;
+    }
     if (!session.attendance) session.attendance = {};
 
     const users = readJSON('users');
@@ -1411,12 +1430,13 @@ io.on('connection', (socket) => {
   });
 
   socket.on('motion:status', ({ actor, motionId, status, votingMode }) => {
-    if (!ADMIN_ROLES.includes(actor.role)) return;
+    if (!actor) return;
     const motions = readJSON('motions');
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
     if (!motion) return;
+    if (!isMotionAuthor(motion, actor) && !ADMIN_ROLES.includes(actor.role)) return;
 
     motion.status = status;
     if (votingMode) motion.votingMode = votingMode;
@@ -1428,6 +1448,10 @@ io.on('connection', (socket) => {
       addSystemMessage(session.id, `Voting OPENED (${motion.votingMode.toUpperCase()}) on [${motion.code}] by ${actor.name}.`);
     } else if (status === 'under_debate') {
       addSystemMessage(session.id, `[${motion.code}] is now UNDER DEBATE.`);
+    } else if (status === 'cancelled') {
+      const resolutions = readJSON('resolutions', []).filter((r) => r.motionId !== motionId);
+      writeJSON('resolutions', resolutions);
+      addSystemMessage(session.id, `✖ Motion [${motion.code}] "${motion.title}" was CANCELLED by ${actor.name}.`);
     } else {
       addSystemMessage(session.id, `[${motion.code}] status changed to ${status.toUpperCase()}.`);
     }
@@ -1451,12 +1475,7 @@ io.on('connection', (socket) => {
 
     if (!Array.isArray(motion.secondedBy)) motion.secondedBy = [];
 
-    const isAuthor =
-      (motion.authorId && actor.id && motion.authorId === actor.id) ||
-      (motion.authorName &&
-        actor.name &&
-        motion.authorName.trim().toLowerCase() === actor.name.trim().toLowerCase());
-    if (isAuthor) {
+    if (isMotionAuthor(motion, actor)) {
       socket.emit('motion:second:error', {
         motionId,
         error: 'You cannot second a motion that you submitted.'
@@ -1505,10 +1524,7 @@ io.on('connection', (socket) => {
     const motion = motions.find((m) => m.id === motionId);
     if (!motion || !actor) return;
 
-    const isAllowed =
-      ADMIN_ROLES.includes(actor.role) ||
-      motion.authorId === actor.id ||
-      motion.authorName === actor.name;
+    const isAllowed = ADMIN_ROLES.includes(actor.role) || isMotionAuthor(motion, actor);
     if (!isAllowed) return;
 
     if (code !== undefined && String(code).trim()) motion.code = String(code).trim();
@@ -1534,10 +1550,7 @@ io.on('connection', (socket) => {
     const motion = motions.find((m) => m.id === motionId);
     if (!motion || !actor) return;
 
-    const isAllowed =
-      ADMIN_ROLES.includes(actor.role) ||
-      motion.authorId === actor.id ||
-      motion.authorName === actor.name;
+    const isAllowed = ADMIN_ROLES.includes(actor.role) || isMotionAuthor(motion, actor);
     if (!isAllowed) return;
 
     motion.status = 'on_floor';
@@ -1593,13 +1606,14 @@ io.on('connection', (socket) => {
   });
 
   socket.on('vote:close', ({ actor, motionId }) => {
-    if (!['speaker', 'admin'].includes(actor.role)) return;
+    if (!actor) return;
     const motions = readJSON('motions');
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const votes = readJSON('votes').filter((v) => v.motionId === motionId);
     const motion = motions.find((m) => m.id === motionId);
     if (!motion) return;
+    if (!isMotionAuthor(motion, actor) && !['speaker', 'admin'].includes(actor.role)) return;
 
     const aye = votes.filter((v) => v.choice === 'aye').length;
     const nay = votes.filter((v) => v.choice === 'nay').length;

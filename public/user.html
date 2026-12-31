@@ -25,10 +25,6 @@
         </div>
       </div>
 
-      <nav id="nav-admin-link" class="main-nav hidden">
-        <a href="/admin" class="nav-link">🛡️ Admin</a>
-      </nav>
-
       <div class="top-controls">
         <div id="user-menu" class="user-menu">
           <button type="button" class="user-menu-trigger" onclick="toggleUserMenu(event)" aria-haspopup="true" aria-expanded="false">
@@ -240,7 +236,6 @@
               <h1>PSC Members Contact Details</h1>
               <p class="muted">Official contact directory of parliament members and offices.</p>
             </div>
-            <button class="btn btn-sm btn-primary" onclick="openAccountAction('profile')">Edit My Contact Info</button>
           </div>
           <div class="panel">
             <div class="toolbar">
@@ -267,58 +262,21 @@
           <div class="section-head">
             <div>
               <h1>Attendance Tracker</h1>
-              <p class="muted" id="uatt-subtitle">Check in for the current session and view live chamber quorum.</p>
+              <p class="muted" id="uatt-subtitle">Review quarterly attendance summaries across all plenary sessions.</p>
             </div>
             <button id="att-self-btn" class="btn btn-success" onclick="toggleSelfAttendance()">✔ Check In</button>
           </div>
 
           <div class="att-subnav">
             <div class="pill-tabs" role="tablist" aria-label="Attendance pages">
-              <button type="button" id="uatt-tab-current" class="pill-tab active" onclick="switchUserAttendancePage(1)">Page 1 · Current Session</button>
-              <button type="button" id="uatt-tab-quarterly" class="pill-tab" onclick="switchUserAttendancePage(2)">Page 2 · Quarterly Attendance</button>
+              <button type="button" id="uatt-tab-quarterly" class="pill-tab active" onclick="switchUserAttendancePage(1)">Page 1 · Quarterly Attendance</button>
+              <button type="button" id="uatt-tab-current" class="pill-tab" onclick="switchUserAttendancePage(2)">Page 2 · Current Session</button>
             </div>
             <span id="uatt-page-indicator" class="muted" style="font-size: 13px;">Page 1 of 2</span>
           </div>
 
-          <!-- Page 1: Current Session Attendance -->
+          <!-- Page 1: Quarterly Attendance -->
           <div id="uatt-page-1">
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <span class="kpi-label">Present</span>
-                <strong class="kpi-value" id="uatt-present">0</strong>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label">Absent</span>
-                <strong class="kpi-value" id="uatt-absent">0</strong>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label">Quorum Needed</span>
-                <strong class="kpi-value" id="uatt-needed">0</strong>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-label">Quorum Status</span>
-                <strong class="kpi-value" id="uatt-status">-</strong>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Role</th>
-                      <th>Status</th>
-                      <th>Check-In Time</th>
-                    </tr>
-                  </thead>
-                  <tbody id="user-attendance-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Page 2: Quarterly Attendance -->
-          <div id="uatt-page-2" class="hidden">
             <div class="kpi-grid">
               <div class="kpi-card">
                 <span class="kpi-label">Sessions Held</span>
@@ -341,7 +299,10 @@
 
             <div class="panel">
               <div class="toolbar">
-                <input type="text" id="uatt-q-search" placeholder="Search member by name or role..." oninput="renderUserQuarterlyAttendance()" />
+                <input type="text" id="uatt-q-search" placeholder="Search member by name, role, or office..." oninput="renderUserQuarterlyAttendance()" />
+                <select id="uatt-q-office" onchange="renderUserQuarterlyAttendance()">
+                  <option value="all">All Offices</option>
+                </select>
                 <select id="uatt-q-year" onchange="renderUserQuarterlyAttendance()"></select>
                 <select id="uatt-q-quarter" onchange="renderUserQuarterlyAttendance()">
                   <option value="all">All Quarters (Q1–Q4)</option>
@@ -394,11 +355,48 @@
             </div>
           </div>
 
+          <!-- Page 2: Current Session Attendance -->
+          <div id="uatt-page-2" class="hidden">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Present</span>
+                <strong class="kpi-value" id="uatt-present">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Absent</span>
+                <strong class="kpi-value" id="uatt-absent">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Needed</span>
+                <strong class="kpi-value" id="uatt-needed">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Quorum Status</span>
+                <strong class="kpi-value" id="uatt-status">-</strong>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Check-In Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-attendance-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
           <div class="att-page-footer">
-            <span id="uatt-footer-label">Showing Page 1 of 2 — Current Session</span>
+            <span id="uatt-footer-label">Showing Page 1 of 2 — Quarterly Attendance</span>
             <div class="btn-group">
               <button type="button" id="uatt-prev-btn" class="rep-page-btn" disabled onclick="switchUserAttendancePage(1)">← Previous</button>
-              <button type="button" id="uatt-next-btn" class="rep-page-btn" onclick="switchUserAttendancePage(2)">Next · Quarterly Attendance →</button>
+              <button type="button" id="uatt-next-btn" class="rep-page-btn" onclick="switchUserAttendancePage(2)">Next · Current Session →</button>
             </div>
           </div>
         </section>
@@ -600,6 +598,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="user.js?v=3"></script>
+  <script src="user.js?v=7"></script>
 </body>
 </html>

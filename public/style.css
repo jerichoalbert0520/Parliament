@@ -219,7 +219,7 @@ body {
 .badge.live, .badge.passed, .badge.met { background: var(--success); }
 .badge.voting_open { background: var(--primary); }
 .badge.paused, .badge.under_debate { background: var(--warning); }
-.badge.rejected, .badge.ended, .badge.not-met { background: var(--danger); }
+.badge.rejected, .badge.ended, .badge.not-met, .badge.cancelled { background: var(--danger); }
 
 .btn {
   padding: 8px 14px;

@@ -25,10 +25,6 @@
         </div>
       </div>
 
-      <nav id="nav-admin-link" class="main-nav hidden">
-        <a href="/admin" class="nav-link">🛡️ Admin</a>
-      </nav>
-
       <div class="top-controls">
         <div id="speaker-session-controls" class="btn-group hidden">
           <button class="btn btn-sm btn-success" onclick="setSessionStatus('live')">Start</button>
@@ -204,6 +200,7 @@
               <button class="btn btn-sm btn-primary" onclick="setMotionStatus('voting_open', 'secret')">Secret Ballot</button>
               <button class="btn btn-sm btn-danger" onclick="closeVoting()">Close Vote</button>
               <button class="btn btn-sm btn-outline" onclick="setMotionStatus('tabled')">Table</button>
+              <button id="cancel-motion-btn" class="btn btn-sm btn-danger" onclick="cancelActiveMotion()">✕ Cancel Motion</button>
             </div>
           </div>
 
@@ -311,6 +308,6 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js?v=2"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

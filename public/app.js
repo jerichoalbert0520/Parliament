@@ -107,7 +107,6 @@ function enterChamber(user) {
   const avEl = document.getElementById('current-user-avatar');
   if (currentUser.photoUrl) avEl.innerHTML = `<img src="${escapeHtml(currentUser.photoUrl)}" alt="${escapeHtml(currentUser.name)}" />`;
   else avEl.textContent = currentUser.avatar || 'US';
-  document.getElementById('nav-admin-link').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
   document.getElementById('chamber-nav-users').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
   restoreSidebarState();
   if (appState) render();
@@ -214,6 +213,10 @@ socket.on('motion:second:error', ({ error }) => {
   if (error) alert(error);
 });
 
+socket.on('attendance:error', ({ error }) => {
+  if (error) alert(error);
+});
+
 function render() {
   const { session, quorum, users, motions, votes, liveFloor, auditLogs } = appState;
   const freshMe = users.find((u) => u.id === currentUser.id);
@@ -224,7 +227,6 @@ function render() {
     const avEl = document.getElementById('current-user-avatar');
     if (currentUser.photoUrl) avEl.innerHTML = `<img src="${escapeHtml(currentUser.photoUrl)}" alt="${escapeHtml(currentUser.name)}" />`;
     else avEl.textContent = currentUser.avatar || 'US';
-    document.getElementById('nav-admin-link').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
     document.getElementById('chamber-nav-users').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
   }
   const role = currentUser.role;
@@ -241,11 +243,17 @@ function render() {
   qBadge.textContent = `Quorum: ${quorum.present}/${quorum.total} (${quorum.met ? 'MET' : 'NOT MET'})`;
   qBadge.className = `badge ${quorum.met ? 'met' : 'not-met'}`;
 
+  const isSessionEnded = session.status === 'ended';
+
   document.getElementById('speaker-session-controls').classList.toggle('hidden', !(isSpeaker || isClerk));
   document.getElementById('speaker-timer-controls').classList.toggle('hidden', !isSpeaker);
   document.getElementById('member-floor-actions').classList.toggle('hidden', isObserver);
   document.getElementById('new-motion-btn').classList.toggle('hidden', isObserver);
-  document.getElementById('self-checkin-btn').classList.toggle('hidden', isObserver);
+  const selfCheckinBtn = document.getElementById('self-checkin-btn');
+  selfCheckinBtn.classList.toggle('hidden', isObserver);
+  selfCheckinBtn.disabled = isSessionEnded;
+  selfCheckinBtn.textContent = isSessionEnded ? 'Session Ended' : 'Check In';
+  selfCheckinBtn.title = isSessionEnded ? 'Session has ended. Check-in is closed.' : '';
   document.getElementById('second-btn').classList.toggle('hidden', isObserver);
   document.getElementById('amend-toggle-btn').classList.toggle('hidden', isObserver);
 
@@ -270,7 +278,7 @@ function render() {
       const isPresent = att.status === 'present';
       const toggleBtn =
         isClerk || isSpeaker
-          ? `<button class="btn btn-xs btn-outline" onclick="toggleAttendance('${u.id}', '${isPresent ? 'absent' : 'present'}')">${isPresent ? 'Mark Absent' : 'Present'}</button>`
+          ? `<button class="btn btn-xs btn-outline" ${isSessionEnded ? 'disabled title="Session has ended. Attendance is locked."' : ''} onclick="toggleAttendance('${u.id}', '${isPresent ? 'absent' : 'present'}')">${isPresent ? 'Mark Absent' : 'Present'}</button>`
           : `<span>${isPresent ? 'Present' : 'Absent'}</span>`;
       return `
         <div class="att-item">
@@ -342,13 +350,16 @@ function render() {
       passedBanner.classList.add('hidden');
     }
 
-    const canManageMotion =
-      ADMIN_ROLES.includes(role) ||
-      active.authorId === currentUser.id ||
-      active.authorName === currentUser.name;
-    document.getElementById('edit-motion-btn').classList.toggle('hidden', !(canManageMotion && alreadySeconded));
-    document.getElementById('restart-motion-btn').classList.toggle('hidden', !(canManageMotion && alreadySeconded));
-    document.getElementById('speaker-motion-controls').classList.toggle('hidden', !((isSpeaker || isClerk) && alreadySeconded));
+    const showAuthorControls = isAuthor && alreadySeconded;
+    document.getElementById('edit-motion-btn').classList.toggle('hidden', !showAuthorControls);
+    document.getElementById('restart-motion-btn').classList.toggle('hidden', !showAuthorControls);
+    document.getElementById('speaker-motion-controls').classList.toggle('hidden', !showAuthorControls);
+    const cancelBtn = document.getElementById('cancel-motion-btn');
+    if (cancelBtn) {
+      const isCancelled = active.status === 'cancelled';
+      cancelBtn.disabled = isCancelled;
+      cancelBtn.textContent = isCancelled ? 'Cancelled' : '✕ Cancel Motion';
+    }
 
     const canVote = (role === 'member' || role === 'speaker') && active.status === 'voting_open';
     document.getElementById('vote-buttons').classList.toggle('hidden', !canVote);
@@ -454,9 +465,17 @@ function renderChat() {
 }
 
 function markSelfPresent() {
+  if (appState?.session?.status === 'ended') {
+    alert('Session has ended. Attendance check-in is closed.');
+    return;
+  }
   socket.emit('attendance:mark', { actor: currentUser, targetUserId: currentUser.id, status: 'present' });
 }
 function toggleAttendance(targetUserId, status) {
+  if (appState?.session?.status === 'ended') {
+    alert('Session has ended. Attendance cannot be changed.');
+    return;
+  }
   socket.emit('attendance:mark', { actor: currentUser, targetUserId, status });
 }
 function setSessionStatus(status) {
@@ -494,6 +513,12 @@ function restartActiveMotion() {
   if (!motionId) return;
   if (!confirm('Restart this motion? This will reset its status to ON FLOOR and clear all votes, seconders, and amendments.')) return;
   socket.emit('motion:restart', { actor: currentUser, motionId });
+}
+function cancelActiveMotion() {
+  const motionId = getDisplayedMotionId();
+  if (!motionId) return;
+  if (!confirm('Cancel this motion? Its status will be set to CANCELLED.')) return;
+  socket.emit('motion:status', { actor: currentUser, motionId, status: 'cancelled' });
 }
 function toggleAmendmentForm() {
   document.getElementById('amendment-form').classList.toggle('hidden');

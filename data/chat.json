@@ -2185,5 +2185,554 @@
     "role": "system",
     "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
     "timestamp": "2026-12-31T01:38:42.027Z"
+  },
+  {
+    "id": "msg_1798683032317_92ntl",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "New motion submitted by JERICHO ALBERT G. LEGASPINO: [123] SHEEESH (1 file attached)",
+    "timestamp": "2026-12-31T02:10:32.317Z"
+  },
+  {
+    "id": "msg_1798683038621_fl9ji",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2026-12-31T02:10:38.621Z"
+  },
+  {
+    "id": "msg_1798683040391_w2gah",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2026-12-31T02:10:40.391Z"
+  },
+  {
+    "id": "msg_1798683191873_5vehl",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"SHEEESH\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T02:13:11.873Z"
+  },
+  {
+    "id": "msg_1798683284631_fmf9o",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2026-12-31T02:14:44.631Z"
+  },
+  {
+    "id": "msg_1798683322885_169kw",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"SHEEESH\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T02:15:22.885Z"
+  },
+  {
+    "id": "msg_1798683668580_lthi1",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-31T02:21:08.580Z"
+  },
+  {
+    "id": "msg_1798716859691_sqcg3",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:34:19.691Z"
+  },
+  {
+    "id": "msg_1798716947299_yjfdx",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:47.299Z"
+  },
+  {
+    "id": "msg_1798716947830_8onrj",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:47.830Z"
+  },
+  {
+    "id": "msg_1798716953605_hlak4",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2026-12-31T11:35:53.605Z"
+  },
+  {
+    "id": "msg_1798716959456_rabnl",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:59.456Z"
+  },
+  {
+    "id": "msg_1798716960237_qp2de",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:36:00.237Z"
+  },
+  {
+    "id": "msg_1798716982175_22xgz",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-31T11:36:22.175Z"
+  },
+  {
+    "id": "msg_1798717048149_jvil4",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.149Z"
+  },
+  {
+    "id": "msg_1798717048606_l5evl",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.606Z"
+  },
+  {
+    "id": "msg_1798717048926_qjure",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.926Z"
+  },
+  {
+    "id": "msg_1798717049103_11e2k",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.103Z"
+  },
+  {
+    "id": "msg_1798717049413_7d8vt",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.413Z"
+  },
+  {
+    "id": "msg_1798717049573_3kx7r",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.573Z"
+  },
+  {
+    "id": "msg_1798717049744_nub7l",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.744Z"
+  },
+  {
+    "id": "msg_1798717050301_22osu",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:30.301Z"
+  },
+  {
+    "id": "msg_1798717050997_yzbhl",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:30.997Z"
+  },
+  {
+    "id": "msg_1798717051366_igkcy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:31.366Z"
+  },
+  {
+    "id": "msg_1798717051791_0qiaz",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:31.791Z"
+  },
+  {
+    "id": "msg_1798717052278_6i1ga",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:32.278Z"
+  },
+  {
+    "id": "msg_1798717052885_erfpo",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:32.885Z"
+  },
+  {
+    "id": "msg_1798717053159_zonbn",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:33.159Z"
+  },
+  {
+    "id": "msg_1798717174499_hqy3d",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2026-12-31T11:39:34.499Z"
+  },
+  {
+    "id": "msg_1798717194596_q0bdp",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:39:54.596Z"
+  },
+  {
+    "id": "msg_1798717208014_cb0ke",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-31T11:40:08.014Z"
+  },
+  {
+    "id": "msg_1798717217841_0nom6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T11:40:17.841Z"
+  },
+  {
+    "id": "msg_1798717222353_2la2k",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2026-12-31T11:40:22.353Z"
+  },
+  {
+    "id": "msg_1798717229465_4wxx9",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS requested the floor to speak.",
+    "timestamp": "2026-12-31T11:40:29.465Z"
+  },
+  {
+    "id": "msg_1798717300279_6k7jw",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-31T11:41:40.279Z"
+  },
+  {
+    "id": "msg_1798717303695_e6gbm",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2026-12-31T11:41:43.695Z"
+  },
+  {
+    "id": "msg_1798717307600_tth3m",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:47.600Z"
+  },
+  {
+    "id": "msg_1798717308480_g0asy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:48.480Z"
+  },
+  {
+    "id": "msg_1798717309007_n1jzw",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.007Z"
+  },
+  {
+    "id": "msg_1798717309471_2myg3",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.471Z"
+  },
+  {
+    "id": "msg_1798717309655_p74st",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.655Z"
+  },
+  {
+    "id": "msg_1798717309832_q0ngb",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.832Z"
+  },
+  {
+    "id": "msg_1798717310144_m72v2",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.144Z"
+  },
+  {
+    "id": "msg_1798717310336_eiuz9",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.336Z"
+  },
+  {
+    "id": "msg_1798717310496_5es5h",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.496Z"
+  },
+  {
+    "id": "msg_1798717310657_ijsxh",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.657Z"
+  },
+  {
+    "id": "msg_1798717310832_1vf35",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.832Z"
+  },
+  {
+    "id": "msg_1798717325961_hhvbt",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-31T11:42:05.961Z"
+  },
+  {
+    "id": "msg_1798717327969_rtnnw",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2026-12-31T11:42:07.969Z"
+  },
+  {
+    "id": "msg_1798717371819_omrii",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T11:42:51.819Z"
+  },
+  {
+    "id": "msg_1798717651295_59gqt",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] is now UNDER DEBATE.",
+    "timestamp": "2026-12-31T11:47:31.295Z"
+  },
+  {
+    "id": "msg_1798717659711_9wloe",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] is now UNDER DEBATE.",
+    "timestamp": "2026-12-31T11:47:39.711Z"
+  },
+  {
+    "id": "msg_1798717742818_kj1mn",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2026-12-31T11:49:02.818Z"
+  },
+  {
+    "id": "msg_1798717758271_resg5",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2026-12-31T11:49:18.271Z"
+  },
+  {
+    "id": "msg_1798717822905_cpwcw",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2026-12-31T11:50:22.905Z"
+  },
+  {
+    "id": "msg_1798717824287_s090y",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T11:50:24.287Z"
+  },
+  {
+    "id": "msg_1798718328914_sobby",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] status changed to CANCELLED.",
+    "timestamp": "2026-12-31T11:58:48.914Z"
+  },
+  {
+    "id": "msg_1798718335932_t4f9v",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [RES-2026-003] \"CRS AND PHYLSIS REPORT\" was RESTARTED by System Administrator. Votes, seconders, and amendments were reset.",
+    "timestamp": "2026-12-31T11:58:55.932Z"
+  },
+  {
+    "id": "msg_1798718341204_mldwv",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now LIVE (by System Administrator).",
+    "timestamp": "2026-12-31T11:59:01.204Z"
+  },
+  {
+    "id": "msg_1798718393390_3lik5",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2026-12-31T11:59:53.390Z"
+  },
+  {
+    "id": "msg_1798718399504_qr6nb",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2026-12-31T11:59:59.504Z"
   }
 ]

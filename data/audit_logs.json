@@ -1,5 +1,662 @@
 [
   {
+    "id": "log_1798718430610_m12pw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MINUTES_UPDATED",
+    "details": "Official session minutes were updated.",
+    "timestamp": "2026-12-31T12:00:30.610Z"
+  },
+  {
+    "id": "log_1798718399499_v60fo",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T11:59:59.499Z"
+  },
+  {
+    "id": "log_1798718393385_cie4k",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T11:59:53.385Z"
+  },
+  {
+    "id": "log_1798718341200_03gld",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-31T11:59:01.200Z"
+  },
+  {
+    "id": "log_1798718335928_ni431",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [RES-2026-003] \"CRS AND PHYLSIS REPORT\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T11:58:55.928Z"
+  },
+  {
+    "id": "log_1798718328921_twai6",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> CANCELLED",
+    "timestamp": "2026-12-31T11:58:48.921Z"
+  },
+  {
+    "id": "log_1798717824283_219hh",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T11:50:24.283Z"
+  },
+  {
+    "id": "log_1798717822900_adrxn",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T11:50:22.900Z"
+  },
+  {
+    "id": "log_1798717758267_zqk3h",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"1st Regular Plenary Session\".",
+    "timestamp": "2026-12-31T11:49:18.267Z"
+  },
+  {
+    "id": "log_1798717742813_5idv3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2026-12-31T11:49:02.813Z"
+  },
+  {
+    "id": "log_1798717659716_u5609",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> UNDER_DEBATE",
+    "timestamp": "2026-12-31T11:47:39.716Z"
+  },
+  {
+    "id": "log_1798717651300_qbg7d",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_STATUS",
+    "details": "[RES-2026-003] -> UNDER_DEBATE",
+    "timestamp": "2026-12-31T11:47:31.300Z"
+  },
+  {
+    "id": "log_1798717371814_zrj4h",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T11:42:51.814Z"
+  },
+  {
+    "id": "log_1798717327965_y6kms",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-31T11:42:07.965Z"
+  },
+  {
+    "id": "log_1798717325958_7ji57",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-31T11:42:05.958Z"
+  },
+  {
+    "id": "log_1798717310827_lm57m",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.827Z"
+  },
+  {
+    "id": "log_1798717310654_uitvn",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.654Z"
+  },
+  {
+    "id": "log_1798717310492_80c8y",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.492Z"
+  },
+  {
+    "id": "log_1798717310332_lzt3a",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.332Z"
+  },
+  {
+    "id": "log_1798717310140_gls6w",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:50.140Z"
+  },
+  {
+    "id": "log_1798717309828_szuee",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.828Z"
+  },
+  {
+    "id": "log_1798717309651_svv1u",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.651Z"
+  },
+  {
+    "id": "log_1798717309468_7zgy2",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.468Z"
+  },
+  {
+    "id": "log_1798717309003_ohf8d",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:49.003Z"
+  },
+  {
+    "id": "log_1798717308476_vj262",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:48.476Z"
+  },
+  {
+    "id": "log_1798717307596_nxzp9",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:41:47.596Z"
+  },
+  {
+    "id": "log_1798717303691_0xa15",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-31T11:41:43.691Z"
+  },
+  {
+    "id": "log_1798717300275_1l560",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-31T11:41:40.275Z"
+  },
+  {
+    "id": "log_1798717229468_ivlba",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "REQUEST_FLOOR",
+    "details": "Queued",
+    "timestamp": "2026-12-31T11:40:29.468Z"
+  },
+  {
+    "id": "log_1798717222349_4w5nt",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T11:40:22.349Z"
+  },
+  {
+    "id": "log_1798717217837_j0e00",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T11:40:17.837Z"
+  },
+  {
+    "id": "log_1798717208010_dvr9d",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2026-12-31T11:40:08.010Z"
+  },
+  {
+    "id": "log_1798717194592_enmcr",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:39:54.592Z"
+  },
+  {
+    "id": "log_1798717174494_ffuer",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-31T11:39:34.494Z"
+  },
+  {
+    "id": "log_1798717053154_5c73j",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:33.154Z"
+  },
+  {
+    "id": "log_1798717052882_9oz7h",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:32.882Z"
+  },
+  {
+    "id": "log_1798717052274_6va1r",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:32.274Z"
+  },
+  {
+    "id": "log_1798717051786_as5rh",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:31.786Z"
+  },
+  {
+    "id": "log_1798717051362_ora9a",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:31.362Z"
+  },
+  {
+    "id": "log_1798717050994_wl3kp",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:30.994Z"
+  },
+  {
+    "id": "log_1798717050298_eyt9a",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:30.298Z"
+  },
+  {
+    "id": "log_1798717049738_persn",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.738Z"
+  },
+  {
+    "id": "log_1798717049569_vrkqc",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.569Z"
+  },
+  {
+    "id": "log_1798717049410_rd7h1",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.410Z"
+  },
+  {
+    "id": "log_1798717049098_m5zev",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:29.098Z"
+  },
+  {
+    "id": "log_1798717048922_d7bxe",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.922Z"
+  },
+  {
+    "id": "log_1798717048602_8pfax",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.602Z"
+  },
+  {
+    "id": "log_1798717048145_ghx50",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:37:28.145Z"
+  },
+  {
+    "id": "log_1798716982171_c35a4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-31T11:36:22.171Z"
+  },
+  {
+    "id": "log_1798716960233_mrcn9",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:36:00.233Z"
+  },
+  {
+    "id": "log_1798716959450_78dlp",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:59.450Z"
+  },
+  {
+    "id": "log_1798716953600_mvhpm",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-31T11:35:53.600Z"
+  },
+  {
+    "id": "log_1798716947825_m7iq3",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:47.825Z"
+  },
+  {
+    "id": "log_1798716947296_8diq0",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as ABSENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:35:47.296Z"
+  },
+  {
+    "id": "log_1798716859687_e5dzp",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JOHN LOUIE D. PASOS marked as PRESENT (by JOHN LOUIE D. PASOS).",
+    "timestamp": "2026-12-31T11:34:19.687Z"
+  },
+  {
+    "id": "log_1798716729613_rc2mk",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JOHN LOUIE D. PASOS -> JOHN LOUIE D. PASOS, Parliament Member).",
+    "timestamp": "2026-12-31T11:32:09.613Z"
+  },
+  {
+    "id": "log_1798716717841_qu1oj",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JOHN LOUIE D. PASOS signed in.",
+    "timestamp": "2026-12-31T11:31:57.841Z"
+  },
+  {
+    "id": "log_1798716672429_dnh8k",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_UPDATED",
+    "details": "Updated user JOHN LOUIE D. PASOS (member).",
+    "timestamp": "2026-12-31T11:31:12.429Z"
+  },
+  {
+    "id": "log_1798716637929_op4c9",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_UPDATED",
+    "details": "Updated user JOHN LOUIE D. PASOS (member).",
+    "timestamp": "2026-12-31T11:30:37.929Z"
+  },
+  {
+    "id": "log_1798716622880_4uehj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_UPDATED",
+    "details": "Updated user JOHN LOUIE D. PASOS (member).",
+    "timestamp": "2026-12-31T11:30:22.880Z"
+  },
+  {
+    "id": "log_1798716190476_23ljd",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-31T11:23:10.476Z"
+  },
+  {
+    "id": "log_1798716184752_wlv41",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGOUT",
+    "details": "System Administrator logged out securely.",
+    "timestamp": "2026-12-31T11:23:04.752Z"
+  },
+  {
+    "id": "log_1798716181437_ntr30",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "PASSWORD_CHANGED",
+    "details": "Account password was updated.",
+    "timestamp": "2026-12-31T11:23:01.437Z"
+  },
+  {
+    "id": "log_1798716165840_mn2f5",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-31T11:22:45.840Z"
+  },
+  {
+    "id": "log_1798684854728_tw812",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGOUT",
+    "details": "System Administrator logged out securely.",
+    "timestamp": "2026-12-31T02:40:54.728Z"
+  },
+  {
+    "id": "log_1798683668575_e5khd",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"1st Regular Plenary Session\".",
+    "timestamp": "2026-12-31T02:21:08.575Z"
+  },
+  {
+    "id": "log_1798683392416_88dso",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2026-12-31T02:16:32.416Z"
+  },
+  {
+    "id": "log_1798683322880_62nh8",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"SHEEESH\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T02:15:22.880Z"
+  },
+  {
+    "id": "log_1798683284627_gn8ds",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-31T02:14:44.627Z"
+  },
+  {
+    "id": "log_1798683191868_0r3w4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"SHEEESH\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2026-12-31T02:13:11.868Z"
+  },
+  {
+    "id": "log_1798683040385_o0qgi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2026-12-31T02:10:40.385Z"
+  },
+  {
+    "id": "log_1798683038612_9p0s0",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T02:10:38.612Z"
+  },
+  {
+    "id": "log_1798683032312_tdyb8",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_CREATED",
+    "details": "Submitted [123] SHEEESH (1 file attached)",
+    "timestamp": "2026-12-31T02:10:32.312Z"
+  },
+  {
     "id": "log_1798681528839_91jnn",
     "sessionId": "sess_101",
     "actor": "JERICHO ALBERT G. LEGASPINO",

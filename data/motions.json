@@ -88,19 +88,9 @@
     "description": "PREPARE PRESENTATION",
     "authorId": "u_admin",
     "authorName": "System Administrator",
-    "status": "passed",
-    "secondedBy": [
-      "JERICHO ALBERT G. LEGASPINO"
-    ],
-    "amendments": [
-      {
-        "id": "amd_1798680711177_4dejb",
-        "authorId": "u_1798505224283_s01e5",
-        "authorName": "JERICHO ALBERT G. LEGASPINO",
-        "text": "KANUS A MANI",
-        "createdAt": "2026-12-31T01:31:51.177Z"
-      }
-    ],
+    "status": "on_floor",
+    "secondedBy": [],
+    "amendments": [],
     "attachments": [
       {
         "id": "file_1798680451034_f1rxe",
@@ -114,13 +104,36 @@
       }
     ],
     "votingMode": "open",
-    "result": {
-      "aye": 1,
-      "nay": 0,
-      "abstain": 0,
-      "outcome": "PASSED",
-      "closedAt": "2026-12-31T01:36:06.403Z"
-    },
+    "result": null,
     "createdAt": "2026-12-31T01:27:31.043Z"
+  },
+  {
+    "id": "mot_1798683032308_66bun",
+    "sessionId": "sess_101",
+    "code": "123",
+    "title": "SHEEESH",
+    "description": "ASDASDASDASD",
+    "authorId": "u_1798505224283_s01e5",
+    "authorName": "JERICHO ALBERT G. LEGASPINO",
+    "status": "on_floor",
+    "secondedBy": [
+      "System Administrator"
+    ],
+    "amendments": [],
+    "attachments": [
+      {
+        "id": "file_1798683032301_ci8wm",
+        "name": "REP-CONTACT-DETAILS.png",
+        "storedName": "file_1798683032301_ci8wm_REP-CONTACT-DETAILS.png",
+        "mimeType": "image/png",
+        "size": 64535,
+        "url": "/uploads/file_1798683032301_ci8wm_REP-CONTACT-DETAILS.png",
+        "uploadedBy": "JERICHO ALBERT G. LEGASPINO",
+        "uploadedAt": "2026-12-31T02:10:32.302Z"
+      }
+    ],
+    "votingMode": "open",
+    "result": null,
+    "createdAt": "2026-12-31T02:10:32.308Z"
   }
 ]

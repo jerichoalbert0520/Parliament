@@ -142,7 +142,6 @@ function enterUserPortal() {
   const avEl = document.getElementById('current-user-avatar');
   if (currentUser.photoUrl) avEl.innerHTML = `<img src="${escapeHtml(currentUser.photoUrl)}" alt="${escapeHtml(currentUser.name)}" />`;
   else avEl.textContent = currentUser.avatar || 'US';
-  document.getElementById('nav-admin-link').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
   const params = new URLSearchParams(window.location.search);
   const tabParam = params.get('tab');
   const sectionParam = params.get('section');
@@ -209,7 +208,6 @@ async function fetchProfile() {
   const avEl = document.getElementById('current-user-avatar');
   if (currentUser.photoUrl) avEl.innerHTML = `<img src="${escapeHtml(currentUser.photoUrl)}" alt="${escapeHtml(currentUser.name)}" />`;
   else avEl.textContent = currentUser.avatar || 'US';
-  document.getElementById('nav-admin-link').classList.toggle('hidden', !ADMIN_ROLES.includes(currentUser.role));
 
   renderProfile();
 }
@@ -219,6 +217,10 @@ socket.on('state:sync', () => {
 });
 
 socket.on('motion:second:error', ({ error }) => {
+  if (error) showToast(error, 'error');
+});
+
+socket.on('attendance:error', ({ error }) => {
   if (error) showToast(error, 'error');
 });
 
@@ -284,15 +286,21 @@ function renderProfile() {
         ? 'Public gallery observer access'
         : 'Not checked in for the current session';
 
+  const isSessionEnded = session.status === 'ended';
+
   const checkBtn = document.getElementById('checkin-toggle-btn');
+  checkBtn.className = `btn ${isSessionEnded || isPresent ? 'btn-outline' : 'btn-success'}`;
   checkBtn.classList.toggle('hidden', isObserver);
-  checkBtn.textContent = isPresent ? 'Mark Absent' : '✔ Check In';
-  checkBtn.className = `btn ${isPresent ? 'btn-outline' : 'btn-success'}`;
+  checkBtn.disabled = isSessionEnded;
+  checkBtn.textContent = isSessionEnded ? 'Session Ended' : isPresent ? 'Mark Absent' : '✔ Check In';
+  checkBtn.title = isSessionEnded ? 'Session has ended. Attendance is closed.' : '';
 
   const attSelfBtn = document.getElementById('att-self-btn');
+  attSelfBtn.className = `btn ${isSessionEnded || isPresent ? 'btn-outline' : 'btn-success'}`;
   attSelfBtn.classList.toggle('hidden', isObserver);
-  attSelfBtn.textContent = isPresent ? 'Mark Absent' : '✔ Check In Now';
-  attSelfBtn.className = `btn ${isPresent ? 'btn-outline' : 'btn-success'}`;
+  attSelfBtn.disabled = isSessionEnded;
+  attSelfBtn.textContent = isSessionEnded ? 'Session Ended' : isPresent ? 'Mark Absent' : '✔ Check In Now';
+  attSelfBtn.title = isSessionEnded ? 'Session has ended. Attendance is closed.' : '';
 
   document.getElementById('submit-motion-btn').classList.toggle('hidden', isObserver);
   document.getElementById('tab-new-motion-btn').classList.toggle('hidden', isObserver);
@@ -671,24 +679,34 @@ function getUserAllSessions() {
   ];
 }
 
+function getMemberOfficeLabel(u) {
+  return (u && u.office && String(u.office).trim()) || 'Unassigned Office';
+}
+
 function switchUserAttendancePage(page) {
   uattPage = page === 2 ? 2 : 1;
   document.getElementById('uatt-page-1').classList.toggle('hidden', uattPage !== 1);
   document.getElementById('uatt-page-2').classList.toggle('hidden', uattPage !== 2);
-  document.getElementById('uatt-tab-current').classList.toggle('active', uattPage === 1);
-  document.getElementById('uatt-tab-quarterly').classList.toggle('active', uattPage === 2);
+  document.getElementById('uatt-tab-quarterly').classList.toggle('active', uattPage === 1);
+  document.getElementById('uatt-tab-current').classList.toggle('active', uattPage === 2);
   document.getElementById('uatt-page-indicator').textContent = `Page ${uattPage} of 2`;
   document.getElementById('uatt-footer-label').textContent =
     uattPage === 1
-      ? 'Showing Page 1 of 2 — Current Session'
-      : 'Showing Page 2 of 2 — Quarterly Attendance';
+      ? 'Showing Page 1 of 2 — Quarterly Attendance'
+      : 'Showing Page 2 of 2 — Current Session';
   document.getElementById('uatt-subtitle').textContent =
     uattPage === 1
-      ? 'Check in for the current session and view live chamber quorum.'
-      : 'Review quarterly attendance summaries across all plenary sessions.';
-  document.getElementById('uatt-prev-btn').disabled = uattPage === 1;
-  document.getElementById('uatt-next-btn').disabled = uattPage === 2;
-  if (uattPage === 2) renderUserQuarterlyAttendance();
+      ? 'Review quarterly attendance summaries across all plenary sessions.'
+      : 'Check in for the current session and view live chamber quorum.';
+
+  const prevBtn = document.getElementById('uatt-prev-btn');
+  const nextBtn = document.getElementById('uatt-next-btn');
+  prevBtn.disabled = uattPage === 1;
+  nextBtn.disabled = uattPage === 2;
+  prevBtn.textContent = uattPage === 2 ? '← Previous · Quarterly Attendance' : '← Previous';
+  nextBtn.textContent = uattPage === 1 ? 'Next · Current Session →' : 'Next →';
+
+  if (uattPage === 1) renderUserQuarterlyAttendance();
 }
 
 function renderUserAttendance() {
@@ -705,7 +723,12 @@ function renderUserAttendance() {
       const isPresent = u.attendance?.status === 'present';
       return `
       <tr>
-        <td><div class="user-cell"><span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span><strong>${escapeHtml(u.name)}</strong></div></td>
+        <td>
+          <div class="user-cell">
+            <span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span>
+            <div><strong>${escapeHtml(u.name)}</strong><div class="muted" style="font-size:11px;">${escapeHtml(getMemberOfficeLabel(u))}</div></div>
+          </div>
+        </td>
         <td><span class="role-tag role-${escapeHtml(u.role)}">${escapeHtml(u.role)}</span></td>
         <td><span class="badge ${isPresent ? 'live' : 'rejected'}">${isPresent ? 'PRESENT' : 'ABSENT'}</span></td>
         <td class="muted" style="font-size:12px;">${u.attendance?.checkInTime ? new Date(u.attendance.checkInTime).toLocaleTimeString() : '—'}</td>
@@ -730,8 +753,20 @@ function renderUserQuarterlyAttendance() {
   yearSelect.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join('');
   yearSelect.value = prevYear && years.includes(Number(prevYear)) ? prevYear : String(activeYear);
 
+  const eligibleAll = (profileData.directory || []).filter((u) => u.role !== 'observer');
+  const officeSelect = document.getElementById('uatt-q-office');
+  if (officeSelect) {
+    const offices = Array.from(new Set(eligibleAll.map(getMemberOfficeLabel))).sort();
+    const prevOffice = officeSelect.value || 'all';
+    officeSelect.innerHTML =
+      '<option value="all">All Offices</option>' +
+      offices.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    officeSelect.value = prevOffice === 'all' || offices.includes(prevOffice) ? prevOffice : 'all';
+  }
+
   const selectedYear = Number(yearSelect.value);
   const selectedQuarter = document.getElementById('uatt-q-quarter').value;
+  const selectedOffice = officeSelect ? officeSelect.value : 'all';
   const search = (document.getElementById('uatt-q-search').value || '').trim().toLowerCase();
 
   for (let qNum = 1; qNum <= 4; qNum++) {
@@ -750,21 +785,26 @@ function renderUserQuarterlyAttendance() {
   const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
   for (const s of yearSessions) qTotals[s.quarter] += 1;
 
-  const eligibleAll = (profileData.directory || []).filter((u) => u.role !== 'observer');
-  const filteredMembers = eligibleAll.filter(
+  const scopedMembers =
+    selectedOffice === 'all'
+      ? eligibleAll
+      : eligibleAll.filter((u) => getMemberOfficeLabel(u) === selectedOffice);
+
+  const filteredMembers = scopedMembers.filter(
     (u) =>
       !search ||
       u.name.toLowerCase().includes(search) ||
-      (u.role || '').toLowerCase().includes(search)
+      (u.role || '').toLowerCase().includes(search) ||
+      getMemberOfficeLabel(u).toLowerCase().includes(search)
   );
 
   let totalPresentAll = 0;
-  for (const u of eligibleAll) {
+  for (const u of scopedMembers) {
     for (const s of periodSessions) {
       if (s.attendance?.[u.id]?.status === 'present') totalPresentAll += 1;
     }
   }
-  const possibleAll = eligibleAll.length * periodSessions.length;
+  const possibleAll = scopedMembers.length * periodSessions.length;
   const avgRate = possibleAll > 0 ? Math.round((totalPresentAll / possibleAll) * 100) : 0;
 
   const myPresent = periodSessions.filter((s) => s.attendance?.[profileData.user.id]?.status === 'present').length;
@@ -805,7 +845,12 @@ function renderUserQuarterlyAttendance() {
 
           return `
           <tr>
-            <td><div class="user-cell"><span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span><strong>${escapeHtml(u.name)}</strong></div></td>
+            <td>
+              <div class="user-cell">
+                <span class="avatar-chip">${escapeHtml(u.avatar || 'US')}</span>
+                <div><strong>${escapeHtml(u.name)}</strong><div class="muted" style="font-size:11px;">${escapeHtml(getMemberOfficeLabel(u))}</div></div>
+              </div>
+            </td>
             <td><span class="role-tag role-${escapeHtml(u.role)}">${escapeHtml(u.role)}</span></td>
             ${qCell(1)}
             ${qCell(2)}
@@ -821,7 +866,7 @@ function renderUserQuarterlyAttendance() {
   document.getElementById('user-quarterly-sessions-tbody').innerHTML = periodSessions.length
     ? periodSessions
         .map((s) => {
-          const presentCount = eligibleAll.filter((u) => s.attendance?.[u.id]?.status === 'present').length;
+          const presentCount = scopedMembers.filter((u) => s.attendance?.[u.id]?.status === 'present').length;
           const myPresentThis = s.attendance?.[profileData.user.id]?.status === 'present';
           const myBadge =
             profileData.user.role === 'observer'
@@ -833,7 +878,7 @@ function renderUserQuarterlyAttendance() {
             <td><span class="code-tag">Q${s.quarter} ${s.year}</span></td>
             <td><strong>${escapeHtml(s.title)}</strong> ${s.isActive ? '<span class="badge voting_open">ACTIVE</span>' : ''}</td>
             <td><span class="badge ${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
-            <td><strong>${presentCount}</strong> / ${eligibleAll.length}</td>
+            <td><strong>${presentCount}</strong> / ${scopedMembers.length}</td>
             <td>${myBadge}</td>
           </tr>`;
         })
@@ -849,6 +894,7 @@ function exportUserQuarterlyAttendanceCsv() {
   }));
   const selectedYear = Number(document.getElementById('uatt-q-year').value);
   const selectedQuarter = document.getElementById('uatt-q-quarter').value;
+  const selectedOffice = document.getElementById('uatt-q-office')?.value || 'all';
   const yearSessions = sessions.filter((s) => s.year === selectedYear);
   const periodSessions =
     selectedQuarter === 'all'
@@ -857,9 +903,11 @@ function exportUserQuarterlyAttendanceCsv() {
   const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
   for (const s of yearSessions) qTotals[s.quarter] += 1;
 
-  const eligible = (profileData.directory || []).filter((u) => u.role !== 'observer');
+  const eligible = (profileData.directory || [])
+    .filter((u) => u.role !== 'observer')
+    .filter((u) => selectedOffice === 'all' || getMemberOfficeLabel(u) === selectedOffice);
   const rows = [
-    ['Member', 'Role', 'Q1', 'Q2', 'Q3', 'Q4', 'Period Present', 'Period Sessions', 'Attendance Rate']
+    ['Member', 'Office', 'Role', 'Q1', 'Q2', 'Q3', 'Q4', 'Period Present', 'Period Sessions', 'Attendance Rate']
   ];
   for (const u of eligible) {
     const qP = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -871,6 +919,7 @@ function exportUserQuarterlyAttendanceCsv() {
     const rate = periodSessions.length > 0 ? `${Math.round((pCount / periodSessions.length) * 100)}%` : '0%';
     rows.push([
       `"${String(u.name).replace(/"/g, '""')}"`,
+      `"${getMemberOfficeLabel(u).replace(/"/g, '""')}"`,
       u.role,
       `${qP[1]}/${qTotals[1]}`,
       `${qP[2]}/${qTotals[2]}`,
@@ -899,7 +948,11 @@ function renderUserQr() {
   document.getElementById('user-qr-id').textContent = memberCode;
   document.getElementById('user-expected-qr').textContent = sessionQr;
   document.getElementById('user-qr-hint').textContent = `Active session code: ${sessionQr}`;
-  document.getElementById('user-qr-submit').disabled = profileData.user.role === 'observer';
+  const isSessionEnded = profileData.session.status === 'ended';
+  const qrSubmit = document.getElementById('user-qr-submit');
+  qrSubmit.disabled = profileData.user.role === 'observer' || isSessionEnded;
+  qrSubmit.textContent = isSessionEnded ? 'Session Ended' : '✔ Verify & Check In';
+  qrSubmit.title = isSessionEnded ? 'Session has ended. QR check-in is closed.' : '';
 }
 
 function fillSessionQr() {
@@ -909,6 +962,9 @@ function fillSessionQr() {
 
 document.getElementById('user-qr-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (profileData?.session?.status === 'ended') {
+    return showToast('Session has ended. Attendance check-in is closed.', 'error');
+  }
   const code = document.getElementById('user-qr-input').value.trim();
   const res = await fetch('/api/qr/checkin', {
     method: 'POST',
@@ -1139,6 +1195,10 @@ document.getElementById('user-eval-form').addEventListener('submit', async (e) =
 // --------------------
 function toggleSelfAttendance() {
   if (!profileData) return;
+  if (profileData.session?.status === 'ended') {
+    showToast('Session has ended. Attendance cannot be changed.', 'error');
+    return;
+  }
   const isPresent = profileData.attendance.status === 'present';
   const nextStatus = isPresent ? 'absent' : 'present';
   socket.emit('attendance:mark', { actor: currentUser, targetUserId: currentUser.id, status: nextStatus });

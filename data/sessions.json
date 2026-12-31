@@ -2,7 +2,7 @@
   {
     "id": "sess_101",
     "title": "1st Regular Plenary Session",
-    "date": "2026-12-27",
+    "date": "2027-01-04",
     "status": "live",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
@@ -13,8 +13,12 @@
         "checkInTime": "2026-12-31T01:13:26.082Z"
       },
       "u_1798505224283_s01e5": {
+        "status": "absent",
+        "checkInTime": null
+      },
+      "u_1798510814929_zy9lt": {
         "status": "present",
-        "checkInTime": "2026-12-31T01:38:42.018Z"
+        "checkInTime": "2026-12-31T11:41:50.825Z"
       }
     },
     "minutes": "Session convened for regular legislative business. Agenda items include Office Digitalization, Hybrid Work Policy, and Annual Wellness Grant.",

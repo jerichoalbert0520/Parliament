@@ -1,57 +1,5 @@
 [
   {
-    "id": "res_1798680920019_8zsku",
-    "motionId": "mot_1798680451043_my2w6",
-    "sessionId": "sess_101",
-    "sessionTitle": "1st Regular Plenary Session",
-    "sessionDate": "2026-12-27",
-    "code": "RES-2026-003",
-    "title": "CRS AND PHYLSIS REPORT",
-    "description": "PREPARE PRESENTATION",
-    "authorName": "System Administrator",
-    "secondedBy": [
-      "JERICHO ALBERT G. LEGASPINO"
-    ],
-    "amendments": [
-      {
-        "id": "amd_1798680711177_4dejb",
-        "authorId": "u_1798505224283_s01e5",
-        "authorName": "JERICHO ALBERT G. LEGASPINO",
-        "text": "KANUS A MANI",
-        "createdAt": "2026-12-31T01:31:51.177Z"
-      }
-    ],
-    "attachments": [
-      {
-        "id": "file_1798680451034_f1rxe",
-        "name": "2x2_pic_optimized_250.png",
-        "storedName": "file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
-        "mimeType": "image/png",
-        "size": 19957,
-        "url": "/uploads/file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
-        "uploadedBy": "System Administrator",
-        "uploadedAt": "2026-12-31T01:27:31.036Z"
-      }
-    ],
-    "votingMode": "open",
-    "votes": {
-      "yes": 1,
-      "no": 0,
-      "abstain": 0,
-      "total": 1,
-      "approvalRate": 100
-    },
-    "rollCall": [
-      {
-        "userName": "JERICHO ALBERT G. LEGASPINO",
-        "choice": "YES"
-      }
-    ],
-    "presidingActor": "System Administrator",
-    "passedAt": "2026-12-31T01:36:06.403Z",
-    "summary": "During the 1st Regular Plenary Session (2026-12-27), motion [RES-2026-003] \"CRS AND PHYLSIS REPORT\" authored by System Administrator was PASSED via Open Roll-Call Vote with 1 Yes, 0 No, and 0 Abstain (100% Yes out of 1 vote cast). Seconded by JERICHO ALBERT G. LEGASPINO. 1 proposed amendment recorded on the floor. Summary of measure: PREPARE PRESENTATION"
-  },
-  {
     "id": "res_1798507364654_7vc6h",
     "motionId": "mot_1798505289709_mnbjc",
     "sessionId": "sess_1798504506166_if8af",
