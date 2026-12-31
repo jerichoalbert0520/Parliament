@@ -11,7 +11,8 @@ const FILES = {
   audit_logs: path.join(DATA_DIR, 'audit_logs.json'),
   chat: path.join(DATA_DIR, 'chat.json'),
   evaluations: path.join(DATA_DIR, 'evaluations.json'),
-  resolutions: path.join(DATA_DIR, 'resolutions.json')
+  resolutions: path.join(DATA_DIR, 'resolutions.json'),
+  announcements: path.join(DATA_DIR, 'announcements.json')
 };
 
 function ensureDir() {
@@ -250,6 +251,10 @@ function seedData() {
 
   if (!fs.existsSync(FILES.resolutions)) {
     writeJSON('resolutions', []);
+  }
+
+  if (!fs.existsSync(FILES.announcements)) {
+    writeJSON('announcements', []);
   }
 }
 

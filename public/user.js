@@ -157,6 +157,7 @@ function enterUserPortal() {
 
 function toggleUserMenu(e) {
   if (e) e.stopPropagation();
+  if (typeof closeNotifMenu === 'function') closeNotifMenu();
   const menu = document.getElementById('user-menu');
   const drop = document.getElementById('user-menu-dropdown');
   if (!menu || !drop) return;
@@ -426,6 +427,7 @@ function renderProfile() {
         .join('')
     : '<div class="muted">No amendments proposed yet.</div>';
 
+  renderUserDashboardExtras();
   renderUserResolutions();
   renderUserReps();
   renderUserContacts();
@@ -434,6 +436,206 @@ function renderProfile() {
   renderUserVotingResults();
   renderUserSecondMotion();
   renderUserEvaluations();
+}
+
+function renderUserDashboardExtras() {
+  if (!profileData) return;
+  const { user, session, quorum, sessionMotions, resolutions, announcements } = profileData;
+  const isObserver = user.role === 'observer';
+
+  // 1. Active Session Live Banner
+  const ulsBadge = document.getElementById('uls-status-badge');
+  if (ulsBadge) {
+    ulsBadge.textContent = (session.status || 'scheduled').toUpperCase();
+    ulsBadge.className = `badge ${session.status || 'scheduled'}`;
+    document.getElementById('uls-date').textContent = session.date || '';
+    document.getElementById('uls-title').textContent = session.title || 'Plenary Session';
+
+    const activeMotion =
+      session.activeMotion ||
+      (sessionMotions || []).find((m) => m.id === session.activeMotionId) ||
+      null;
+    document.getElementById('uls-floor-motion').innerHTML = activeMotion
+      ? `On the floor: <strong>[${escapeHtml(activeMotion.code)}] ${escapeHtml(activeMotion.title)}</strong> (${escapeHtml((activeMotion.status || '').replace('_', ' ').toUpperCase())})`
+      : 'On the floor: No active motion selected yet.';
+
+    const q = quorum || { present: 0, total: 0, needed: 0, met: false };
+    document.getElementById('uls-quorum-text').textContent = `Quorum: ${q.present} / ${q.total} present (needs ${q.needed})`;
+    const qBadge = document.getElementById('uls-quorum-badge');
+    qBadge.textContent = q.met ? 'MET' : 'NOT MET';
+    qBadge.className = `badge ${q.met ? 'met' : 'not-met'}`;
+    const pct = q.needed > 0 ? Math.min(100, Math.round((q.present / q.needed) * 100)) : 0;
+    const fill = document.getElementById('uls-quorum-fill');
+    fill.style.width = `${pct}%`;
+    fill.classList.toggle('not-met', !q.met);
+  }
+
+  // 2. Unfinished Resolution Evaluations Reminder
+  const evalBanner = document.getElementById('pending-evals-banner');
+  if (evalBanner) {
+    const evaluatedSet = new Set(
+      profileData.myEvaluatedResolutionIds ||
+        (profileData.evaluations || [])
+          .filter((e) => e.userId === user.id && e.resolutionId)
+          .map((e) => e.resolutionId)
+    );
+    const pendingRes = (resolutions || []).filter((r) => !evaluatedSet.has(r.id));
+    if (!isObserver && pendingRes.length > 0) {
+      evalBanner.classList.remove('hidden');
+      document.getElementById('pending-evals-count').textContent = `${pendingRes.length} Pending`;
+      document.getElementById('pending-evals-list').innerHTML = pendingRes
+        .slice(0, 4)
+        .map(
+          (r) => `
+          <div class="list-card" style="background:#fff;">
+            <div>
+              <span class="code-tag">${escapeHtml(r.code)}</span>
+              <span class="badge passed">PASSED</span>
+              <div style="margin-top:4px;"><strong>${escapeHtml(r.title)}</strong></div>
+              <small class="muted">Passed ${new Date(r.passedAt).toLocaleDateString()} · Share your feedback</small>
+            </div>
+            <button type="button" class="btn btn-xs btn-primary" onclick="evaluateResolutionFromDashboard('${escapeHtml(r.id)}')">Evaluate Now →</button>
+          </div>`
+        )
+        .join('');
+    } else {
+      evalBanner.classList.add('hidden');
+    }
+  }
+
+  // 3. Pending Motions Awaiting a Second
+  const secondBanner = document.getElementById('awaiting-second-banner');
+  if (secondBanner) {
+    const closedStatuses = ['passed', 'rejected', 'tabled', 'cancelled'];
+    const awaitingSecond = (sessionMotions || []).filter(
+      (m) => (!Array.isArray(m.secondedBy) || m.secondedBy.length === 0) && !closedStatuses.includes(m.status)
+    );
+    if (awaitingSecond.length > 0) {
+      secondBanner.classList.remove('hidden');
+      document.getElementById('awaiting-second-count').textContent = `${awaitingSecond.length} Pending`;
+      document.getElementById('awaiting-second-list').innerHTML = awaitingSecond
+        .slice(0, 4)
+        .map((m) => {
+          const isAuthor = isMotionAuthor(m, user);
+          const actionHtml = isObserver
+            ? '<span class="muted" style="font-size:12px;">Observer view</span>'
+            : `<button type="button" class="btn btn-xs ${isAuthor ? 'btn-outline' : 'btn-primary'}" ${isAuthor ? 'disabled title="You cannot second a motion that you submitted."' : ''} onclick="secondMotionById('${escapeHtml(m.id)}')">${isAuthor ? 'Author Cannot Second' : '✋ Second Motion'}</button>`;
+          return `
+          <div class="list-card" style="background:#fff;">
+            <div>
+              <span class="code-tag">${escapeHtml(m.code)}</span>
+              <span class="badge ${escapeHtml(m.status)}">${escapeHtml(m.status.replace('_', ' '))}</span>
+              <div style="margin-top:4px;"><strong>${escapeHtml(m.title)}</strong></div>
+              <small class="muted">Submitted by ${escapeHtml(m.authorName)}</small>
+            </div>
+            <div>${actionHtml}</div>
+          </div>`;
+        })
+        .join('');
+    } else {
+      secondBanner.classList.add('hidden');
+    }
+  }
+
+  // 4. My Quarterly Attendance Card
+  const qMiniGrid = document.getElementById('dash-q-mini-grid');
+  if (qMiniGrid) {
+    const activeYear = parseSessionYearQuarter(session?.date).year;
+    const yearSessions = getUserAllSessions()
+      .map((s) => ({ ...s, ...parseSessionYearQuarter(s.date) }))
+      .filter((s) => s.year === activeYear);
+
+    const qTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    const qPresent = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const s of yearSessions) {
+      qTotals[s.quarter] += 1;
+      if (s.attendance?.[user.id]?.status === 'present') qPresent[s.quarter] += 1;
+    }
+    const totalPresent = qPresent[1] + qPresent[2] + qPresent[3] + qPresent[4];
+    const totalSessions = yearSessions.length;
+    const overallRate = totalSessions > 0 ? Math.round((totalPresent / totalSessions) * 100) : 0;
+
+    document.getElementById('dash-q-year-label').textContent = `${activeYear} Quarterly Attendance`;
+    document.getElementById('dash-q-overall-sub').textContent = isObserver
+      ? 'Observer accounts do not record attendance'
+      : `${totalPresent} / ${totalSessions} session(s) attended in ${activeYear}`;
+    const rateEl = document.getElementById('dash-q-overall-rate');
+    if (isObserver) {
+      rateEl.textContent = 'N/A';
+      rateEl.className = 'badge';
+    } else {
+      rateEl.textContent = `${overallRate}%`;
+      rateEl.className = `badge ${totalSessions === 0 ? '' : overallRate >= 75 ? 'live' : overallRate >= 50 ? 'paused' : 'rejected'}`;
+    }
+
+    qMiniGrid.innerHTML = [1, 2, 3, 4]
+      .map((qNum) => {
+        const tot = qTotals[qNum];
+        const pres = qPresent[qNum];
+        const pct = tot > 0 ? `${Math.round((pres / tot) * 100)}%` : 'No sessions';
+        return `
+        <div class="q-mini-pill">
+          <span>Q${qNum}</span>
+          <strong>${tot > 0 && !isObserver ? `${pres} / ${tot}` : '—'}</strong>
+          <small>${isObserver ? 'Observer' : pct}</small>
+        </div>`;
+      })
+      .join('');
+  }
+
+  // 5. Chamber Notice Board (Announcements)
+  const noticeList = document.getElementById('user-notices-list');
+  if (noticeList) {
+    const items = Array.isArray(announcements) ? announcements : [];
+    document.getElementById('user-notices-count').textContent = `${items.length} Notice${items.length === 1 ? '' : 's'}`;
+    noticeList.innerHTML = items.length
+      ? items
+          .slice(0, 5)
+          .map(
+            (n) => `
+          <div class="notice-card priority-${escapeHtml(n.priority || 'info')}">
+            <div class="notice-head">
+              <div class="notice-title">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
+              <span class="badge ${n.priority === 'urgent' ? 'rejected' : n.priority === 'important' ? 'paused' : 'voting_open'}">${escapeHtml((n.priority || 'info').toUpperCase())}</span>
+            </div>
+            <div class="notice-body">${escapeHtml(n.message)}</div>
+            <div class="notice-meta">Posted by <strong>${escapeHtml(n.authorName)}</strong> · ${new Date(n.createdAt).toLocaleString()}</div>
+          </div>`
+          )
+          .join('')
+      : '<div class="muted">No chamber notices posted yet.</div>';
+  }
+
+  // 6. Latest Passed Resolutions Preview
+  const resPreview = document.getElementById('user-latest-res-list');
+  if (resPreview) {
+    const latest = (resolutions || []).slice(0, 3);
+    resPreview.innerHTML = latest.length
+      ? latest
+          .map((r) => {
+            const votes = r.votes || { yes: 0, no: 0, abstain: 0, approvalRate: 0 };
+            return `
+            <article class="res-preview-card">
+              <div class="btn-group" style="align-items:center;justify-content:space-between;">
+                <div>
+                  <span class="code-tag">${escapeHtml(r.code)}</span>
+                  <span class="badge passed">PASSED</span>
+                </div>
+                <small class="muted">${votes.approvalRate}% Yes</small>
+              </div>
+              <h4>${escapeHtml(r.title)}</h4>
+              <p>${escapeHtml(r.summary || r.description || '')}</p>
+              <small class="muted">Passed ${new Date(r.passedAt).toLocaleDateString()} · Author: ${escapeHtml(r.authorName)}</small>
+            </article>`;
+          })
+          .join('')
+      : '<div class="muted">No resolutions have been passed yet. Passed resolutions will appear here automatically.</div>';
+  }
+}
+
+function evaluateResolutionFromDashboard(resId) {
+  switchUserTab('evaluation');
+  openUserEvalModal(resId);
 }
 
 function renderUserResolutions() {

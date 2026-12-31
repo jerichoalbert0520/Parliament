@@ -159,6 +159,7 @@ function enterBasedOnRole() {
 
 function toggleUserMenu(e) {
   if (e) e.stopPropagation();
+  if (typeof closeNotifMenu === 'function') closeNotifMenu();
   const menu = document.getElementById('user-menu');
   const drop = document.getElementById('user-menu-dropdown');
   if (!menu || !drop) return;
@@ -307,6 +308,7 @@ function renderAll() {
     )
     .join('') || '<div class="muted">No audit events recorded yet.</div>';
 
+  renderAdminDashboardExtras();
   renderResolutions();
   renderRepresentatives();
   renderContacts();
@@ -320,6 +322,102 @@ function renderAll() {
   renderUsersTable();
   populateAuditActions();
   renderAuditTable();
+}
+
+function renderAdminDashboardExtras() {
+  if (!overviewData) return;
+
+  // 1. Chamber Notice Board
+  const noticesEl = document.getElementById('admin-notices-list');
+  if (noticesEl) {
+    const items = Array.isArray(overviewData.announcements) ? overviewData.announcements : [];
+    noticesEl.innerHTML = items.length
+      ? items
+          .map(
+            (n) => `
+          <div class="notice-card priority-${escapeHtml(n.priority || 'info')}">
+            <div class="notice-head">
+              <div class="notice-title">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
+              <div class="btn-group" style="align-items:center;">
+                <span class="badge ${n.priority === 'urgent' ? 'rejected' : n.priority === 'important' ? 'paused' : 'voting_open'}">${escapeHtml((n.priority || 'info').toUpperCase())}</span>
+                <button type="button" class="btn-icon-remove" onclick="deleteAnnouncement('${escapeHtml(n.id)}')" title="Delete notice">✕</button>
+              </div>
+            </div>
+            <div class="notice-body">${escapeHtml(n.message)}</div>
+            <div class="notice-meta">Posted by <strong>${escapeHtml(n.authorName)}</strong> · ${new Date(n.createdAt).toLocaleString()}</div>
+          </div>`
+          )
+          .join('')
+      : '<div class="muted">No announcements posted yet. Click "+ Post Notice" to notify all members.</div>';
+  }
+
+  // 2. Motions Awaiting a Second
+  const awaitingEl = document.getElementById('admin-awaiting-second-list');
+  if (awaitingEl) {
+    const closedStatuses = ['passed', 'rejected', 'tabled', 'cancelled'];
+    const awaiting = (overviewData.motions || []).filter(
+      (m) => (!Array.isArray(m.secondedBy) || m.secondedBy.length === 0) && !closedStatuses.includes(m.status)
+    );
+    document.getElementById('admin-awaiting-second-badge').textContent = `${awaiting.length} Pending`;
+    awaitingEl.innerHTML = awaiting.length
+      ? awaiting
+          .map((m) => {
+            const isAuthor = isMotionAuthor(m, currentUser);
+            return `
+            <div class="list-card">
+              <div>
+                <span class="code-tag">${escapeHtml(m.code)}</span>
+                <span class="badge ${escapeHtml(m.status)}">${escapeHtml(m.status.replace('_', ' '))}</span>
+                <div style="margin-top:4px;"><strong>${escapeHtml(m.title)}</strong></div>
+                <small class="muted">Submitted by ${escapeHtml(m.authorName)}</small>
+              </div>
+              <button type="button" class="btn btn-xs ${isAuthor ? 'btn-outline' : 'btn-primary'}" ${isAuthor ? 'disabled title="You cannot second a motion that you submitted."' : ''} onclick="secondMotionById('${escapeHtml(m.id)}')">
+                ${isAuthor ? 'Author Cannot Second' : '✋ Second Motion'}
+              </button>
+            </div>`;
+          })
+          .join('')
+      : '<div class="muted">All active motions have been seconded.</div>';
+  }
+}
+
+function openAnnouncementModal() {
+  document.getElementById('ann-title').value = '';
+  document.getElementById('ann-message').value = '';
+  document.getElementById('ann-priority').value = 'info';
+  document.getElementById('ann-pinned').checked = true;
+  openModal('announcement-modal');
+}
+
+async function saveAnnouncement() {
+  const title = document.getElementById('ann-title').value.trim();
+  const message = document.getElementById('ann-message').value.trim();
+  const priority = document.getElementById('ann-priority').value;
+  const pinned = document.getElementById('ann-pinned').checked;
+  if (!title || !message) return showToast('Title and message are required', 'error');
+
+  const res = await fetch('/api/announcements', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ title, message, priority, pinned })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return showToast(data.error || 'Failed to post notice (restart server if needed)', 'error');
+  closeModal('announcement-modal');
+  showToast('Chamber notice posted');
+  fetchOverview();
+}
+
+async function deleteAnnouncement(id) {
+  if (!confirm('Remove this announcement from the Chamber Notice Board?')) return;
+  const res = await fetch(`/api/announcements/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: authHeaders()
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return showToast(data.error || 'Failed to remove notice', 'error');
+  showToast('Announcement removed');
+  fetchOverview();
 }
 
 function renderResolutions() {

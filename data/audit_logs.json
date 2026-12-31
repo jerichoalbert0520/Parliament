@@ -1,5 +1,275 @@
 [
   {
+    "id": "log_1798719840529_o17pu",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:24:00.529Z"
+  },
+  {
+    "id": "log_1798719839384_chydv",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:23:59.384Z"
+  },
+  {
+    "id": "log_1798719724117_sf8r8",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2026-12-31T12:22:04.117Z"
+  },
+  {
+    "id": "log_1798719710781_jva5n",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_POSTED",
+    "details": "Posted notice: \"SAMPLE\"",
+    "timestamp": "2026-12-31T12:21:50.781Z"
+  },
+  {
+    "id": "log_1798719645261_rgkem",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2026-12-31T12:20:45.261Z"
+  },
+  {
+    "id": "log_1798719574640_9k1yg",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2026-12-31T12:19:34.640Z"
+  },
+  {
+    "id": "log_1798719547417_x3ies",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JERICHO ALBERT G. LEGASPINO logged out securely.",
+    "timestamp": "2026-12-31T12:19:07.417Z"
+  },
+  {
+    "id": "log_1798719511397_rnjv3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to LIVE.",
+    "timestamp": "2026-12-31T12:18:31.397Z"
+  },
+  {
+    "id": "log_1798719403100_h0cxe",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2026-12-31T12:16:43.100Z"
+  },
+  {
+    "id": "log_1798719395019_b8n1s",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JOHN LOUIE D. PASOS logged out securely.",
+    "timestamp": "2026-12-31T12:16:35.019Z"
+  },
+  {
+    "id": "log_1798718909287_k2qzw",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:08:29.287Z"
+  },
+  {
+    "id": "log_1798718908887_qmfsa",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:08:28.888Z"
+  },
+  {
+    "id": "log_1798718864545_ksx3n",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:07:44.545Z"
+  },
+  {
+    "id": "log_1798718864259_6xqkb",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:07:44.259Z"
+  },
+  {
+    "id": "log_1798718863915_7e3n6",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:07:43.915Z"
+  },
+  {
+    "id": "log_1798718863610_puneq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:07:43.610Z"
+  },
+  {
+    "id": "log_1798718863337_z9hur",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:07:43.337Z"
+  },
+  {
+    "id": "log_1798718862857_at0v0",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:07:42.857Z"
+  },
+  {
+    "id": "log_1798718862497_nd8a9",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:07:42.497Z"
+  },
+  {
+    "id": "log_1798718778654_oxko7",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2026-12-31T12:06:18.654Z"
+  },
+  {
+    "id": "log_1798718776841_y33x4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:06:16.841Z"
+  },
+  {
+    "id": "log_1798718776544_sasrp",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:06:16.544Z"
+  },
+  {
+    "id": "log_1798718776042_363ae",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:06:16.042Z"
+  },
+  {
+    "id": "log_1798718775760_ecli4",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:06:15.760Z"
+  },
+  {
+    "id": "log_1798718775409_y7a9o",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:06:15.409Z"
+  },
+  {
+    "id": "log_1798718775105_wn3mi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:06:15.105Z"
+  },
+  {
+    "id": "log_1798718774753_ft9nq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2026-12-31T12:06:14.753Z"
+  },
+  {
+    "id": "log_1798718774345_cvhts",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2026-12-31T12:06:14.345Z"
+  },
+  {
+    "id": "log_1798718726349_t6xta",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_UPDATED",
+    "details": "Updated user JERICHO ALBERT G. LEGASPINO (member).",
+    "timestamp": "2026-12-31T12:05:26.349Z"
+  },
+  {
+    "id": "log_1798718652318_yety7",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JOHN LOUIE D. PASOS -> JOHN LOUIE D. PASOS, Information Officer I).",
+    "timestamp": "2026-12-31T12:04:12.318Z"
+  },
+  {
     "id": "log_1798718430610_m12pw",
     "sessionId": "sess_101",
     "actor": "System Administrator",

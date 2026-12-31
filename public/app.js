@@ -114,6 +114,7 @@ function enterChamber(user) {
 
 function toggleUserMenu(e) {
   if (e) e.stopPropagation();
+  if (typeof closeNotifMenu === 'function') closeNotifMenu();
   const menu = document.getElementById('user-menu');
   const drop = document.getElementById('user-menu-dropdown');
   if (!menu || !drop) return;

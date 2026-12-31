@@ -321,6 +321,13 @@ function syncExistingPassedResolutions() {
 
 syncExistingPassedResolutions();
 
+function sortAnnouncements(list) {
+  return [...(Array.isArray(list) ? list : [])].sort((a, b) => {
+    if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+  });
+}
+
 function getFullState() {
   const users = readJSON('users').map(sanitizeUser);
   const sessions = readJSON('sessions');
@@ -330,6 +337,7 @@ function getFullState() {
   const chat = readJSON('chat');
   const evaluations = readJSON('evaluations');
   const resolutions = readJSON('resolutions', []);
+  const announcements = sortAnnouncements(readJSON('announcements', []));
 
   const activeSession = getActiveSession(sessions);
   const votingMembers = users.filter((u) => u.role === 'member' || u.role === 'speaker');
@@ -363,6 +371,7 @@ function getFullState() {
     votes: votes.filter((v) => v.sessionId === activeSession.id),
     evaluations: evaluations.filter((e) => e.sessionId === activeSession.id),
     resolutions,
+    announcements,
     auditLogs: auditLogs.slice(0, 150),
     chat: chat.filter((c) => c.sessionId === activeSession.id).slice(-100),
     liveFloor
@@ -540,6 +549,11 @@ app.get('/api/users/:id/profile', (req, res) => {
   const allAuditLogs = readJSON('audit_logs');
   const allEvaluations = readJSON('evaluations');
   const allResolutions = readJSON('resolutions', []);
+  const announcements = sortAnnouncements(readJSON('announcements', []));
+  const activeMotionObj = allMotions.find((m) => m.id === activeSession.activeMotionId) || null;
+  const myEvaluatedResolutionIds = allEvaluations
+    .filter((e) => e.userId === user.id && e.resolutionId)
+    .map((e) => e.resolutionId);
 
   const safeUser = sanitizeUser(user);
   const attendance = activeSession.attendance?.[user.id] || { status: 'absent', checkInTime: null };
@@ -617,7 +631,16 @@ app.get('/api/users/:id/profile', (req, res) => {
       date: activeSession.date,
       status: activeSession.status,
       minutes: activeSession.minutes || '',
-      qrCode: activeSession.qrCode || getSessionQrCode(activeSession)
+      qrCode: activeSession.qrCode || getSessionQrCode(activeSession),
+      activeMotionId: activeSession.activeMotionId || null,
+      activeMotion: activeMotionObj
+        ? {
+            id: activeMotionObj.id,
+            code: activeMotionObj.code,
+            title: activeMotionObj.title,
+            status: activeMotionObj.status
+          }
+        : null
     },
     allSessions: sessions.map((s) => ({
       id: s.id,
@@ -651,7 +674,9 @@ app.get('/api/users/:id/profile', (req, res) => {
     allMotions,
     sessionVotes,
     evaluations: sessionEvaluations,
+    myEvaluatedResolutionIds,
     resolutions: allResolutions,
+    announcements,
     personalLogs,
     directory: users.map((u) => ({
       ...sanitizeUser(u),
@@ -792,6 +817,56 @@ app.post('/api/uploads', requireAuth, (req, res) => {
 app.get('/api/resolutions', (req, res) => {
   const resolutions = readJSON('resolutions', []);
   res.json(resolutions);
+});
+
+// Chamber Announcements / Notice Board endpoints
+app.get('/api/announcements', (req, res) => {
+  res.json(sortAnnouncements(readJSON('announcements', [])));
+});
+
+app.post('/api/announcements', requireAdmin, (req, res) => {
+  const { title, message, priority, pinned } = req.body || {};
+  const cleanTitle = String(title || '').trim();
+  const cleanMessage = String(message || '').trim();
+  if (!cleanTitle) return res.status(400).json({ error: 'Announcement title is required' });
+  if (!cleanMessage) return res.status(400).json({ error: 'Announcement message is required' });
+
+  const cleanPriority = ['info', 'important', 'urgent'].includes(priority) ? priority : 'info';
+  const announcements = readJSON('announcements', []);
+  const entry = {
+    id: generateId('ann'),
+    title: cleanTitle,
+    message: cleanMessage,
+    priority: cleanPriority,
+    pinned: Boolean(pinned),
+    authorId: req.authUser.id,
+    authorName: req.authUser.name,
+    authorRole: req.authUser.role,
+    createdAt: new Date().toISOString()
+  };
+  announcements.unshift(entry);
+  writeJSON('announcements', announcements);
+
+  const activeSession = getActiveSession();
+  logAudit(activeSession.id, req.authUser, 'ANNOUNCEMENT_POSTED', `Posted notice: "${entry.title}"`);
+  addSystemMessage(activeSession.id, `📢 Notice posted by ${req.authUser.name}: "${entry.title}"`);
+  broadcastState();
+  res.status(201).json(entry);
+});
+
+app.delete('/api/announcements/:id', requireAdmin, (req, res) => {
+  const announcements = readJSON('announcements', []);
+  const target = announcements.find((a) => a.id === req.params.id);
+  if (!target) return res.status(404).json({ error: 'Announcement not found' });
+
+  writeJSON(
+    'announcements',
+    announcements.filter((a) => a.id !== req.params.id)
+  );
+  const activeSession = getActiveSession();
+  logAudit(activeSession.id, req.authUser, 'ANNOUNCEMENT_DELETED', `Removed notice: "${target.title}"`);
+  broadcastState();
+  res.json({ ok: true });
 });
 
 // Meeting Evaluations endpoints

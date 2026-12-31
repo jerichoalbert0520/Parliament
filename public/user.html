@@ -26,6 +26,26 @@
       </div>
 
       <div class="top-controls">
+        <div id="notif-menu" class="notif-menu">
+          <button type="button" class="notif-trigger" onclick="toggleNotifMenu(event)" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+          <div id="notif-dropdown" class="notif-dropdown hidden" role="menu">
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <strong>Notifications</strong>
+                <span id="notif-unread-label" class="notif-unread-label">All caught up</span>
+              </div>
+              <button type="button" class="notif-mark-btn" onclick="markAllNotificationsRead()">Mark all read</button>
+            </div>
+            <div class="notif-filters">
+              <button type="button" id="notif-filter-all" class="notif-filter-btn active" onclick="setNotifFilter('all')">All</button>
+              <button type="button" id="notif-filter-unread" class="notif-filter-btn" onclick="setNotifFilter('unread')">Unread</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+          </div>
+        </div>
         <div id="user-menu" class="user-menu">
           <button type="button" class="user-menu-trigger" onclick="toggleUserMenu(event)" aria-haspopup="true" aria-expanded="false">
             <span id="current-user-avatar" class="user-menu-avatar">US</span>
@@ -136,12 +156,50 @@
             </div>
           </div>
 
+          <!-- Active Session Live Banner -->
+          <div id="user-live-session-banner" class="session-live-strip" style="margin-bottom: 16px;">
+            <div class="session-live-left">
+              <div class="session-live-eyebrow">
+                <span>ACTIVE SESSION</span>
+                <span id="uls-status-badge" class="badge">SCHEDULED</span>
+                <span id="uls-date" style="color:#94a3b8;font-weight:500;">-</span>
+              </div>
+              <h3 id="uls-title" class="session-live-title">Loading session...</h3>
+              <div id="uls-floor-motion" class="session-live-floor">Current floor: —</div>
+            </div>
+            <div class="session-live-quorum">
+              <div class="session-live-quorum-head">
+                <span id="uls-quorum-text">Quorum: 0 / 0 (needs 0)</span>
+                <span id="uls-quorum-badge" class="badge not-met">NOT MET</span>
+              </div>
+              <div class="quorum-meter">
+                <div id="uls-quorum-fill" class="quorum-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
           <div id="open-votes-banner" class="panel open-vote-panel hidden" style="margin-bottom: 16px;">
             <div class="panel-header">
               <h3>🗳️ Active Voting Open Now</h3>
               <span class="badge voting_open">ACTION NEEDED</span>
             </div>
             <div id="open-votes-list" class="stack-list"></div>
+          </div>
+
+          <div id="pending-evals-banner" class="panel reminder-panel hidden" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>📝 Unfinished Resolution Evaluations</h3>
+              <span id="pending-evals-count" class="badge paused">0 Pending</span>
+            </div>
+            <div id="pending-evals-list" class="stack-list"></div>
+          </div>
+
+          <div id="awaiting-second-banner" class="panel second-alert-panel hidden" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>✋ Motions Awaiting a Second</h3>
+              <span id="awaiting-second-count" class="badge voting_open">0 Pending</span>
+            </div>
+            <div id="awaiting-second-list" class="stack-list"></div>
           </div>
 
           <div class="kpi-grid">
@@ -165,6 +223,39 @@
               <strong class="kpi-value" id="stat-amendments">0</strong>
               <small class="muted">Legislative revisions</small>
             </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>My Quarterly Attendance</h3>
+                <button type="button" class="btn btn-xs btn-outline" onclick="switchUserTab('attendance')">View Full Tracker →</button>
+              </div>
+              <div class="q-att-summary-row">
+                <div>
+                  <strong id="dash-q-year-label">Year Attendance</strong>
+                  <div id="dash-q-overall-sub" class="muted" style="font-size: 12px;">0 / 0 sessions attended</div>
+                </div>
+                <span id="dash-q-overall-rate" class="badge">0%</span>
+              </div>
+              <div id="dash-q-mini-grid" class="q-mini-grid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>📢 Chamber Notice Board</h3>
+                <span id="user-notices-count" class="badge">0 Notices</span>
+              </div>
+              <div id="user-notices-list" class="stack-list"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>📜 Latest Passed Resolutions</h3>
+              <button type="button" class="btn btn-xs btn-outline" onclick="switchUserTab('resolutions')">View All Resolutions →</button>
+            </div>
+            <div id="user-latest-res-list" class="res-preview-grid"></div>
           </div>
 
           <div class="two-col-grid">
@@ -598,6 +689,7 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="user.js?v=7"></script>
+  <script src="user.js?v=8"></script>
+  <script src="notifications.js?v=1"></script>
 </body>
 </html>

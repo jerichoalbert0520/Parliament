@@ -31,7 +31,7 @@
     "username": "john",
     "email": "john@sample.com",
     "name": "JOHN LOUIE D. PASOS",
-    "title": "Parliament Member",
+    "title": "Information Officer I",
     "role": "member",
     "password": "12345678",
     "avatar": "JL",
@@ -39,6 +39,7 @@
     "phone": "+63 998 673 6211",
     "office": "Civil Registry System (CRS)",
     "committee": "",
-    "photoUrl": ""
+    "photoUrl": "",
+    "position": "Information Officer I"
   }
 ]

@@ -6,15 +6,15 @@
     "status": "live",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
-    "activeMotionId": "mot_1798680451043_my2w6",
+    "activeMotionId": "mot_1798683032308_66bun",
     "attendance": {
       "u_admin": {
         "status": "present",
         "checkInTime": "2026-12-31T01:13:26.082Z"
       },
       "u_1798505224283_s01e5": {
-        "status": "absent",
-        "checkInTime": null
+        "status": "present",
+        "checkInTime": "2026-12-31T12:22:04.113Z"
       },
       "u_1798510814929_zy9lt": {
         "status": "present",
