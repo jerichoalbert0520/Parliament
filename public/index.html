@@ -131,9 +131,9 @@
               <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg>
               <span>Voting Results</span>
             </button>
-            <button class="nav-item nav-subitem" title="Second the Motion" onclick="goToPortalTab('second-motion')">
+            <button class="nav-item nav-subitem" title="Second Motion" onclick="goToPortalTab('second-motion')">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><line x1="3" y1="6" x2="21" y2="6"/><polyline points="7 22 3 18 7 14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
-              <span>Second the Motion</span>
+              <span>Second Motion</span>
             </button>
           </div>
         </div>
@@ -141,6 +141,11 @@
         <button class="nav-item" title="Meeting Evaluation" onclick="goToPortalTab('evaluation')">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/></svg>
           <span>Meeting Evaluation</span>
+        </button>
+
+        <button class="nav-item" title="Activity Log" onclick="goToPortalTab('activity')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Activity Log</span>
         </button>
 
         <button id="chamber-nav-users" class="nav-item hidden" title="Users" onclick="goToPortalTab('users')">
@@ -199,6 +204,7 @@
             <span>Author: <strong id="active-motion-author">-</strong></span>
             <span>Seconded by: <strong id="active-motion-seconded">None</strong></span>
             <span>Mode: <strong id="active-motion-mode">Open</strong></span>
+            <span>Quorum Threshold: <strong id="active-motion-quorum">50%</strong></span>
           </div>
 
           <div id="passed-summary-banner" class="passed-summary-banner hidden">
@@ -209,7 +215,7 @@
             <a id="passed-summary-link" class="btn btn-sm btn-success" href="/user?tab=resolutions">View Resolutions Passed →</a>
           </div>
 
-          <div class="action-bar">
+          <div id="motion-action-bar" class="action-bar">
             <button id="second-btn" class="btn btn-sm btn-outline" onclick="secondActiveMotion()">Second Motion</button>
             <button id="amend-toggle-btn" class="btn btn-sm btn-outline" onclick="toggleAmendmentForm()">+ Propose Amendment</button>
             <button id="edit-motion-btn" class="btn btn-sm btn-outline hidden" onclick="openEditActiveMotionModal()">✎ Edit Motion</button>
@@ -227,6 +233,7 @@
           <div id="amendment-form" class="inline-form hidden">
             <input type="text" id="amendment-input" placeholder="Enter proposed amendment text..." />
             <button class="btn btn-sm btn-primary" onclick="submitAmendment()">Submit</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="cancelAmendmentForm()">Cancel</button>
           </div>
 
           <div class="voting-box">
@@ -291,10 +298,17 @@
       <input type="text" id="m-code" placeholder="Code (e.g. RES-2026-005)" />
       <input type="text" id="m-title" placeholder="Motion Title" />
       <textarea id="m-desc" rows="4" placeholder="Full text or summary..."></textarea>
-      <select id="m-mode">
-        <option value="open">Open / Roll-Call Vote</option>
-        <option value="secret">Secret Ballot</option>
-      </select>
+      <div class="form-row">
+        <label class="field-label">Voting Mode
+          <select id="m-mode">
+            <option value="open">Open / Roll-Call Vote</option>
+            <option value="secret">Secret Ballot</option>
+          </select>
+        </label>
+        <label class="field-label">Quorum Threshold (%)
+          <input type="number" id="m-quorum" min="1" max="100" step="5" value="50" placeholder="50" />
+        </label>
+      </div>
       <div class="attach-section">
         <input type="file" id="m-files-input" class="hidden" multiple onchange="handleChamberFileSelect(event)" />
         <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('m-files-input').click()">📎 Attach File</button>
@@ -328,7 +342,8 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js?v=2"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=16"></script>
   <script src="notifications.js?v=1"></script>
+  <script src="attachment-viewer.js?v=1"></script>
 </body>
 </html>

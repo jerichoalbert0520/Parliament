@@ -57,8 +57,8 @@
     "id": "mot_1798679384383_8emti",
     "sessionId": "sess_1798508079164_34rxu",
     "code": "456",
-    "title": "PHYSLSIS AND CASS REPORT",
-    "description": "READY PRESENTATION",
+    "title": "PHYSLSIS",
+    "description": "YES",
     "authorId": "u_admin",
     "authorName": "System Administrator",
     "status": "on_floor",
@@ -81,33 +81,6 @@
     "createdAt": "2026-12-31T01:09:44.383Z"
   },
   {
-    "id": "mot_1798680451043_my2w6",
-    "sessionId": "sess_101",
-    "code": "RES-2026-003",
-    "title": "CRS AND PHYLSIS REPORT",
-    "description": "PREPARE PRESENTATION",
-    "authorId": "u_admin",
-    "authorName": "System Administrator",
-    "status": "on_floor",
-    "secondedBy": [],
-    "amendments": [],
-    "attachments": [
-      {
-        "id": "file_1798680451034_f1rxe",
-        "name": "2x2_pic_optimized_250.png",
-        "storedName": "file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
-        "mimeType": "image/png",
-        "size": 19957,
-        "url": "/uploads/file_1798680451034_f1rxe_2x2_pic_optimized_250.png",
-        "uploadedBy": "System Administrator",
-        "uploadedAt": "2026-12-31T01:27:31.036Z"
-      }
-    ],
-    "votingMode": "open",
-    "result": null,
-    "createdAt": "2026-12-31T01:27:31.043Z"
-  },
-  {
     "id": "mot_1798683032308_66bun",
     "sessionId": "sess_101",
     "code": "123",
@@ -115,7 +88,7 @@
     "description": "ASDASDASDASD",
     "authorId": "u_1798505224283_s01e5",
     "authorName": "JERICHO ALBERT G. LEGASPINO",
-    "status": "on_floor",
+    "status": "cancelled",
     "secondedBy": [
       "System Administrator"
     ],

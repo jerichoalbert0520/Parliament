@@ -138,9 +138,9 @@
               <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg>
               <span>Voting Results</span>
             </button>
-            <button class="nav-item nav-subitem" data-tab="second-motion" title="Second the Motion" onclick="switchTab('second-motion')">
+            <button class="nav-item nav-subitem" data-tab="second-motion" title="Second Motion" onclick="switchTab('second-motion')">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><line x1="3" y1="6" x2="21" y2="6"/><polyline points="7 22 3 18 7 14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
-              <span>Second the Motion</span>
+              <span>Second Motion</span>
             </button>
           </div>
         </div>
@@ -148,6 +148,11 @@
         <button class="nav-item" data-tab="evaluation" title="Meeting Evaluation" onclick="switchTab('evaluation')">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/></svg>
           <span>Meeting Evaluation</span>
+        </button>
+
+        <button class="nav-item" data-tab="activity" title="Activity Log" onclick="switchTab('activity')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Activity Log</span>
         </button>
 
         <button class="nav-item" data-tab="users" title="Users" onclick="switchTab('users')">
@@ -218,29 +223,19 @@
 
             <div class="panel">
               <div class="panel-header">
-                <h3>Recent Audit Activity</h3>
-                <a class="btn btn-xs btn-outline" href="/api/export/minutes?format=json" target="_blank">Export JSON</a>
-              </div>
-              <div id="overview-audit-list" class="audit-list" style="max-height: 300px;"></div>
-            </div>
-          </div>
-
-          <div class="two-col-grid" style="margin-top: 16px;">
-            <div class="panel">
-              <div class="panel-header">
                 <h3>📢 Chamber Notice Board</h3>
                 <button type="button" class="btn btn-xs btn-primary" onclick="openAnnouncementModal()">+ Post Notice</button>
               </div>
               <div id="admin-notices-list" class="stack-list"></div>
             </div>
+          </div>
 
-            <div class="panel">
-              <div class="panel-header">
-                <h3>✋ Motions Awaiting a Second</h3>
-                <span id="admin-awaiting-second-badge" class="badge voting_open">0 Pending</span>
-              </div>
-              <div id="admin-awaiting-second-list" class="stack-list"></div>
+          <div class="panel" style="margin-top: 16px;">
+            <div class="panel-header">
+              <h3>✋ Motions Awaiting a Second</h3>
+              <span id="admin-awaiting-second-badge" class="badge voting_open">0 Pending</span>
             </div>
+            <div id="admin-awaiting-second-list" class="stack-list"></div>
           </div>
         </section>
 
@@ -277,6 +272,7 @@
             <div class="toolbar">
               <input type="text" id="rep-search" placeholder="Search representatives by name, position, office, or committee..." oninput="arepPage=1; renderRepresentatives()" />
             </div>
+            <div id="admin-reps-office-filters" class="pill-tabs" role="group" aria-label="Filter representatives by office"></div>
             <div id="admin-reps-grid" class="rep-cards-grid"></div>
             <div id="admin-reps-pagination" class="rep-pagination"></div>
           </div>
@@ -601,7 +597,7 @@
         <section id="tab-second-motion" class="tab-section hidden">
           <div class="section-head">
             <div>
-              <h1>Second the Motion</h1>
+              <h1>Second Motion</h1>
               <p class="muted">Track endorsements and second pending motions on the agenda.</p>
             </div>
             <button class="btn btn-primary" onclick="openMotionModal()">+ Submit Motion</button>
@@ -659,12 +655,56 @@
           </div>
         </section>
 
-        <!-- 7. USERS & AUDIT LOGS -->
+        <!-- 7. AUDIT & ACTIVITY LOG -->
+        <section id="tab-activity" class="tab-section hidden">
+          <div class="section-head">
+            <div>
+              <h1>Audit & Activity Log</h1>
+              <p class="muted">Live feed of recent chamber activity and searchable system audit logs.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="/api/export/minutes?format=json" target="_blank">Export JSON</a>
+          </div>
+
+          <div class="panel" style="margin-bottom: 16px;">
+            <div class="panel-header">
+              <h3>Recent Audit Activity</h3>
+            </div>
+            <div id="overview-audit-list" class="audit-list" style="max-height: 280px;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>System Audit Logs</h3>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="audit-search" placeholder="Filter by actor, action, or details..." oninput="renderAuditTable()" />
+              <select id="audit-action-filter" onchange="renderAuditTable()">
+                <option value="all">All Actions</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Actor</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. USERS -->
         <section id="tab-users" class="tab-section hidden">
           <div class="section-head">
             <div>
               <h1>Users & Role Management</h1>
-              <p class="muted">Add, edit, remove accounts and inspect system audit logs.</p>
+              <p class="muted">Add, edit, and manage parliament user accounts and roles.</p>
             </div>
             <button class="btn btn-primary" onclick="openUserModal()">+ Add User</button>
           </div>
@@ -693,32 +733,6 @@
                   </tr>
                 </thead>
                 <tbody id="admin-users-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="panel" style="margin-top: 16px;">
-            <div class="panel-header">
-              <h3>System Audit Logs</h3>
-            </div>
-            <div class="toolbar">
-              <input type="text" id="audit-search" placeholder="Filter by actor, action, or details..." oninput="renderAuditTable()" />
-              <select id="audit-action-filter" onchange="renderAuditTable()">
-                <option value="all">All Actions</option>
-              </select>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Time</th>
-                    <th>Actor</th>
-                    <th>Role</th>
-                    <th>Action</th>
-                    <th>Details</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-audit-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -804,6 +818,24 @@
     </div>
   </div>
 
+  <!-- View Session Details Modal -->
+  <div id="session-detail-modal" class="modal hidden">
+    <div class="modal-card modal-lg" style="max-height: 88vh; overflow-y: auto;">
+      <div class="panel-header">
+        <div>
+          <h3 id="sd-title" style="margin: 0 0 4px;">Session Details</h3>
+          <div id="sd-meta" class="muted" style="font-size: 12.5px;"></div>
+        </div>
+        <button type="button" class="btn-icon-remove" style="color:#64748b;" onclick="closeModal('session-detail-modal')" aria-label="Close">✕</button>
+      </div>
+      <div id="sd-body" class="form-stack"></div>
+      <div class="modal-actions">
+        <button type="button" id="sd-activate-btn" class="btn btn-primary hidden" onclick="activateViewedSession()">Set Active</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('session-detail-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Create / Edit Motion Modal -->
   <div id="admin-motion-modal" class="modal hidden">
     <div class="modal-card">
@@ -825,8 +857,12 @@
             <option value="secret">Secret Ballot</option>
           </select>
         </label>
-        <label class="field-label" id="mm-status-wrap">Status
-          <select id="mm-status">
+        <label class="field-label">Quorum Threshold (%)
+          <input type="number" id="mm-quorum" min="1" max="100" step="5" value="50" />
+        </label>
+      </div>
+      <label class="field-label" id="mm-status-wrap">Status
+        <select id="mm-status">
             <option value="scheduled">Scheduled</option>
             <option value="on_floor">On Floor</option>
             <option value="under_debate">Under Debate</option>
@@ -834,10 +870,9 @@
             <option value="passed">Passed</option>
             <option value="rejected">Rejected</option>
             <option value="tabled">Tabled</option>
-            <option value="cancelled">Cancelled</option>
-          </select>
-        </label>
-      </div>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </label>
       <div class="attach-section">
         <input type="file" id="mm-files-input" class="hidden" multiple onchange="handleAdminFileSelect(event)" />
         <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('mm-files-input').click()">📎 Attach File</button>
@@ -926,7 +961,8 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="admin.js?v=8"></script>
+  <script src="admin.js?v=14"></script>
   <script src="notifications.js?v=1"></script>
+  <script src="attachment-viewer.js?v=1"></script>
 </body>
 </html>

@@ -161,6 +161,14 @@ function isMotionAuthor(motion, user) {
   );
 }
 
+function normalizeQuorumThreshold(val, fallback = 0.5) {
+  if (val === undefined || val === null || val === '') return fallback;
+  const n = Number(val);
+  if (Number.isNaN(n) || n <= 0) return fallback;
+  const ratio = n > 1 ? n / 100 : n;
+  return Math.max(0.01, Math.min(1, ratio));
+}
+
 function getRequestUser(req) {
   const sessionUser = getSessionUser(req);
   if (sessionUser) return sessionUser;
@@ -312,7 +320,7 @@ function syncExistingPassedResolutions() {
   const existingMotionIds = new Set(existing.map((r) => r.motionId));
 
   for (const m of motions) {
-    if (m.status === 'passed' && !existingMotionIds.has(m.id)) {
+    if (m.status === 'passed' && !m.resolutionDeleted && !existingMotionIds.has(m.id)) {
       const sess = sessions.find((s) => s.id === m.sessionId) || getActiveSession(sessions);
       if (sess) publishPassedResolution(m, sess, votes, null);
     }
@@ -819,6 +827,39 @@ app.get('/api/resolutions', (req, res) => {
   res.json(resolutions);
 });
 
+app.delete('/api/admin/resolutions/:id', requireAdmin, (req, res) => {
+  const resolutions = readJSON('resolutions', []);
+  const target = resolutions.find((r) => r.id === req.params.id);
+  if (!target) return res.status(404).json({ error: 'Resolution not found' });
+
+  writeJSON(
+    'resolutions',
+    resolutions.filter((r) => r.id !== req.params.id)
+  );
+
+  // Mark linked motion so syncExistingPassedResolutions does not re-create it on restart
+  if (target.motionId) {
+    const motions = readJSON('motions', []);
+    const linked = motions.find((m) => m.id === target.motionId);
+    if (linked) {
+      linked.resolutionDeleted = true;
+      writeJSON('motions', motions);
+    }
+  }
+
+  // Remove evaluations tied specifically to this deleted resolution
+  const evaluations = readJSON('evaluations', []);
+  writeJSON(
+    'evaluations',
+    evaluations.filter((e) => e.resolutionId !== req.params.id)
+  );
+
+  const activeSession = getActiveSession();
+  logAudit(activeSession.id, req.authUser, 'RESOLUTION_DELETED', `Deleted passed resolution [${target.code}] "${target.title}".`);
+  broadcastState();
+  res.json({ ok: true });
+});
+
 // Chamber Announcements / Notice Board endpoints
 app.get('/api/announcements', (req, res) => {
   res.json(sortAnnouncements(readJSON('announcements', [])));
@@ -1182,6 +1223,79 @@ app.post('/api/admin/sessions/:id/activate', requireAdmin, (req, res) => {
   res.json(target);
 });
 
+app.get('/api/admin/sessions/:id', requireAdmin, (req, res) => {
+  const sessions = readJSON('sessions');
+  const session = sessions.find((s) => s.id === req.params.id);
+  if (!session) return res.status(404).json({ error: 'Session not found' });
+
+  const users = readJSON('users').map(sanitizeUser);
+  const allVotes = readJSON('votes');
+  const motions = readJSON('motions')
+    .filter((m) => m.sessionId === session.id)
+    .map((m) => {
+      const mVotes = allVotes.filter((v) => v.motionId === m.id);
+      const aye = m.result ? m.result.aye : mVotes.filter((v) => v.choice === 'aye').length;
+      const nay = m.result ? m.result.nay : mVotes.filter((v) => v.choice === 'nay').length;
+      const abstain = m.result ? m.result.abstain : mVotes.filter((v) => v.choice === 'abstain').length;
+      return { ...m, tally: { aye, nay, abstain } };
+    });
+  const evaluations = readJSON('evaluations').filter((e) => e.sessionId === session.id);
+  const attMap = session.attendance || {};
+  const attendanceList = users
+    .filter((u) => u.role !== 'observer')
+    .map((u) => ({
+      id: u.id,
+      name: u.name,
+      role: u.role,
+      office: u.office || '',
+      avatar: u.avatar || 'US',
+      status: attMap[u.id]?.status === 'present' ? 'present' : 'absent',
+      checkInTime: attMap[u.id]?.checkInTime || null
+    }));
+
+  res.json({
+    session,
+    attendanceList,
+    motions,
+    evaluations
+  });
+});
+
+app.delete('/api/admin/sessions/:id', requireAdmin, (req, res) => {
+  const sessions = readJSON('sessions');
+  const target = sessions.find((s) => s.id === req.params.id);
+  if (!target) return res.status(404).json({ error: 'Session not found' });
+  if (sessions.length <= 1) {
+    return res.status(400).json({ error: 'Cannot delete the only remaining session' });
+  }
+
+  const remaining = sessions.filter((s) => s.id !== req.params.id);
+  if (target.isActive || !remaining.some((s) => s.isActive)) {
+    remaining.forEach((s, idx) => { s.isActive = idx === 0; });
+    const nextActive = remaining[0];
+    liveFloor.speakerQueue = [];
+    liveFloor.currentSpeaker = null;
+    liveFloor.pointOfOrderAlert = null;
+    liveFloor.timer = {
+      duration: nextActive.defaultSpeakingSeconds || 120,
+      remaining: nextActive.defaultSpeakingSeconds || 120,
+      running: false
+    };
+  }
+  writeJSON('sessions', remaining);
+
+  writeJSON('motions', readJSON('motions').filter((m) => m.sessionId !== req.params.id));
+  writeJSON('votes', readJSON('votes').filter((v) => v.sessionId !== req.params.id));
+  writeJSON('chat', readJSON('chat').filter((c) => c.sessionId !== req.params.id));
+  writeJSON('evaluations', readJSON('evaluations').filter((e) => e.sessionId !== req.params.id));
+  writeJSON('resolutions', readJSON('resolutions', []).filter((r) => r.sessionId !== req.params.id));
+
+  const activeSession = getActiveSession(remaining);
+  logAudit(activeSession.id, req.authUser, 'SESSION_DELETED', `Deleted session "${target.title}" (${target.date}).`);
+  broadcastState();
+  res.json({ ok: true });
+});
+
 app.post('/api/admin/attendance/bulk', requireAdmin, (req, res) => {
   const { action } = req.body;
   const sessions = readJSON('sessions');
@@ -1225,26 +1339,35 @@ app.post('/api/admin/floor/clear', requireAdmin, (req, res) => {
 });
 
 app.put('/api/motions/:id', requireAuth, (req, res) => {
-  const { code, title, description, votingMode, attachments } = req.body || {};
+  const { code, title, description, votingMode, quorumThreshold, attachments } = req.body || {};
   const motions = readJSON('motions');
   const motion = motions.find((m) => m.id === req.params.id);
   if (!motion) return res.status(404).json({ error: 'Motion not found' });
+  if (motion.status === 'passed' || motion.status === 'cancelled') {
+    return res.status(403).json({ error: `This motion is ${motion.status} and is locked.` });
+  }
 
   const isAllowed = ADMIN_ROLES.includes(req.authUser.role) || isMotionAuthor(motion, req.authUser);
   if (!isAllowed) {
     return res.status(403).json({ error: 'Only admins, presiding officers, or the motion author can edit this motion' });
   }
 
+  const activeSession = getActiveSession();
   if (code !== undefined && String(code).trim()) motion.code = String(code).trim();
   if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
   if (description !== undefined) motion.description = String(description).trim();
   if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
+  if (quorumThreshold !== undefined && quorumThreshold !== '') {
+    motion.quorumThreshold = normalizeQuorumThreshold(
+      quorumThreshold,
+      motion.quorumThreshold ?? activeSession.quorumThreshold ?? 0.5
+    );
+  }
   if (Array.isArray(attachments)) {
     motion.attachments = attachments;
   }
 
   writeJSON('motions', motions);
-  const activeSession = getActiveSession();
   if (motion.status === 'passed') {
     publishPassedResolution(motion, activeSession, readJSON('votes'), req.authUser);
   }
@@ -1255,15 +1378,22 @@ app.put('/api/motions/:id', requireAuth, (req, res) => {
 });
 
 app.put('/api/admin/motions/:id', requireAdmin, (req, res) => {
-  const { code, title, description, votingMode, status, attachments } = req.body;
+  const { code, title, description, votingMode, quorumThreshold, status, attachments } = req.body;
   const motions = readJSON('motions');
   const motion = motions.find((m) => m.id === req.params.id);
   if (!motion) return res.status(404).json({ error: 'Motion not found' });
 
+  const activeSession = getActiveSession();
   if (code !== undefined && String(code).trim()) motion.code = String(code).trim();
   if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
   if (description !== undefined) motion.description = String(description).trim();
   if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
+  if (quorumThreshold !== undefined && quorumThreshold !== '') {
+    motion.quorumThreshold = normalizeQuorumThreshold(
+      quorumThreshold,
+      motion.quorumThreshold ?? activeSession.quorumThreshold ?? 0.5
+    );
+  }
   if (status && ['scheduled', 'on_floor', 'under_debate', 'voting_open', 'passed', 'rejected', 'tabled', 'cancelled'].includes(status)) {
     motion.status = status;
   }
@@ -1272,7 +1402,6 @@ app.put('/api/admin/motions/:id', requireAdmin, (req, res) => {
   }
 
   writeJSON('motions', motions);
-  const activeSession = getActiveSession();
   if (motion.status === 'passed') {
     publishPassedResolution(motion, activeSession, readJSON('votes'), req.authUser);
     addSystemMessage(activeSession.id, `📜 Official summary for [${motion.code}] "${motion.title}" posted to Resolutions Passed.`);
@@ -1453,11 +1582,18 @@ io.on('connection', (socket) => {
     broadcastState();
   });
 
-  socket.on('motion:create', ({ actor, code, title, description, votingMode, attachments }) => {
+  socket.on('motion:create', ({ actor, code, title, description, votingMode, quorumThreshold, attachments }) => {
     const motions = readJSON('motions');
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
+    if (session.status === 'ended') {
+      socket.emit('motion:create:error', {
+        error: 'Session has ended. New motions cannot be submitted.'
+      });
+      return;
+    }
     const cleanAttachments = Array.isArray(attachments) ? attachments : [];
+    const normalizedQuorum = normalizeQuorumThreshold(quorumThreshold, session.quorumThreshold || 0.5);
     const newMotion = {
       id: generateId('mot'),
       sessionId: session.id,
@@ -1471,6 +1607,7 @@ io.on('connection', (socket) => {
       amendments: [],
       attachments: cleanAttachments,
       votingMode: votingMode || 'open',
+      quorumThreshold: normalizedQuorum,
       result: null,
       createdAt: new Date().toISOString()
     };
@@ -1510,7 +1647,7 @@ io.on('connection', (socket) => {
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion) return;
+    if (!motion || motion.status === 'passed' || motion.status === 'cancelled') return;
     if (!isMotionAuthor(motion, actor) && !ADMIN_ROLES.includes(actor.role)) return;
 
     motion.status = status;
@@ -1546,7 +1683,7 @@ io.on('connection', (socket) => {
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion) return;
+    if (!motion || motion.status === 'passed' || motion.status === 'cancelled') return;
 
     if (!Array.isArray(motion.secondedBy)) motion.secondedBy = [];
 
@@ -1578,7 +1715,7 @@ io.on('connection', (socket) => {
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion || !text.trim()) return;
+    if (!motion || motion.status === 'passed' || motion.status === 'cancelled' || !text.trim()) return;
     motion.amendments.push({
       id: generateId('amd'),
       authorId: actor.id,
@@ -1592,12 +1729,12 @@ io.on('connection', (socket) => {
     broadcastState();
   });
 
-  socket.on('motion:update', ({ actor, motionId, code, title, description, votingMode, attachments }) => {
+  socket.on('motion:update', ({ actor, motionId, code, title, description, votingMode, quorumThreshold, attachments }) => {
     const motions = readJSON('motions');
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion || !actor) return;
+    if (!motion || !actor || motion.status === 'passed' || motion.status === 'cancelled') return;
 
     const isAllowed = ADMIN_ROLES.includes(actor.role) || isMotionAuthor(motion, actor);
     if (!isAllowed) return;
@@ -1606,6 +1743,12 @@ io.on('connection', (socket) => {
     if (title !== undefined && String(title).trim()) motion.title = String(title).trim();
     if (description !== undefined) motion.description = String(description).trim();
     if (votingMode && ['open', 'secret'].includes(votingMode)) motion.votingMode = votingMode;
+    if (quorumThreshold !== undefined && quorumThreshold !== '') {
+      motion.quorumThreshold = normalizeQuorumThreshold(
+        quorumThreshold,
+        motion.quorumThreshold ?? session.quorumThreshold ?? 0.5
+      );
+    }
     if (Array.isArray(attachments)) motion.attachments = attachments;
 
     writeJSON('motions', motions);
@@ -1623,7 +1766,7 @@ io.on('connection', (socket) => {
     const sessions = readJSON('sessions');
     const session = getActiveSession(sessions);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion || !actor) return;
+    if (!motion || !actor || motion.status === 'passed' || motion.status === 'cancelled') return;
 
     const isAllowed = ADMIN_ROLES.includes(actor.role) || isMotionAuthor(motion, actor);
     if (!isAllowed) return;
@@ -1687,19 +1830,38 @@ io.on('connection', (socket) => {
     const session = getActiveSession(sessions);
     const votes = readJSON('votes').filter((v) => v.motionId === motionId);
     const motion = motions.find((m) => m.id === motionId);
-    if (!motion) return;
+    if (!motion || motion.status === 'passed' || motion.status === 'cancelled') return;
     if (!isMotionAuthor(motion, actor) && !['speaker', 'admin'].includes(actor.role)) return;
+
+    const users = readJSON('users');
+    const votingMembersCount = users.filter((u) => u.role === 'member' || u.role === 'speaker').length;
+    const threshold = normalizeQuorumThreshold(motion.quorumThreshold, session.quorumThreshold || 0.5);
+    const quorumNeeded = votingMembersCount > 0 ? Math.ceil(votingMembersCount * threshold) : 0;
 
     const aye = votes.filter((v) => v.choice === 'aye').length;
     const nay = votes.filter((v) => v.choice === 'nay').length;
     const abstain = votes.filter((v) => v.choice === 'abstain').length;
-    const outcome = aye > nay ? 'passed' : 'rejected';
+    const totalCast = aye + nay + abstain;
+    const quorumMet = totalCast >= quorumNeeded;
+    const outcome = quorumMet && aye > nay ? 'passed' : 'rejected';
 
     motion.status = outcome;
-    motion.result = { aye, nay, abstain, outcome: outcome.toUpperCase(), closedAt: new Date().toISOString() };
+    motion.result = {
+      aye,
+      nay,
+      abstain,
+      quorumThreshold: threshold,
+      quorumNeeded,
+      quorumMet,
+      outcome: outcome.toUpperCase(),
+      closedAt: new Date().toISOString()
+    };
     writeJSON('motions', motions);
 
-    const summary = `Voting CLOSED on [${motion.code}]. Yes: ${aye}, No: ${nay}, Abstain: ${abstain} — Result: ${outcome.toUpperCase()}.`;
+    const quorumNote = quorumMet
+      ? ''
+      : ` (Quorum threshold ${Math.round(threshold * 100)}% not met: ${totalCast}/${quorumNeeded} votes)`;
+    const summary = `Voting CLOSED on [${motion.code}]. Yes: ${aye}, No: ${nay}, Abstain: ${abstain} — Result: ${outcome.toUpperCase()}${quorumNote}.`;
     logAudit(session.id, actor, 'VOTE_CLOSED', summary);
     addSystemMessage(session.id, summary);
 

@@ -14,7 +14,7 @@
       },
       "u_1798505224283_s01e5": {
         "status": "present",
-        "checkInTime": "2026-12-31T12:22:04.113Z"
+        "checkInTime": "2027-01-02T09:35:31.003Z"
       },
       "u_1798510814929_zy9lt": {
         "status": "present",
@@ -28,7 +28,7 @@
     "id": "sess_1798504245743_blh9i",
     "title": "BALIK TRABAHO",
     "date": "2026-12-29",
-    "status": "scheduled",
+    "status": "ended",
     "quorumThreshold": 0.1,
     "defaultSpeakingSeconds": 120,
     "activeMotionId": null,
@@ -40,7 +40,7 @@
     "id": "sess_1798504506166_if8af",
     "title": "BALIK TRABAHO(2)",
     "date": "2026-12-29",
-    "status": "scheduled",
+    "status": "ended",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
     "activeMotionId": "mot_1798505289709_mnbjc",
@@ -61,10 +61,10 @@
     "id": "sess_1798508079164_34rxu",
     "title": "YEAR END PARTY",
     "date": "2026-12-31",
-    "status": "live",
+    "status": "ended",
     "quorumThreshold": 0.5,
     "defaultSpeakingSeconds": 120,
-    "activeMotionId": "mot_1798679384383_8emti",
+    "activeMotionId": "mot_1798508228732_nhit8",
     "attendance": {
       "u_1798505224283_s01e5": {
         "status": "present",

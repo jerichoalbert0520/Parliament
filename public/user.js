@@ -225,6 +225,10 @@ socket.on('attendance:error', ({ error }) => {
   if (error) showToast(error, 'error');
 });
 
+socket.on('motion:create:error', ({ error }) => {
+  if (error) showToast(error, 'error');
+});
+
 function toggleSidebar() {
   const shell = document.getElementById('user-page-shell');
   if (!shell) return;
@@ -303,8 +307,15 @@ function renderProfile() {
   attSelfBtn.textContent = isSessionEnded ? 'Session Ended' : isPresent ? 'Mark Absent' : '✔ Check In Now';
   attSelfBtn.title = isSessionEnded ? 'Session has ended. Attendance is closed.' : '';
 
-  document.getElementById('submit-motion-btn').classList.toggle('hidden', isObserver);
-  document.getElementById('tab-new-motion-btn').classList.toggle('hidden', isObserver);
+  const submitMotionBtn = document.getElementById('submit-motion-btn');
+  submitMotionBtn.classList.toggle('hidden', isObserver);
+  submitMotionBtn.disabled = isSessionEnded;
+  submitMotionBtn.title = isSessionEnded ? 'Session has ended. Submitting new motions is closed.' : '';
+
+  const tabNewMotionBtn = document.getElementById('tab-new-motion-btn');
+  tabNewMotionBtn.classList.toggle('hidden', isObserver);
+  tabNewMotionBtn.disabled = isSessionEnded;
+  tabNewMotionBtn.title = isSessionEnded ? 'Session has ended. Submitting new motions is closed.' : '';
 
   // Open voting banner
   const openBanner = document.getElementById('open-votes-banner');
@@ -361,17 +372,7 @@ function renderProfile() {
     : '<tr><td colspan="3" class="muted" style="text-align:center;">No votes cast yet.</td></tr>';
 
   // Personal audit logs
-  document.getElementById('user-logs-list').innerHTML = personalLogs.length
-    ? personalLogs
-        .map(
-          (l) => `
-        <div class="audit-row">
-          <span class="muted">[${new Date(l.timestamp).toLocaleTimeString()}]</span>
-          <span class="code-tag">${escapeHtml(l.action)}</span> — ${escapeHtml(l.details)}
-        </div>`
-        )
-        .join('')
-    : '<div class="muted">No personal activity recorded yet.</div>';
+  renderUserActivityLog();
 
   // Authored motions & amendments (Sessions tab)
   document.getElementById('user-session-details').innerHTML = `
@@ -638,6 +639,30 @@ function evaluateResolutionFromDashboard(resId) {
   openUserEvalModal(resId);
 }
 
+function renderUserActivityLog() {
+  if (!profileData) return;
+  const q = (document.getElementById('user-log-search')?.value || '').trim().toLowerCase();
+  const logs = (profileData.personalLogs || []).filter(
+    (l) =>
+      !q ||
+      (l.action || '').toLowerCase().includes(q) ||
+      (l.details || '').toLowerCase().includes(q)
+  );
+  const el = document.getElementById('user-logs-list');
+  if (!el) return;
+  el.innerHTML = logs.length
+    ? logs
+        .map(
+          (l) => `
+        <div class="audit-row">
+          <span class="muted">[${new Date(l.timestamp).toLocaleString()}]</span>
+          <span class="code-tag">${escapeHtml(l.action)}</span> — ${escapeHtml(l.details)}
+        </div>`
+        )
+        .join('')
+    : '<div class="muted">No matching activity recorded yet.</div>';
+}
+
 function renderUserResolutions() {
   if (!profileData) return;
   const q = (document.getElementById('ures-search').value || '').toLowerCase();
@@ -659,7 +684,7 @@ function renderUserResolutions() {
             ? `<div class="res-section">
                 <h5>Attached Files (${r.attachments.length})</h5>
                 <div class="attachment-chips">${r.attachments
-                  .map((f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`)
+                  .map((f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`)
                   .join('')}</div>
               </div>`
             : '';
@@ -733,12 +758,45 @@ function copyUserResolutionSummary(resId) {
   }
 }
 
+let urepOfficeFilter = 'all';
+
+function setUserRepOfficeFilter(office) {
+  urepOfficeFilter = office || 'all';
+  urepPage = 1;
+  renderUserReps();
+}
+
 function renderUserReps() {
   if (!profileData) return;
   const q = (document.getElementById('urep-search').value || '').toLowerCase();
-  const allReps = (profileData.directory || [])
+  const baseReps = (profileData.directory || [])
     .filter((u) => u.role !== 'observer')
-    .map((u, i) => ({ ...u, displayId: i + 1 }))
+    .map((u, i) => ({ ...u, displayId: i + 1 }));
+
+  const officeCounts = new Map();
+  for (const u of baseReps) {
+    const label = getMemberOfficeLabel(u);
+    officeCounts.set(label, (officeCounts.get(label) || 0) + 1);
+  }
+  const offices = Array.from(officeCounts.keys()).sort((a, b) => a.localeCompare(b));
+  if (urepOfficeFilter !== 'all' && !officeCounts.has(urepOfficeFilter)) {
+    urepOfficeFilter = 'all';
+  }
+
+  const filterWrap = document.getElementById('user-reps-office-filters');
+  if (filterWrap) {
+    filterWrap.innerHTML =
+      `<button type="button" class="pill-tab ${urepOfficeFilter === 'all' ? 'active' : ''}" data-office="all" onclick="setUserRepOfficeFilter(this.dataset.office)">All Offices (${baseReps.length})</button>` +
+      offices
+        .map(
+          (office) =>
+            `<button type="button" class="pill-tab ${urepOfficeFilter === office ? 'active' : ''}" data-office="${escapeHtml(office)}" onclick="setUserRepOfficeFilter(this.dataset.office)">${escapeHtml(office)} (${officeCounts.get(office)})</button>`
+        )
+        .join('');
+  }
+
+  const allReps = baseReps
+    .filter((u) => urepOfficeFilter === 'all' || getMemberOfficeLabel(u) === urepOfficeFilter)
     .filter(
       (u) =>
         !q ||
@@ -1450,10 +1508,15 @@ function closeUserMotionModal() {
 }
 
 async function submitUserMotion() {
+  if (profileData?.session?.status === 'ended') {
+    return showToast('Session has ended. New motions cannot be submitted.', 'error');
+  }
   const code = document.getElementById('um-code').value.trim();
   const title = document.getElementById('um-title').value.trim();
   const description = document.getElementById('um-desc').value.trim();
   const votingMode = document.getElementById('um-mode').value;
+  const rawQuorum = Number(document.getElementById('um-quorum').value);
+  const quorumThreshold = !Number.isNaN(rawQuorum) && rawQuorum > 0 ? Math.min(100, rawQuorum) / 100 : 0.5;
   if (!title) return showToast('Please enter a motion title', 'error');
 
   const btn = document.getElementById('um-submit-btn');
@@ -1471,7 +1534,7 @@ async function submitUserMotion() {
     }
   }
 
-  socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, attachments });
+  socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, quorumThreshold, attachments });
   btn.disabled = false;
   btn.textContent = 'Submit Motion';
   closeUserMotionModal();

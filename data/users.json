@@ -7,9 +7,11 @@
     "password": "12345",
     "avatar": "SA",
     "username": "admin",
-    "email": "admin@parliament.local",
+    "email": "admin@sample.com",
     "phone": "+63 917 555 0110",
-    "office": "Provincial Statistical Office (PSO)"
+    "office": "Provincial Statistical Office (PSO)",
+    "committee": "",
+    "photoUrl": ""
   },
   {
     "id": "u_1798505224283_s01e5",
@@ -24,7 +26,7 @@
     "phone": "+63 917 555 0119",
     "office": "Provincial Statistical Office (PSO)",
     "committee": "",
-    "photoUrl": "/uploads/file_1798683391167_h1pt6_images__1_.jfif"
+    "photoUrl": "/uploads/file_1798879745471_s0oqa_wazowski-mike.gif"
   },
   {
     "id": "u_1798510814929_zy9lt",

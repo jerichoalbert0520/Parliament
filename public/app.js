@@ -218,6 +218,10 @@ socket.on('attendance:error', ({ error }) => {
   if (error) alert(error);
 });
 
+socket.on('motion:create:error', ({ error }) => {
+  if (error) alert(error);
+});
+
 function render() {
   const { session, quorum, users, motions, votes, liveFloor, auditLogs } = appState;
   const freshMe = users.find((u) => u.id === currentUser.id);
@@ -249,7 +253,10 @@ function render() {
   document.getElementById('speaker-session-controls').classList.toggle('hidden', !(isSpeaker || isClerk));
   document.getElementById('speaker-timer-controls').classList.toggle('hidden', !isSpeaker);
   document.getElementById('member-floor-actions').classList.toggle('hidden', isObserver);
-  document.getElementById('new-motion-btn').classList.toggle('hidden', isObserver);
+  const newMotionBtn = document.getElementById('new-motion-btn');
+  newMotionBtn.classList.toggle('hidden', isObserver);
+  newMotionBtn.disabled = isSessionEnded;
+  newMotionBtn.title = isSessionEnded ? 'Session has ended. Submitting new motions is closed.' : '';
   const selfCheckinBtn = document.getElementById('self-checkin-btn');
   selfCheckinBtn.classList.toggle('hidden', isObserver);
   selfCheckinBtn.disabled = isSessionEnded;
@@ -323,14 +330,33 @@ function render() {
       ? seconders[0]
       : 'None';
     document.getElementById('active-motion-mode').textContent = active.votingMode.toUpperCase();
+    const quorumEl = document.getElementById('active-motion-quorum');
+    if (quorumEl) {
+      const qPct = Math.round((active.quorumThreshold ?? session.quorumThreshold ?? 0.5) * 100);
+      quorumEl.textContent = `${qPct}%`;
+    }
+
+    const isPassed = active.status === 'passed';
+    const isCancelled = active.status === 'cancelled';
+    const actionBar = document.getElementById('motion-action-bar');
+    if (actionBar) actionBar.classList.toggle('hidden', isPassed);
+    if (isPassed || isCancelled) {
+      document.getElementById('amendment-form').classList.add('hidden');
+    }
 
     const secondBtn = document.getElementById('second-btn');
+    secondBtn.classList.toggle('hidden', isObserver || isPassed);
+    const amendToggleBtn = document.getElementById('amend-toggle-btn');
+    amendToggleBtn.classList.toggle('hidden', isObserver || isPassed);
     const alreadySeconded = seconders.length >= 1;
     const isAuthor = isMotionAuthor(active, currentUser);
-    secondBtn.disabled = alreadySeconded || isAuthor;
+    secondBtn.disabled = isPassed || isCancelled || alreadySeconded || isAuthor;
     if (alreadySeconded) {
       secondBtn.textContent = '✔ Seconded';
       secondBtn.title = `Already seconded by ${seconders[0]}`;
+    } else if (isCancelled) {
+      secondBtn.textContent = 'Second Motion';
+      secondBtn.title = 'This motion has been cancelled.';
     } else if (isAuthor) {
       secondBtn.textContent = 'Second Motion';
       secondBtn.title = 'You cannot second a motion that you submitted.';
@@ -341,7 +367,7 @@ function render() {
 
     const passedBanner = document.getElementById('passed-summary-banner');
     const passedRes = (appState.resolutions || []).find((r) => r.motionId === active.id);
-    if (active.status === 'passed' && passedRes) {
+    if (isPassed && passedRes) {
       passedBanner.classList.remove('hidden');
       document.getElementById('passed-summary-text').textContent = passedRes.summary;
       document.getElementById('passed-summary-link').href = ADMIN_ROLES.includes(role)
@@ -351,13 +377,23 @@ function render() {
       passedBanner.classList.add('hidden');
     }
 
-    const showAuthorControls = isAuthor && alreadySeconded;
-    document.getElementById('edit-motion-btn').classList.toggle('hidden', !showAuthorControls);
-    document.getElementById('restart-motion-btn').classList.toggle('hidden', !showAuthorControls);
-    document.getElementById('speaker-motion-controls').classList.toggle('hidden', !showAuthorControls);
+    const showAuthorControls = !isPassed && isAuthor && alreadySeconded;
+    const editBtn = document.getElementById('edit-motion-btn');
+    const restartBtn = document.getElementById('restart-motion-btn');
+    const speakerControls = document.getElementById('speaker-motion-controls');
+    editBtn.classList.toggle('hidden', !showAuthorControls);
+    restartBtn.classList.toggle('hidden', !showAuthorControls);
+    speakerControls.classList.toggle('hidden', !showAuthorControls);
+
+    amendToggleBtn.disabled = isCancelled;
+    editBtn.disabled = isCancelled;
+    restartBtn.disabled = isCancelled;
+    speakerControls.querySelectorAll('button').forEach((btn) => {
+      btn.disabled = isCancelled;
+      btn.title = isCancelled ? 'This motion has been cancelled.' : '';
+    });
     const cancelBtn = document.getElementById('cancel-motion-btn');
     if (cancelBtn) {
-      const isCancelled = active.status === 'cancelled';
       cancelBtn.disabled = isCancelled;
       cancelBtn.textContent = isCancelled ? 'Cancelled' : '✕ Cancel Motion';
     }
@@ -395,7 +431,7 @@ function render() {
       attBox.classList.remove('hidden');
       document.getElementById('attachments-list').innerHTML = mAttachments
         .map(
-          (f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`
+          (f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`
         )
         .join('');
     } else {
@@ -407,6 +443,8 @@ function render() {
       ? active.amendments.map((a) => `<li><strong>${a.authorName}:</strong> ${a.text}</li>`).join('')
       : '<li><em>No amendments proposed yet.</em></li>';
   } else {
+    const actionBar = document.getElementById('motion-action-bar');
+    if (actionBar) actionBar.classList.add('hidden');
     document.getElementById('edit-motion-btn').classList.add('hidden');
     document.getElementById('restart-motion-btn').classList.add('hidden');
     document.getElementById('speaker-motion-controls').classList.add('hidden');
@@ -524,6 +562,10 @@ function cancelActiveMotion() {
 function toggleAmendmentForm() {
   document.getElementById('amendment-form').classList.toggle('hidden');
 }
+function cancelAmendmentForm() {
+  document.getElementById('amendment-input').value = '';
+  document.getElementById('amendment-form').classList.add('hidden');
+}
 function submitAmendment() {
   const input = document.getElementById('amendment-input');
   const motionId = getDisplayedMotionId();
@@ -592,7 +634,7 @@ function renderChamberFilesPreview() {
     .map(
       (f, i) => `
       <div class="attach-preview-item">
-        <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></a>
+        <a href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></a>
         <button type="button" class="btn-icon-remove" onclick="removeChamberExistingAttachment(${i})" title="Remove">✕</button>
       </div>`
     )
@@ -610,12 +652,18 @@ function renderChamberFilesPreview() {
 }
 
 function openNewMotionModal() {
+  if (appState?.session?.status === 'ended') {
+    alert('Session has ended. New motions cannot be submitted.');
+    return;
+  }
+  const defaultQuorum = Math.round((appState?.session?.quorumThreshold ?? 0.5) * 100);
   document.getElementById('motion-modal-title').textContent = 'Submit New Motion / Resolution';
   document.getElementById('m-id').value = '';
   document.getElementById('m-code').value = '';
   document.getElementById('m-title').value = '';
   document.getElementById('m-desc').value = '';
   document.getElementById('m-mode').value = 'open';
+  document.getElementById('m-quorum').value = defaultQuorum;
   document.getElementById('m-submit-btn').textContent = 'Submit';
   pendingMotionFiles = [];
   existingMotionAttachments = [];
@@ -629,12 +677,14 @@ function openEditActiveMotionModal() {
   const active = (appState.motions || []).find((m) => m.id === motionId);
   if (!active) return;
 
+  const currentQuorum = Math.round((active.quorumThreshold ?? appState?.session?.quorumThreshold ?? 0.5) * 100);
   document.getElementById('motion-modal-title').textContent = 'Edit Motion / Resolution';
   document.getElementById('m-id').value = active.id;
   document.getElementById('m-code').value = active.code || '';
   document.getElementById('m-title').value = active.title || '';
   document.getElementById('m-desc').value = active.description || '';
   document.getElementById('m-mode').value = active.votingMode || 'open';
+  document.getElementById('m-quorum').value = currentQuorum;
   document.getElementById('m-submit-btn').textContent = 'Save Changes';
   pendingMotionFiles = [];
   existingMotionAttachments = Array.isArray(active.attachments) ? [...active.attachments] : [];
@@ -653,10 +703,15 @@ function closeMotionModal() {
 async function saveChamberMotion() {
   const id = document.getElementById('m-id').value.trim();
   const isEdit = Boolean(id);
+  if (!isEdit && appState?.session?.status === 'ended') {
+    return alert('Session has ended. New motions cannot be submitted.');
+  }
   const code = document.getElementById('m-code').value.trim();
   const title = document.getElementById('m-title').value.trim();
   const description = document.getElementById('m-desc').value.trim();
   const votingMode = document.getElementById('m-mode').value;
+  const rawQuorum = Number(document.getElementById('m-quorum').value);
+  const quorumThreshold = !Number.isNaN(rawQuorum) && rawQuorum > 0 ? Math.min(100, rawQuorum) / 100 : (appState?.session?.quorumThreshold ?? 0.5);
   if (!title) return alert('Please enter a motion title.');
 
   const submitBtn = document.getElementById('m-submit-btn');
@@ -684,7 +739,7 @@ async function saveChamberMotion() {
         'Content-Type': 'application/json',
         'x-user-id': currentUser.id
       };
-      const payload = JSON.stringify({ code, title, description, votingMode, attachments });
+      const payload = JSON.stringify({ code, title, description, votingMode, quorumThreshold, attachments });
       let res = await fetch(`/api/motions/${encodeURIComponent(id)}`, {
         method: 'PUT',
         headers,
@@ -714,7 +769,7 @@ async function saveChamberMotion() {
       return;
     }
   } else {
-    socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, attachments: uploaded });
+    socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, quorumThreshold, attachments: uploaded });
   }
 
   submitBtn.disabled = false;

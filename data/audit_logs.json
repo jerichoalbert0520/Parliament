@@ -1,5 +1,707 @@
 [
   {
+    "id": "log_1798883273826_sfbsd",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> CANCELLED",
+    "timestamp": "2027-01-02T09:47:53.826Z"
+  },
+  {
+    "id": "log_1798883249228_v26cj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2027-01-02T09:47:29.228Z"
+  },
+  {
+    "id": "log_1798883193432_3apmz",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"SHEEESH\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2027-01-02T09:46:33.432Z"
+  },
+  {
+    "id": "log_1798882982499_chwgq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "FLOOR_CLEARED",
+    "details": "Cleared speaker queue and reset floor timer.",
+    "timestamp": "2027-01-02T09:43:02.499Z"
+  },
+  {
+    "id": "log_1798882922269_pwq8m",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> CANCELLED",
+    "timestamp": "2027-01-02T09:42:02.269Z"
+  },
+  {
+    "id": "log_1798882531006_ps8p4",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2027-01-02T09:35:31.006Z"
+  },
+  {
+    "id": "log_1798882495234_zorjc",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [123]. Yes: 1, No: 1, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:34:55.234Z"
+  },
+  {
+    "id": "log_1798882489603_m0mzi",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2027-01-02T09:34:49.603Z"
+  },
+  {
+    "id": "log_1798882483979_gxzfy",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JOHN LOUIE D. PASOS logged out securely.",
+    "timestamp": "2027-01-02T09:34:43.979Z"
+  },
+  {
+    "id": "log_1798882464300_l60m7",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "AMENDMENT_PROPOSED",
+    "details": "On [123]: NO",
+    "timestamp": "2027-01-02T09:34:24.300Z"
+  },
+  {
+    "id": "log_1798882453595_t34zb",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted YES on [123].",
+    "timestamp": "2027-01-02T09:34:13.595Z"
+  },
+  {
+    "id": "log_1798882445617_obtw0",
+    "sessionId": "sess_101",
+    "actor": "JOHN LOUIE D. PASOS",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JOHN LOUIE D. PASOS signed in.",
+    "timestamp": "2027-01-02T09:34:05.617Z"
+  },
+  {
+    "id": "log_1798882433593_m58d6",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JERICHO ALBERT G. LEGASPINO logged out securely.",
+    "timestamp": "2027-01-02T09:33:53.593Z"
+  },
+  {
+    "id": "log_1798882403997_zoczg",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CAST",
+    "details": "Voted NO on [123].",
+    "timestamp": "2027-01-02T09:33:23.997Z"
+  },
+  {
+    "id": "log_1798882400547_m1qpb",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> VOTING_OPEN",
+    "timestamp": "2027-01-02T09:33:20.547Z"
+  },
+  {
+    "id": "log_1798882395035_ba2nj",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2027-01-02T09:33:15.035Z"
+  },
+  {
+    "id": "log_1798882373419_3627y",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "AMENDMENT_PROPOSED",
+    "details": "On [123]: YES",
+    "timestamp": "2027-01-02T09:32:53.419Z"
+  },
+  {
+    "id": "log_1798882331297_rrsvf",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_UPDATED",
+    "details": "Updated [123] SHEEESH",
+    "timestamp": "2027-01-02T09:32:11.297Z"
+  },
+  {
+    "id": "log_1798881966402_ffkbz",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:26:06.402Z"
+  },
+  {
+    "id": "log_1798881784781_q64z3",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:23:04.781Z"
+  },
+  {
+    "id": "log_1798881748058_tn8n4",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:22:28.058Z"
+  },
+  {
+    "id": "log_1798881459842_kqxw9",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:17:39.842Z"
+  },
+  {
+    "id": "log_1798881458402_or8sj",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T09:17:38.402Z"
+  },
+  {
+    "id": "log_1798881457651_3u5q5",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:17:37.651Z"
+  },
+  {
+    "id": "log_1798881451730_3fgyu",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T09:17:31.730Z"
+  },
+  {
+    "id": "log_1798881450383_mymmd",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:17:30.383Z"
+  },
+  {
+    "id": "log_1798881449898_vd5lt",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T09:17:29.898Z"
+  },
+  {
+    "id": "log_1798881449442_bnyjq",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:17:29.442Z"
+  },
+  {
+    "id": "log_1798881448939_fzrl2",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T09:17:28.939Z"
+  },
+  {
+    "id": "log_1798881448266_9gml1",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:17:28.266Z"
+  },
+  {
+    "id": "log_1798881446773_i2pm4",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T09:17:26.773Z"
+  },
+  {
+    "id": "log_1798880877301_0rrvy",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"SHEEESH\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2027-01-02T09:07:57.301Z"
+  },
+  {
+    "id": "log_1798880872087_s6a3t",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:07:52.087Z"
+  },
+  {
+    "id": "log_1798880870012_uztwr",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "VOTE_CLOSED",
+    "details": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:07:50.012Z"
+  },
+  {
+    "id": "log_1798880865859_ar92t",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_STATUS",
+    "details": "[123] -> VOTING_OPEN",
+    "timestamp": "2027-01-02T09:07:45.859Z"
+  },
+  {
+    "id": "log_1798880863108_5inal",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_SECONDED",
+    "details": "Seconded [123].",
+    "timestamp": "2027-01-02T09:07:43.108Z"
+  },
+  {
+    "id": "log_1798880848819_9e29x",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "MOTION_RESTARTED",
+    "details": "Restarted [123] \"SHEEESH\" (votes, seconders, and amendments cleared).",
+    "timestamp": "2027-01-02T09:07:28.819Z"
+  },
+  {
+    "id": "log_1798880593521_l2bdi",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:03:13.521Z"
+  },
+  {
+    "id": "log_1798880590603_qaf3h",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:03:10.603Z"
+  },
+  {
+    "id": "log_1798880577940_q5a81",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2027-01-02T09:02:57.940Z"
+  },
+  {
+    "id": "log_1798880573895_owlh3",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:02:53.895Z"
+  },
+  {
+    "id": "log_1798880566707_qif5h",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_UPDATED",
+    "details": "Updated [456] PHYSLSIS",
+    "timestamp": "2027-01-02T09:02:46.707Z"
+  },
+  {
+    "id": "log_1798880546804_2rh89",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T09:02:26.804Z"
+  },
+  {
+    "id": "log_1798880546092_8gahs",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T09:02:26.092Z"
+  },
+  {
+    "id": "log_1798880544941_b3gdn",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T09:02:24.941Z"
+  },
+  {
+    "id": "log_1798880543508_n74ax",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T09:02:23.508Z"
+  },
+  {
+    "id": "log_1798880335199_y1viw",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T08:58:55.199Z"
+  },
+  {
+    "id": "log_1798880334208_8mwae",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T08:58:54.208Z"
+  },
+  {
+    "id": "log_1798880327125_r6rig",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T08:58:47.125Z"
+  },
+  {
+    "id": "log_1798880323406_xvzec",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_UPDATED",
+    "details": "Updated session configuration for \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T08:58:43.406Z"
+  },
+  {
+    "id": "log_1798880315678_74xvt",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T08:58:35.678Z"
+  },
+  {
+    "id": "log_1798880296840_8h6f1",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2027-01-02T08:58:16.840Z"
+  },
+  {
+    "id": "log_1798880270071_e79mm",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T08:57:50.071Z"
+  },
+  {
+    "id": "log_1798880240339_w4cad",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2027-01-02T08:57:20.339Z"
+  },
+  {
+    "id": "log_1798880238499_mpewz",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [456] to the floor.",
+    "timestamp": "2027-01-02T08:57:18.499Z"
+  },
+  {
+    "id": "log_1798880237100_zvnrd",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2027-01-02T08:57:17.100Z"
+  },
+  {
+    "id": "log_1798880219736_5qer1",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T08:56:59.736Z"
+  },
+  {
+    "id": "log_1798880219242_9lhev",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T08:56:59.243Z"
+  },
+  {
+    "id": "log_1798880218146_0npho",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T08:56:58.146Z"
+  },
+  {
+    "id": "log_1798880217481_xfwc0",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"1st Regular Plenary Session\".",
+    "timestamp": "2027-01-02T08:56:57.481Z"
+  },
+  {
+    "id": "log_1798880216698_0wz7t",
+    "sessionId": "sess_1798504506166_if8af",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO(2)\".",
+    "timestamp": "2027-01-02T08:56:56.698Z"
+  },
+  {
+    "id": "log_1798880215818_cx2kj",
+    "sessionId": "sess_1798508079164_34rxu",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"YEAR END PARTY\".",
+    "timestamp": "2027-01-02T08:56:55.818Z"
+  },
+  {
+    "id": "log_1798880206593_cfdw5",
+    "sessionId": "sess_1798504245743_blh9i",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_ACTIVATED",
+    "details": "Switched active session to \"BALIK TRABAHO\".",
+    "timestamp": "2027-01-02T08:56:46.593Z"
+  },
+  {
+    "id": "log_1798879836569_vji97",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (System Administrator -> System Administrator, Parliament Systems Admin).",
+    "timestamp": "2027-01-02T08:50:36.569Z"
+  },
+  {
+    "id": "log_1798879746886_k9afz",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "PROFILE_UPDATED",
+    "details": "Updated profile (JERICHO ALBERT G. LEGASPINO -> JERICHO ALBERT G. LEGASPINO, Information Services).",
+    "timestamp": "2027-01-02T08:49:06.886Z"
+  },
+  {
+    "id": "log_1798879670689_t0yiu",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGIN",
+    "details": "JERICHO ALBERT G. LEGASPINO signed in.",
+    "timestamp": "2027-01-02T08:47:50.689Z"
+  },
+  {
+    "id": "log_1798879600592_9ml8g",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_DELETED",
+    "details": "Deleted motion [RES-2026-003] CRS AND PHYLSIS REPORT",
+    "timestamp": "2027-01-02T08:46:40.592Z"
+  },
+  {
+    "id": "log_1798879573814_2unz7",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2027-01-02T08:46:13.814Z"
+  },
+  {
+    "id": "log_1798879573011_0sr4o",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2027-01-02T08:46:13.011Z"
+  },
+  {
+    "id": "log_1798879566508_dwnwz",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2027-01-02T08:46:06.508Z"
+  },
+  {
+    "id": "log_1798879565904_4k4pf",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2027-01-02T08:46:05.904Z"
+  },
+  {
+    "id": "log_1798879560467_iqx6a",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2027-01-02T08:46:00.467Z"
+  },
+  {
+    "id": "log_1798879557630_7ud73",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [123] to the floor.",
+    "timestamp": "2027-01-02T08:45:57.630Z"
+  },
+  {
+    "id": "log_1798879556989_xykox",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "MOTION_ON_FLOOR",
+    "details": "Brought [RES-2026-003] to the floor.",
+    "timestamp": "2027-01-02T08:45:56.989Z"
+  },
+  {
+    "id": "log_1798879550596_66jz6",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to ENDED.",
+    "timestamp": "2027-01-02T08:45:50.596Z"
+  },
+  {
+    "id": "log_1798879548597_8b879",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "SESSION_STATUS",
+    "details": "Session status changed to PAUSED.",
+    "timestamp": "2027-01-02T08:45:48.597Z"
+  },
+  {
+    "id": "log_1798879466518_b9l5r",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "USER_LOGIN",
+    "details": "System Administrator signed in.",
+    "timestamp": "2027-01-02T08:44:26.518Z"
+  },
+  {
+    "id": "log_1798720443774_xmz8u",
+    "sessionId": "sess_101",
+    "actor": "JERICHO ALBERT G. LEGASPINO",
+    "role": "member",
+    "action": "USER_LOGOUT",
+    "details": "JERICHO ALBERT G. LEGASPINO logged out securely.",
+    "timestamp": "2026-12-31T12:34:03.775Z"
+  },
+  {
     "id": "log_1798719840529_o17pu",
     "sessionId": "sess_101",
     "actor": "System Administrator",

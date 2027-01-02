@@ -2941,5 +2941,581 @@
     "role": "system",
     "text": "[123] \"SHEEESH\" is now on the floor.",
     "timestamp": "2026-12-31T12:24:00.534Z"
+  },
+  {
+    "id": "msg_1798879548629_vzbk8",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now PAUSED (by System Administrator).",
+    "timestamp": "2027-01-02T08:45:48.629Z"
+  },
+  {
+    "id": "msg_1798879550605_tjuic",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2027-01-02T08:45:50.605Z"
+  },
+  {
+    "id": "msg_1798879557021_tysxz",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2027-01-02T08:45:57.021Z"
+  },
+  {
+    "id": "msg_1798879557654_n2gxr",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2027-01-02T08:45:57.654Z"
+  },
+  {
+    "id": "msg_1798879560492_tkw1e",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2027-01-02T08:46:00.492Z"
+  },
+  {
+    "id": "msg_1798879565951_qxsh1",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2027-01-02T08:46:05.951Z"
+  },
+  {
+    "id": "msg_1798879566527_7vq5n",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2027-01-02T08:46:06.527Z"
+  },
+  {
+    "id": "msg_1798879573032_fwa1l",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"SHEEESH\" is now on the floor.",
+    "timestamp": "2027-01-02T08:46:13.032Z"
+  },
+  {
+    "id": "msg_1798879573890_o4b28",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[RES-2026-003] \"CRS AND PHYLSIS REPORT\" is now on the floor.",
+    "timestamp": "2027-01-02T08:46:13.890Z"
+  },
+  {
+    "id": "msg_1798880206603_ceb97",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:46.603Z"
+  },
+  {
+    "id": "msg_1798880215822_a96fl",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:55.822Z"
+  },
+  {
+    "id": "msg_1798880216702_759hc",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:56.702Z"
+  },
+  {
+    "id": "msg_1798880217485_4l2rd",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:57.485Z"
+  },
+  {
+    "id": "msg_1798880218150_eb4m2",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:58.150Z"
+  },
+  {
+    "id": "msg_1798880219247_0t5u3",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:59.247Z"
+  },
+  {
+    "id": "msg_1798880219741_t8xsm",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T08:56:59.741Z"
+  },
+  {
+    "id": "msg_1798880237107_d1lhs",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"YEAR END PARTY\" is now on the floor.",
+    "timestamp": "2027-01-02T08:57:17.107Z"
+  },
+  {
+    "id": "msg_1798880238506_flyj1",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[456] \"PHYSLSIS AND CASS REPORT\" is now on the floor.",
+    "timestamp": "2027-01-02T08:57:18.506Z"
+  },
+  {
+    "id": "msg_1798880240344_tl66g",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "[123] \"YEAR END PARTY\" is now on the floor.",
+    "timestamp": "2027-01-02T08:57:20.344Z"
+  },
+  {
+    "id": "msg_1798880270075_e8c1h",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T08:57:50.075Z"
+  },
+  {
+    "id": "msg_1798880296844_izfi5",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2027-01-02T08:58:16.844Z"
+  },
+  {
+    "id": "msg_1798880315682_e5szr",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T08:58:35.682Z"
+  },
+  {
+    "id": "msg_1798880323411_swn63",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2027-01-02T08:58:43.411Z"
+  },
+  {
+    "id": "msg_1798880327130_6k8nr",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T08:58:47.130Z"
+  },
+  {
+    "id": "msg_1798880334213_755y6",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2027-01-02T08:58:54.213Z"
+  },
+  {
+    "id": "msg_1798880335204_1wbms",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T08:58:55.204Z"
+  },
+  {
+    "id": "msg_1798880543513_77ccj",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T09:02:23.513Z"
+  },
+  {
+    "id": "msg_1798880544945_hhryv",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T09:02:24.945Z"
+  },
+  {
+    "id": "msg_1798880546096_a80x9",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:02:26.096Z"
+  },
+  {
+    "id": "msg_1798880546808_xom56",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T09:02:26.808Z"
+  },
+  {
+    "id": "msg_1798880573899_p64q2",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:02:53.899Z"
+  },
+  {
+    "id": "msg_1798880577944_148n7",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session is now ENDED (by System Administrator).",
+    "timestamp": "2027-01-02T09:02:57.944Z"
+  },
+  {
+    "id": "msg_1798880590607_k7web",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2027-01-02T09:03:10.607Z"
+  },
+  {
+    "id": "msg_1798880593525_q7vpk",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T09:03:13.525Z"
+  },
+  {
+    "id": "msg_1798880848825_cu0o2",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"SHEEESH\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2027-01-02T09:07:28.825Z"
+  },
+  {
+    "id": "msg_1798880863112_nqyju",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2027-01-02T09:07:43.112Z"
+  },
+  {
+    "id": "msg_1798880865853_8js48",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [123] by JERICHO ALBERT G. LEGASPINO.",
+    "timestamp": "2027-01-02T09:07:45.853Z"
+  },
+  {
+    "id": "msg_1798880870017_93wp0",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:07:50.017Z"
+  },
+  {
+    "id": "msg_1798880872091_j9xwy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [123]. Yes: 0, No: 0, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:07:52.091Z"
+  },
+  {
+    "id": "msg_1798880877307_q64v3",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"SHEEESH\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2027-01-02T09:07:57.307Z"
+  },
+  {
+    "id": "msg_1798881446777_hz2d3",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:26.777Z"
+  },
+  {
+    "id": "msg_1798881448271_0fmnw",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:28.271Z"
+  },
+  {
+    "id": "msg_1798881448942_dthw1",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:28.942Z"
+  },
+  {
+    "id": "msg_1798881449447_lq70i",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:29.447Z"
+  },
+  {
+    "id": "msg_1798881449903_3je31",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:29.903Z"
+  },
+  {
+    "id": "msg_1798881450387_mv5y0",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:30.387Z"
+  },
+  {
+    "id": "msg_1798881451734_5i0lh",
+    "sessionId": "sess_1798508079164_34rxu",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"YEAR END PARTY\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:31.734Z"
+  },
+  {
+    "id": "msg_1798881457655_wg7qs",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:37.655Z"
+  },
+  {
+    "id": "msg_1798881458406_becj3",
+    "sessionId": "sess_1798504245743_blh9i",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:38.406Z"
+  },
+  {
+    "id": "msg_1798881459846_t700d",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T09:17:39.846Z"
+  },
+  {
+    "id": "msg_1798881748062_3bfg6",
+    "sessionId": "sess_1798504506166_if8af",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"BALIK TRABAHO(2)\" by System Administrator.",
+    "timestamp": "2027-01-02T09:22:28.062Z"
+  },
+  {
+    "id": "msg_1798881784786_msktn",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Active session switched to \"1st Regular Plenary Session\" by System Administrator.",
+    "timestamp": "2027-01-02T09:23:04.786Z"
+  },
+  {
+    "id": "msg_1798881966407_6y27u",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Session configuration updated by System Administrator.",
+    "timestamp": "2027-01-02T09:26:06.407Z"
+  },
+  {
+    "id": "msg_1798882373423_oh5hn",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Amendment proposed by JERICHO ALBERT G. LEGASPINO on [123]: \"YES\"",
+    "timestamp": "2027-01-02T09:32:53.423Z"
+  },
+  {
+    "id": "msg_1798882395040_kq3se",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2027-01-02T09:33:15.040Z"
+  },
+  {
+    "id": "msg_1798882400541_k7mdy",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting OPENED (OPEN) on [123] by JERICHO ALBERT G. LEGASPINO.",
+    "timestamp": "2027-01-02T09:33:20.541Z"
+  },
+  {
+    "id": "msg_1798882464304_e93vh",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Amendment proposed by JOHN LOUIE D. PASOS on [123]: \"NO\"",
+    "timestamp": "2027-01-02T09:34:24.304Z"
+  },
+  {
+    "id": "msg_1798882495239_85rlf",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Voting CLOSED on [123]. Yes: 1, No: 1, Abstain: 0 — Result: REJECTED.",
+    "timestamp": "2027-01-02T09:34:55.239Z"
+  },
+  {
+    "id": "msg_1798882531011_22s0s",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by JERICHO ALBERT G. LEGASPINO).",
+    "timestamp": "2027-01-02T09:35:31.011Z"
+  },
+  {
+    "id": "msg_1798882922263_vde7d",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "✖ Motion [123] \"SHEEESH\" was CANCELLED by JERICHO ALBERT G. LEGASPINO.",
+    "timestamp": "2027-01-02T09:42:02.263Z"
+  },
+  {
+    "id": "msg_1798882982503_3gt4q",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "Speaker queue and floor were cleared by System Administrator.",
+    "timestamp": "2027-01-02T09:43:02.503Z"
+  },
+  {
+    "id": "msg_1798883193437_od3f6",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "↻ Motion [123] \"SHEEESH\" was RESTARTED by JERICHO ALBERT G. LEGASPINO. Votes, seconders, and amendments were reset.",
+    "timestamp": "2027-01-02T09:46:33.437Z"
+  },
+  {
+    "id": "msg_1798883249233_zv7h8",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "System Administrator SECONDED motion [123].",
+    "timestamp": "2027-01-02T09:47:29.233Z"
+  },
+  {
+    "id": "msg_1798883273820_kqbuf",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "✖ Motion [123] \"SHEEESH\" was CANCELLED by JERICHO ALBERT G. LEGASPINO.",
+    "timestamp": "2027-01-02T09:47:53.820Z"
   }
 ]

@@ -231,6 +231,10 @@ socket.on('attendance:error', ({ error }) => {
   if (error) showToast(error, 'error');
 });
 
+socket.on('motion:create:error', ({ error }) => {
+  if (error) showToast(error, 'error');
+});
+
 function toggleSidebar() {
   const shell = document.getElementById('admin-page-shell');
   if (!shell) return;
@@ -441,7 +445,7 @@ function renderResolutions() {
             ? `<div class="res-section">
                 <h5>Attached Files (${r.attachments.length})</h5>
                 <div class="attachment-chips">${r.attachments
-                  .map((f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`)
+                  .map((f) => `<a class="attachment-chip" href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`)
                   .join('')}</div>
               </div>`
             : '';
@@ -474,7 +478,10 @@ function renderResolutions() {
                 <h3 class="res-title">${escapeHtml(r.title)}</h3>
                 <small class="muted">${escapeHtml(r.sessionTitle)} (${escapeHtml(r.sessionDate)}) · Passed ${new Date(r.passedAt).toLocaleString()}</small>
               </div>
-              <button class="btn btn-xs btn-outline" onclick="copyResolutionSummary('${escapeHtml(r.id)}')">📋 Copy Summary</button>
+              <div class="btn-group">
+                <button type="button" class="btn btn-xs btn-outline" onclick="copyResolutionSummary('${escapeHtml(r.id)}')">📋 Copy Summary</button>
+                <button type="button" class="btn btn-xs btn-danger" data-id="${escapeHtml(r.id)}" data-code="${escapeHtml(r.code)}" data-title="${escapeHtml(r.title)}" onclick="deleteResolution(this.dataset.id, this.dataset.code, this.dataset.title)">Delete</button>
+              </div>
             </div>
 
             <div class="res-summary-box">
@@ -515,14 +522,58 @@ function copyResolutionSummary(resId) {
   }
 }
 
+async function deleteResolution(id, code, title) {
+  if (!confirm(`Delete passed resolution [${code}] "${title}" from the archive? This cannot be undone.`)) return;
+  const res = await fetch(`/api/admin/resolutions/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: authHeaders()
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return showToast(data.error || 'Failed to delete resolution (restart server if needed)', 'error');
+  showToast(`Deleted resolution [${code}]`);
+  fetchOverview();
+}
+
+let arepOfficeFilter = 'all';
+
+function setAdminRepOfficeFilter(office) {
+  arepOfficeFilter = office || 'all';
+  arepPage = 1;
+  renderRepresentatives();
+}
+
 function renderRepresentatives() {
   if (!overviewData) return;
   const q = (document.getElementById('rep-search').value || '').toLowerCase();
   const attMap = overviewData.session.attendance || {};
-  const allMotions = overviewData.allMotions || overviewData.motions || [];
-  const allReps = overviewData.users
+  const baseReps = overviewData.users
     .filter((u) => u.role !== 'observer')
-    .map((u, i) => ({ ...u, displayId: i + 1 }))
+    .map((u, i) => ({ ...u, displayId: i + 1 }));
+
+  const officeCounts = new Map();
+  for (const u of baseReps) {
+    const label = getMemberOfficeLabel(u);
+    officeCounts.set(label, (officeCounts.get(label) || 0) + 1);
+  }
+  const offices = Array.from(officeCounts.keys()).sort((a, b) => a.localeCompare(b));
+  if (arepOfficeFilter !== 'all' && !officeCounts.has(arepOfficeFilter)) {
+    arepOfficeFilter = 'all';
+  }
+
+  const filterWrap = document.getElementById('admin-reps-office-filters');
+  if (filterWrap) {
+    filterWrap.innerHTML =
+      `<button type="button" class="pill-tab ${arepOfficeFilter === 'all' ? 'active' : ''}" data-office="all" onclick="setAdminRepOfficeFilter(this.dataset.office)">All Offices (${baseReps.length})</button>` +
+      offices
+        .map(
+          (office) =>
+            `<button type="button" class="pill-tab ${arepOfficeFilter === office ? 'active' : ''}" data-office="${escapeHtml(office)}" onclick="setAdminRepOfficeFilter(this.dataset.office)">${escapeHtml(office)} (${officeCounts.get(office)})</button>`
+        )
+        .join('');
+  }
+
+  const allReps = baseReps
+    .filter((u) => arepOfficeFilter === 'all' || getMemberOfficeLabel(u) === arepOfficeFilter)
     .filter(
       (u) =>
         !q ||
@@ -693,6 +744,10 @@ function renderAttendanceTab() {
   document.querySelectorAll('button[onclick^="bulkAttendance"]').forEach((btn) => {
     btn.disabled = isSessionEnded;
     btn.title = isSessionEnded ? 'Session has ended. Attendance is locked.' : '';
+  });
+  document.querySelectorAll('button[onclick="openMotionModal()"]').forEach((btn) => {
+    btn.disabled = isSessionEnded;
+    btn.title = isSessionEnded ? 'Session has ended. Submitting new motions is closed.' : '';
   });
 
   const attMap = session.attendance || {};
@@ -1273,8 +1328,10 @@ function renderSessionSettings() {
   document.getElementById('set-timer').value = s.defaultSpeakingSeconds || 120;
   document.getElementById('set-minutes').value = s.minutes || '';
 
+  const allSessions = overviewData.allSessions || [];
+  const canDeleteSession = allSessions.length > 1;
   const list = document.getElementById('admin-sessions-list');
-  list.innerHTML = (overviewData.allSessions || [])
+  list.innerHTML = allSessions
     .map((sess) => {
       const isActive = sess.id === s.id;
       return `
@@ -1283,12 +1340,14 @@ function renderSessionSettings() {
           <strong>${escapeHtml(sess.title)}</strong>
           <div class="muted" style="font-size: 12px;">${escapeHtml(sess.date)} · <span class="badge ${escapeHtml(sess.status)}">${escapeHtml(sess.status)}</span></div>
         </div>
-        <div>
+        <div class="btn-group" style="align-items: center;">
           ${
             isActive
               ? '<span class="badge live">ACTIVE</span>'
-              : `<button class="btn btn-xs btn-primary" onclick="activateSession('${escapeHtml(sess.id)}')">Set Active</button>`
+              : `<button type="button" class="btn btn-xs btn-primary" onclick="activateSession('${escapeHtml(sess.id)}')">Set Active</button>`
           }
+          <button type="button" class="btn btn-xs btn-outline" onclick="viewSessionDetails('${escapeHtml(sess.id)}')">View</button>
+          <button type="button" class="btn btn-xs btn-danger" ${canDeleteSession ? '' : 'disabled title="Cannot delete the only remaining session"'} data-id="${escapeHtml(sess.id)}" data-title="${escapeHtml(sess.title)}" onclick="deleteSession(this.dataset.id, this.dataset.title)">Delete</button>
         </div>
       </div>`;
     })
@@ -1564,6 +1623,150 @@ async function activateSession(id) {
   fetchOverview();
 }
 
+let viewedSessionId = null;
+
+async function viewSessionDetails(id) {
+  viewedSessionId = id;
+  let detail = null;
+  try {
+    const res = await fetch(`/api/admin/sessions/${encodeURIComponent(id)}`, {
+      headers: authHeaders()
+    });
+    if (res.ok) {
+      detail = await res.json();
+    }
+  } catch {}
+
+  if (!detail && overviewData) {
+    const sess = (overviewData.allSessions || []).find((s) => s.id === id);
+    if (!sess) return showToast('Session not found', 'error');
+    const attMap = sess.attendance || {};
+    const attendanceList = (overviewData.users || [])
+      .filter((u) => u.role !== 'observer')
+      .map((u) => ({
+        id: u.id,
+        name: u.name,
+        role: u.role,
+        office: u.office || '',
+        avatar: u.avatar || 'US',
+        status: attMap[u.id]?.status === 'present' ? 'present' : 'absent',
+        checkInTime: attMap[u.id]?.checkInTime || null
+      }));
+    const motions = (overviewData.allMotions || overviewData.motions || [])
+      .filter((m) => m.sessionId === id)
+      .map((m) => ({
+        ...m,
+        tally: {
+          aye: m.result?.aye ?? 0,
+          nay: m.result?.nay ?? 0,
+          abstain: m.result?.abstain ?? 0
+        }
+      }));
+    detail = { session: sess, attendanceList, motions, evaluations: [] };
+  }
+
+  if (!detail) return showToast('Unable to load session details', 'error');
+
+  const { session, attendanceList, motions } = detail;
+  const isActive = overviewData?.session?.id === session.id;
+  const presentCount = attendanceList.filter((a) => a.status === 'present').length;
+  const absentCount = attendanceList.length - presentCount;
+
+  document.getElementById('sd-title').textContent = session.title || 'Plenary Session';
+  document.getElementById('sd-meta').innerHTML = `
+    ${escapeHtml(session.date || '—')} ·
+    <span class="badge ${escapeHtml(session.status)}">${escapeHtml((session.status || '').toUpperCase())}</span>
+    ${isActive ? ' <span class="badge live">ACTIVE</span>' : ''} ·
+    Quorum: ${Math.round((session.quorumThreshold || 0.5) * 100)}% ·
+    Timer: ${session.defaultSpeakingSeconds || 120}s
+  `;
+
+  const attRows = attendanceList.length
+    ? attendanceList
+        .map(
+          (a) => `
+          <tr>
+            <td><div class="user-cell"><span class="avatar-chip">${escapeHtml(a.avatar || 'US')}</span><div><strong>${escapeHtml(a.name)}</strong><div class="muted" style="font-size:11px;">${escapeHtml(a.office || 'Unassigned Office')}</div></div></div></td>
+            <td><span class="role-tag role-${escapeHtml(a.role)}">${escapeHtml(a.role)}</span></td>
+            <td><span class="badge ${a.status === 'present' ? 'live' : 'rejected'}">${a.status.toUpperCase()}</span></td>
+            <td class="muted" style="font-size:12px;">${a.checkInTime ? new Date(a.checkInTime).toLocaleTimeString() : '—'}</td>
+          </tr>`
+        )
+        .join('')
+    : '<tr><td colspan="4" class="muted" style="text-align:center;">No attendance records.</td></tr>';
+
+  const motionRows = motions.length
+    ? motions
+        .map(
+          (m) => `
+          <tr>
+            <td><span class="code-tag">${escapeHtml(m.code)}</span></td>
+            <td><strong>${escapeHtml(m.title)}</strong><div class="muted" style="font-size:11px;">By ${escapeHtml(m.authorName || 'Unknown')}</div></td>
+            <td><span class="badge ${escapeHtml(m.status)}">${escapeHtml((m.status || '').replace('_', ' '))}</span></td>
+            <td style="font-size:12px;white-space:nowrap;">Yes <strong>${m.tally?.aye ?? 0}</strong> · No <strong>${m.tally?.nay ?? 0}</strong> · Abs <strong>${m.tally?.abstain ?? 0}</strong></td>
+          </tr>`
+        )
+        .join('')
+    : '<tr><td colspan="4" class="muted" style="text-align:center;">No motions recorded in this session.</td></tr>';
+
+  document.getElementById('sd-body').innerHTML = `
+    <div class="info-row">
+      <span><strong>Official Minutes</strong></span>
+      <span class="muted" style="text-align:right;max-width:72%;">${escapeHtml(session.minutes || 'No minutes recorded.')}</span>
+    </div>
+
+    <div>
+      <div class="panel-header" style="margin-bottom:6px;">
+        <h4 style="margin:0;">Attendance (${presentCount} Present · ${absentCount} Absent)</h4>
+      </div>
+      <div class="table-wrap" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Member</th><th>Role</th><th>Status</th><th>Check-In</th></tr>
+          </thead>
+          <tbody>${attRows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-header" style="margin-bottom:6px;">
+        <h4 style="margin:0;">Session Motions (${motions.length})</h4>
+      </div>
+      <div class="table-wrap" style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Code</th><th>Motion</th><th>Status</th><th>Tally</th></tr>
+          </thead>
+          <tbody>${motionRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const actBtn = document.getElementById('sd-activate-btn');
+  actBtn.classList.toggle('hidden', isActive);
+  openModal('session-detail-modal');
+}
+
+async function activateViewedSession() {
+  if (!viewedSessionId) return;
+  closeModal('session-detail-modal');
+  await activateSession(viewedSessionId);
+}
+
+async function deleteSession(id, title) {
+  if (!confirm(`Delete session "${title}"? This will also remove its motions, votes, chat, and evaluations and cannot be undone.`)) return;
+  const res = await fetch(`/api/admin/sessions/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: authHeaders()
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return showToast(data.error || 'Failed to delete session (restart server if needed)', 'error');
+  showToast(`Deleted session "${title}"`);
+  fetchOverview();
+}
+
 function handleAdminFileSelect(event) {
   const files = Array.from(event.target.files || []);
   for (const f of files) {
@@ -1593,7 +1796,7 @@ function renderAdminFilesPreview() {
     .map(
       (f, i) => `
       <div class="attach-preview-item">
-        <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener">📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></a>
+        <a href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></a>
         <button type="button" class="btn-icon-remove" onclick="removeAdminExistingAttachment(${i})" title="Remove">✕</button>
       </div>`
     )
@@ -1619,6 +1822,10 @@ function closeAdminMotionModal() {
 
 function openMotionModal(motionId = null) {
   const isEdit = Boolean(motionId);
+  if (!isEdit && overviewData?.session?.status === 'ended') {
+    showToast('Session has ended. New motions cannot be submitted.', 'error');
+    return;
+  }
   document.getElementById('motion-modal-title').textContent = isEdit ? 'Edit Motion' : 'Add New Motion';
   document.getElementById('mm-id').value = motionId || '';
   document.getElementById('mm-status-wrap').classList.toggle('hidden', !isEdit);
@@ -1631,6 +1838,7 @@ function openMotionModal(motionId = null) {
     document.getElementById('mm-title').value = m.title;
     document.getElementById('mm-desc').value = m.description || '';
     document.getElementById('mm-mode').value = m.votingMode || 'open';
+    document.getElementById('mm-quorum').value = Math.round((m.quorumThreshold ?? overviewData?.session?.quorumThreshold ?? 0.5) * 100);
     document.getElementById('mm-status').value = m.status || 'scheduled';
     existingAdminAttachments = Array.isArray(m.attachments) ? [...m.attachments] : [];
   } else {
@@ -1638,6 +1846,7 @@ function openMotionModal(motionId = null) {
     document.getElementById('mm-title').value = '';
     document.getElementById('mm-desc').value = '';
     document.getElementById('mm-mode').value = 'open';
+    document.getElementById('mm-quorum').value = Math.round((overviewData?.session?.quorumThreshold ?? 0.5) * 100);
     document.getElementById('mm-status').value = 'scheduled';
     existingAdminAttachments = [];
   }
@@ -1651,6 +1860,8 @@ async function saveMotion() {
   const title = document.getElementById('mm-title').value.trim();
   const description = document.getElementById('mm-desc').value.trim();
   const votingMode = document.getElementById('mm-mode').value;
+  const rawQuorum = Number(document.getElementById('mm-quorum').value);
+  const quorumThreshold = !Number.isNaN(rawQuorum) && rawQuorum > 0 ? Math.min(100, rawQuorum) / 100 : (overviewData?.session?.quorumThreshold ?? 0.5);
   const status = document.getElementById('mm-status').value;
 
   if (!title) return showToast('Motion title is required', 'error');
@@ -1675,7 +1886,7 @@ async function saveMotion() {
     const res = await fetch(`/api/admin/motions/${id}`, {
       method: 'PUT',
       headers: authHeaders(),
-      body: JSON.stringify({ code, title, description, votingMode, status, attachments })
+      body: JSON.stringify({ code, title, description, votingMode, quorumThreshold, status, attachments })
     });
     if (!res.ok) {
       btn.disabled = false;
@@ -1684,7 +1895,12 @@ async function saveMotion() {
     }
     showToast('Motion updated');
   } else {
-    socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, attachments });
+    if (overviewData?.session?.status === 'ended') {
+      btn.disabled = false;
+      btn.textContent = 'Save Motion';
+      return showToast('Session has ended. New motions cannot be submitted.', 'error');
+    }
+    socket.emit('motion:create', { actor: currentUser, code, title, description, votingMode, quorumThreshold, attachments });
     showToast('Motion submitted');
   }
   btn.disabled = false;
