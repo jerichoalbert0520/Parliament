@@ -1,5 +1,68 @@
 [
   {
+    "id": "log_1798885451088_pxjry",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_POSTED",
+    "details": "Posted notice: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:24:11.088Z"
+  },
+  {
+    "id": "log_1798885432796_3lnyq",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_DELETED",
+    "details": "Removed notice: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:23:52.796Z"
+  },
+  {
+    "id": "log_1798885383954_99my5",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_POSTED",
+    "details": "Posted notice: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:23:03.954Z"
+  },
+  {
+    "id": "log_1798885350924_acx51",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_DELETED",
+    "details": "Removed notice: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:22:30.924Z"
+  },
+  {
+    "id": "log_1798884731088_quhqu",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ANNOUNCEMENT_POSTED",
+    "details": "Posted notice: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:12:11.088Z"
+  },
+  {
+    "id": "log_1798884515060_3rhnn",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by System Administrator).",
+    "timestamp": "2027-01-02T10:08:35.060Z"
+  },
+  {
+    "id": "log_1798884514309_3n608",
+    "sessionId": "sess_101",
+    "actor": "System Administrator",
+    "role": "admin",
+    "action": "ATTENDANCE_UPDATED",
+    "details": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2027-01-02T10:08:34.309Z"
+  },
+  {
     "id": "log_1798883273826_sfbsd",
     "sessionId": "sess_101",
     "actor": "JERICHO ALBERT G. LEGASPINO",

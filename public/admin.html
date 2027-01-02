@@ -949,9 +949,15 @@
           <span>Pin to top of Notice Board</span>
         </label>
       </div>
+      <div class="attach-section">
+        <input type="file" id="ann-files-input" class="hidden" multiple onchange="handleAnnouncementFileSelect(event)" />
+        <button type="button" class="btn btn-sm btn-outline attach-btn" onclick="document.getElementById('ann-files-input').click()">📎 Attach File</button>
+        <small class="muted">Up to 10 MB per file (PDF, DOC, images, etc.)</small>
+        <div id="ann-files-preview" class="attach-preview-list"></div>
+      </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-outline" onclick="closeModal('announcement-modal')">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="saveAnnouncement()">Post Notice</button>
+        <button type="button" class="btn btn-outline" onclick="closeAnnouncementModal()">Cancel</button>
+        <button type="button" id="ann-submit-btn" class="btn btn-primary" onclick="saveAnnouncement()">Post Notice</button>
       </div>
     </div>
   </div>
@@ -961,7 +967,7 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="session-guard.js"></script>
   <script src="account-modals.js"></script>
-  <script src="admin.js?v=14"></script>
+  <script src="admin.js?v=16"></script>
   <script src="notifications.js?v=1"></script>
   <script src="attachment-viewer.js?v=1"></script>
 </body>

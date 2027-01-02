@@ -592,17 +592,26 @@ function renderUserDashboardExtras() {
     noticeList.innerHTML = items.length
       ? items
           .slice(0, 5)
-          .map(
-            (n) => `
+          .map((n) => {
+            const attHtml = (n.attachments || []).length
+              ? `<div class="attachment-chips" style="margin-top:4px;">${n.attachments
+                  .map(
+                    (f) =>
+                      `<a class="attachment-chip" href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`
+                  )
+                  .join('')}</div>`
+              : '';
+            return `
           <div class="notice-card priority-${escapeHtml(n.priority || 'info')}">
             <div class="notice-head">
               <div class="notice-title">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
               <span class="badge ${n.priority === 'urgent' ? 'rejected' : n.priority === 'important' ? 'paused' : 'voting_open'}">${escapeHtml((n.priority || 'info').toUpperCase())}</span>
             </div>
             <div class="notice-body">${escapeHtml(n.message)}</div>
+            ${attHtml}
             <div class="notice-meta">Posted by <strong>${escapeHtml(n.authorName)}</strong> · ${new Date(n.createdAt).toLocaleString()}</div>
-          </div>`
-          )
+          </div>`;
+          })
           .join('')
       : '<div class="muted">No chamber notices posted yet.</div>';
   }

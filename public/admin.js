@@ -337,8 +337,16 @@ function renderAdminDashboardExtras() {
     const items = Array.isArray(overviewData.announcements) ? overviewData.announcements : [];
     noticesEl.innerHTML = items.length
       ? items
-          .map(
-            (n) => `
+          .map((n) => {
+            const attHtml = (n.attachments || []).length
+              ? `<div class="attachment-chips" style="margin-top:4px;">${n.attachments
+                  .map(
+                    (f) =>
+                      `<a class="attachment-chip" href="${escapeHtml(f.url)}" data-file-name="${escapeHtml(f.name)}" data-file-size="${escapeHtml(formatBytes(f.size))}" data-file-mime="${escapeHtml(f.mimeType || '')}">📎 ${escapeHtml(f.name)} <small>(${formatBytes(f.size)})</small></a>`
+                  )
+                  .join('')}</div>`
+              : '';
+            return `
           <div class="notice-card priority-${escapeHtml(n.priority || 'info')}">
             <div class="notice-head">
               <div class="notice-title">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
@@ -348,9 +356,10 @@ function renderAdminDashboardExtras() {
               </div>
             </div>
             <div class="notice-body">${escapeHtml(n.message)}</div>
+            ${attHtml}
             <div class="notice-meta">Posted by <strong>${escapeHtml(n.authorName)}</strong> · ${new Date(n.createdAt).toLocaleString()}</div>
-          </div>`
-          )
+          </div>`;
+          })
           .join('')
       : '<div class="muted">No announcements posted yet. Click "+ Post Notice" to notify all members.</div>';
   }
@@ -385,12 +394,54 @@ function renderAdminDashboardExtras() {
   }
 }
 
+let pendingAnnouncementFiles = [];
+
+function handleAnnouncementFileSelect(event) {
+  const files = Array.from(event.target.files || []);
+  for (const f of files) {
+    if (f.size > 10 * 1024 * 1024) {
+      showToast(`"${f.name}" exceeds 10 MB limit`, 'error');
+      continue;
+    }
+    pendingAnnouncementFiles.push(f);
+  }
+  event.target.value = '';
+  renderAnnouncementFilesPreview();
+}
+
+function removeAnnouncementPendingFile(idx) {
+  pendingAnnouncementFiles.splice(idx, 1);
+  renderAnnouncementFilesPreview();
+}
+
+function renderAnnouncementFilesPreview() {
+  const wrap = document.getElementById('ann-files-preview');
+  if (!wrap) return;
+  wrap.innerHTML = pendingAnnouncementFiles
+    .map(
+      (f, i) => `
+      <div class="attach-preview-item">
+        <span>📎 ${escapeHtml(f.name)} <small class="muted">(${formatBytes(f.size)})</small></span>
+        <button type="button" class="btn-icon-remove" onclick="removeAnnouncementPendingFile(${i})" title="Remove">✕</button>
+      </div>`
+    )
+    .join('');
+}
+
 function openAnnouncementModal() {
   document.getElementById('ann-title').value = '';
   document.getElementById('ann-message').value = '';
   document.getElementById('ann-priority').value = 'info';
   document.getElementById('ann-pinned').checked = true;
+  pendingAnnouncementFiles = [];
+  renderAnnouncementFilesPreview();
   openModal('announcement-modal');
+}
+
+function closeAnnouncementModal() {
+  pendingAnnouncementFiles = [];
+  renderAnnouncementFilesPreview();
+  closeModal('announcement-modal');
 }
 
 async function saveAnnouncement() {
@@ -400,15 +451,46 @@ async function saveAnnouncement() {
   const pinned = document.getElementById('ann-pinned').checked;
   if (!title || !message) return showToast('Title and message are required', 'error');
 
+  const btn = document.getElementById('ann-submit-btn');
+  let attachments = [];
+  if (pendingAnnouncementFiles.length) {
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+    }
+    try {
+      attachments = await uploadSelectedFiles(pendingAnnouncementFiles);
+    } catch (err) {
+      showToast(err.message || 'File upload failed', 'error');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Post Notice';
+      }
+      return;
+    }
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Posting...';
+  }
   const res = await fetch('/api/announcements', {
     method: 'POST',
     headers: authHeaders(),
-    body: JSON.stringify({ title, message, priority, pinned })
+    body: JSON.stringify({ title, message, priority, pinned, attachments })
   });
   const data = await res.json().catch(() => ({}));
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = 'Post Notice';
+  }
   if (!res.ok) return showToast(data.error || 'Failed to post notice (restart server if needed)', 'error');
-  closeModal('announcement-modal');
-  showToast('Chamber notice posted');
+  closeAnnouncementModal();
+  if (attachments.length && (!Array.isArray(data.attachments) || !data.attachments.length)) {
+    showToast('Notice posted, but please restart the Node server so attachments are saved.', 'error');
+  } else {
+    showToast('Chamber notice posted');
+  }
   fetchOverview();
 }
 

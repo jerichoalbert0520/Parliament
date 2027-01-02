@@ -866,13 +866,14 @@ app.get('/api/announcements', (req, res) => {
 });
 
 app.post('/api/announcements', requireAdmin, (req, res) => {
-  const { title, message, priority, pinned } = req.body || {};
+  const { title, message, priority, pinned, attachments } = req.body || {};
   const cleanTitle = String(title || '').trim();
   const cleanMessage = String(message || '').trim();
   if (!cleanTitle) return res.status(400).json({ error: 'Announcement title is required' });
   if (!cleanMessage) return res.status(400).json({ error: 'Announcement message is required' });
 
   const cleanPriority = ['info', 'important', 'urgent'].includes(priority) ? priority : 'info';
+  const cleanAttachments = Array.isArray(attachments) ? attachments : [];
   const announcements = readJSON('announcements', []);
   const entry = {
     id: generateId('ann'),
@@ -880,6 +881,7 @@ app.post('/api/announcements', requireAdmin, (req, res) => {
     message: cleanMessage,
     priority: cleanPriority,
     pinned: Boolean(pinned),
+    attachments: cleanAttachments,
     authorId: req.authUser.id,
     authorName: req.authUser.name,
     authorRole: req.authUser.role,
@@ -889,8 +891,11 @@ app.post('/api/announcements', requireAdmin, (req, res) => {
   writeJSON('announcements', announcements);
 
   const activeSession = getActiveSession();
-  logAudit(activeSession.id, req.authUser, 'ANNOUNCEMENT_POSTED', `Posted notice: "${entry.title}"`);
-  addSystemMessage(activeSession.id, `📢 Notice posted by ${req.authUser.name}: "${entry.title}"`);
+  const attSuffix = cleanAttachments.length
+    ? ` (${cleanAttachments.length} file${cleanAttachments.length === 1 ? '' : 's'} attached)`
+    : '';
+  logAudit(activeSession.id, req.authUser, 'ANNOUNCEMENT_POSTED', `Posted notice: "${entry.title}"${attSuffix}`);
+  addSystemMessage(activeSession.id, `📢 Notice posted by ${req.authUser.name}: "${entry.title}"${attSuffix}`);
   broadcastState();
   res.status(201).json(entry);
 });

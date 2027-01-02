@@ -3517,5 +3517,50 @@
     "role": "system",
     "text": "✖ Motion [123] \"SHEEESH\" was CANCELLED by JERICHO ALBERT G. LEGASPINO.",
     "timestamp": "2027-01-02T09:47:53.820Z"
+  },
+  {
+    "id": "msg_1798884514315_s52fh",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as ABSENT (by System Administrator).",
+    "timestamp": "2027-01-02T10:08:34.315Z"
+  },
+  {
+    "id": "msg_1798884515064_j4304",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "JERICHO ALBERT G. LEGASPINO marked as PRESENT (by System Administrator).",
+    "timestamp": "2027-01-02T10:08:35.064Z"
+  },
+  {
+    "id": "msg_1798884731092_csm7i",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📢 Notice posted by System Administrator: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:12:11.092Z"
+  },
+  {
+    "id": "msg_1798885383959_k0xle",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📢 Notice posted by System Administrator: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:23:03.959Z"
+  },
+  {
+    "id": "msg_1798885451092_ril3v",
+    "sessionId": "sess_101",
+    "type": "system",
+    "sender": "Official Record",
+    "role": "system",
+    "text": "📢 Notice posted by System Administrator: \"SAMPLE 2\"",
+    "timestamp": "2027-01-02T10:24:11.092Z"
   }
 ]
